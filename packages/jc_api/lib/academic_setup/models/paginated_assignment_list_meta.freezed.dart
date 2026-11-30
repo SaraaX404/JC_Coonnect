@@ -27,20 +27,20 @@ $PaginatedAssignmentListMetaCopyWith<PaginatedAssignmentListMeta> get copyWith =
 @override
 bool operator ==(Object other) {
   final _this = this as PaginatedAssignmentListMeta;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PaginatedAssignmentListMeta&&(identical(other.next, _this.next) || other.next == _this.next)&&(identical(other.previous, _this.previous) || other.previous == _this.previous)&&const DeepCollectionEquality().equals(other.counts, _this.counts)&&const DeepCollectionEquality().equals(other.additionalProperties, _this.additionalProperties));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PaginatedAssignmentListMeta&&(identical(other.next, _this.next) || other.next == _this.next)&&(identical(other.previous, _this.previous) || other.previous == _this.previous)&&const DeepCollectionEquality().equals(other.counts, _this.counts)&&(identical(other.total, _this.total) || other.total == _this.total)&&const DeepCollectionEquality().equals(other.additionalProperties, _this.additionalProperties));
 }
 
 
 @override
 int get hashCode {
   final _this = this as PaginatedAssignmentListMeta;
-  return Object.hash(runtimeType,_this.next,_this.previous,const DeepCollectionEquality().hash(_this.counts),const DeepCollectionEquality().hash(_this.additionalProperties));
+  return Object.hash(runtimeType,_this.next,_this.previous,const DeepCollectionEquality().hash(_this.counts),_this.total,const DeepCollectionEquality().hash(_this.additionalProperties));
 }
 
 @override
 String toString() {
   final _this = this as PaginatedAssignmentListMeta;
-  return 'PaginatedAssignmentListMeta(next: ${_this.next}, previous: ${_this.previous}, counts: ${_this.counts}, additionalProperties: ${_this.additionalProperties})';
+  return 'PaginatedAssignmentListMeta(next: ${_this.next}, previous: ${_this.previous}, counts: ${_this.counts}, total: ${_this.total}, additionalProperties: ${_this.additionalProperties})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $PaginatedAssignmentListMetaCopyWith<$Res>  {
   factory $PaginatedAssignmentListMetaCopyWith(PaginatedAssignmentListMeta value, $Res Function(PaginatedAssignmentListMeta) _then) = _$PaginatedAssignmentListMetaCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(includeIfNull: false) String? next,@JsonKey(includeIfNull: false) String? previous,@JsonKey(disallowNullValue: true, includeIfNull: false, fromJson: PaginatedAssignmentListMeta._read_counts, toJson: PaginatedAssignmentListMeta._write_counts) Map<String, int>? counts,@JsonKey(readValue: PaginatedAssignmentListMeta._extras, fromJson: PaginatedAssignmentListMeta._readExtras, includeToJson: false) Map<String, Object?> additionalProperties
+@JsonKey(includeIfNull: false) String? next,@JsonKey(includeIfNull: false) String? previous,@JsonKey(disallowNullValue: true, includeIfNull: false, fromJson: PaginatedAssignmentListMeta._read_counts, toJson: PaginatedAssignmentListMeta._write_counts) Map<String, int>? counts,@JsonKey(disallowNullValue: true, includeIfNull: false, fromJson: PaginatedAssignmentListMeta._read_total, toJson: PaginatedAssignmentListMeta._write_total) int? total,@JsonKey(readValue: PaginatedAssignmentListMeta._extras, fromJson: PaginatedAssignmentListMeta._readExtras, includeToJson: false) Map<String, Object?> additionalProperties
 });
 
 
@@ -68,12 +68,13 @@ class _$PaginatedAssignmentListMetaCopyWithImpl<$Res>
 
 /// Create a copy of PaginatedAssignmentListMeta
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? next = freezed,Object? previous = freezed,Object? counts = freezed,Object? additionalProperties = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? next = freezed,Object? previous = freezed,Object? counts = freezed,Object? total = freezed,Object? additionalProperties = null,}) {
   return _then(PaginatedAssignmentListMeta(
 next: freezed == next ? _self.next : next // ignore: cast_nullable_to_non_nullable
 as String?,previous: freezed == previous ? _self.previous : previous // ignore: cast_nullable_to_non_nullable
 as String?,counts: freezed == counts ? _self.counts : counts // ignore: cast_nullable_to_non_nullable
-as Map<String, int>?,additionalProperties: null == additionalProperties ? _self.additionalProperties : additionalProperties // ignore: cast_nullable_to_non_nullable
+as Map<String, int>?,total: freezed == total ? _self.total : total // ignore: cast_nullable_to_non_nullable
+as int?,additionalProperties: null == additionalProperties ? _self.additionalProperties : additionalProperties // ignore: cast_nullable_to_non_nullable
 as Map<String, Object?>,
   ));
 }

@@ -57,15 +57,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get calendarBrowseEvents => 'Browse events';
 
   @override
-  String get calendarEmptyDay =>
-      'No events, sport fixtures or club meetings on this day.';
-
-  @override
-  String calendarEventsOnDay(String month, int day) {
-    return 'Events on $month $day';
-  }
-
-  @override
   String get calendarFilterAll => 'All';
 
   @override
@@ -193,9 +184,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonContinue => 'Continue';
 
   @override
-  String get commonDate => 'Date';
-
-  @override
   String get commonDateOfBirth => 'Date of birth';
 
   @override
@@ -295,33 +283,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get donationAmountHint => 'Enter amount';
 
   @override
-  String get donationAmountLabel => 'Amount';
-
-  @override
   String get donationChooseAmount => 'Choose an amount';
 
   @override
-  String get donationContinueToPayment => 'Continue to payment';
-
-  @override
-  String get donationDescription =>
-      'Every contribution helps JC keep community events accessible.';
-
-  @override
-  String get donationHeading => 'Support this event';
-
-  @override
-  String get donationOtherAmount => 'Other';
-
-  @override
-  String get donationStepTitle => 'Donation';
-
-  @override
   String get donationThanksMessage =>
-      'Thank you. Your donation has been recorded.';
+      'We’re truly grateful for your support—it helps us continue making an impact through our events, sports, and education.';
 
   @override
-  String get donationTitle => 'Donate to event';
+  String get donationTitle => 'Donate to Event';
 
   @override
   String get educationChange => 'Change';
@@ -361,7 +330,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get educationViewTimetable => 'View timetable ›';
 
   @override
-  String get eventCardRsvp => '+ RSVP';
+  String get eventCardRsvp => 'RSVP';
 
   @override
   String get eventDetailAbout => 'About this event';
@@ -371,9 +340,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventDetailAddToCalendar => 'Add to Calendar';
-
-  @override
-  String get eventDetailAddedToCalendar => 'Event added to your calendar.';
 
   @override
   String get eventDetailAreYouGoing => 'Are you going?';
@@ -389,7 +355,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String eventDetailDateTimeValue(String date, String time) {
-    return '$date · $time EST';
+    return '$date · $time';
   }
 
   @override
@@ -455,17 +421,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get eventsEmptyDescription =>
-      'Try another search or clear your filters to see more of the JC community calendar.';
-
-  @override
   String get eventsEmptyTitle => 'No events found';
 
   @override
-  String get eventsFilterTitle => 'Filter events';
-
-  @override
-  String get eventsMyCalendar => 'My calendar';
+  String get eventsFilterTitle => 'Filters';
 
   @override
   String get eventsSearchHint => 'Search events';
@@ -536,6 +495,53 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guardianTitle => 'Guardian';
+
+  @override
+  String get homeCalendarLink => 'Calendar';
+
+  @override
+  String get homeCalendarTooltip => 'My calendar';
+
+  @override
+  String get homeEstablished => 'Est. 1789';
+
+  @override
+  String get homeLatestNews => 'Latest news';
+
+  @override
+  String get homeNotificationsTooltip => 'Notifications';
+
+  @override
+  String get homeSchoolName => 'JAMAICA COLLEGE';
+
+  @override
+  String get homeSeeAll => 'See all';
+
+  @override
+  String get homeTileAlumni => 'Alumni Connect';
+
+  @override
+  String get homeTileDonations => 'Donations';
+
+  @override
+  String get homeTileEducation => 'Education';
+
+  @override
+  String get homeTileEvents => 'Events';
+
+  @override
+  String get homeTileMerchandise => 'Merchandise';
+
+  @override
+  String get homeTilePayments => 'Payments';
+
+  @override
+  String get homeUpcomingEvents => 'Upcoming events';
+
+  @override
+  String homeWelcome(String name) {
+    return 'Welcome back, $name';
+  }
 
   @override
   String get lessonAbout => 'About this lesson';
@@ -1176,4 +1182,582 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get welcomeVersion => 'v2.4.0 • True Blue Secure Connect';
+
+  @override
+  String get commonClose => 'Close';
+
+  @override
+  String get commonCancel => 'Cancel';
+
+  @override
+  String get commonYes => 'Yes';
+
+  @override
+  String get commonNo => 'No';
+
+  @override
+  String get eventsSearchCancel => 'Cancel';
+
+  @override
+  String get eventsClearSearch => 'Clear search';
+
+  @override
+  String eventsResultsFor(int count, String query) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count results for “$query”',
+      one: '1 result for “$query”',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventsNoResultsMessage(String query) {
+    return 'We couldn’t find anything for “$query”. Try a different keyword or clear your filters.';
+  }
+
+  @override
+  String get eventsNoFilterMatchesTitle => 'No events match your filters';
+
+  @override
+  String get eventsNoFilterMatchesMessage =>
+      'Try fewer filters or a different date.';
+
+  @override
+  String get eventsResetFilters => 'Reset filters';
+
+  @override
+  String get eventsNoUpcomingTitle => 'No upcoming events';
+
+  @override
+  String get eventsNoUpcomingMessage =>
+      'New events from the JC community will show up here.';
+
+  @override
+  String get eventsLoadErrorTitle => 'Can’t load events';
+
+  @override
+  String get eventsLoadErrorMessage => 'Check your connection and try again.';
+
+  @override
+  String get eventsLater => 'Coming up';
+
+  @override
+  String eventsFilterSummary(String filters, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count events',
+      one: '1 event',
+    );
+    return '$filters — $_temp0';
+  }
+
+  @override
+  String get eventsClearAll => 'Clear all';
+
+  @override
+  String get eventsListView => 'List view';
+
+  @override
+  String eventsCategoryGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(
+      group,
+      {
+        'sports': 'Sports',
+        'academic': 'Academic',
+        'arts_culture': 'Arts',
+        'community': 'Community',
+        'other': 'Other',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventsCategoryLabel(String group, String category) {
+    return '$group • $category';
+  }
+
+  @override
+  String get eventsDateAnyTime => 'Any time';
+
+  @override
+  String get eventsDateThisMonth => 'This month';
+
+  @override
+  String get eventsDatePickRange => 'Pick a date range…';
+
+  @override
+  String eventsDateRange(String start, String end) {
+    return '$start – $end';
+  }
+
+  @override
+  String get eventsFilterCategory => 'Category';
+
+  @override
+  String get eventsFilterDate => 'Date';
+
+  @override
+  String get eventsFilterShowOnly => 'Show only';
+
+  @override
+  String get eventsFilterGoing => 'I’m going';
+
+  @override
+  String get eventsFilterDonationsOpen => 'Donations open';
+
+  @override
+  String get eventsFilterDonationsOpenHint => 'Events accepting contributions';
+
+  @override
+  String get eventsFilterHasSpots => 'Has spots left';
+
+  @override
+  String get eventsFilterReset => 'Reset';
+
+  @override
+  String eventsFilterShow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Show $count events',
+      one: 'Show 1 event',
+      zero: 'No events',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventsCalendarPreviousMonth => 'Previous month';
+
+  @override
+  String get eventsCalendarNextMonth => 'Next month';
+
+  @override
+  String eventsDayCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count events',
+      one: '1 event',
+      zero: 'No events',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventsCalendarEmptyDay => 'No events on this day.';
+
+  @override
+  String get eventCardGoing => 'Going';
+
+  @override
+  String get eventCardWaitlisted => 'Waitlisted';
+
+  @override
+  String get eventCardCancelled => 'Cancelled';
+
+  @override
+  String eventGoingCount(int count) {
+    return '$count going';
+  }
+
+  @override
+  String eventTimeRange(String start, String end) {
+    return '$start – $end';
+  }
+
+  @override
+  String eventTimeAgoMinutes(int count) {
+    return '${count}m ago';
+  }
+
+  @override
+  String eventTimeAgoHours(int count) {
+    return '${count}h ago';
+  }
+
+  @override
+  String eventTimeAgoDays(int count) {
+    return '${count}d ago';
+  }
+
+  @override
+  String eventMemberType(String type) {
+    String _temp0 = intl.Intl.selectLogic(
+      type,
+      {
+        'student': 'Student',
+        'staff': 'Staff',
+        'alumni': 'Old boy',
+        'guardian': 'Parent',
+        'admin': 'Staff',
+        'other': 'Member',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventYou => 'You';
+
+  @override
+  String get eventErrorFull => 'This event just filled up.';
+
+  @override
+  String get eventErrorCancelled => 'This event was cancelled.';
+
+  @override
+  String get eventErrorEnded => 'This event has already ended.';
+
+  @override
+  String get eventErrorRsvpClosed => 'This event doesn’t take RSVPs.';
+
+  @override
+  String get eventJoinFailed => 'Couldn’t join this event. Please try again.';
+
+  @override
+  String get eventDetailNotAvailableTitle => 'This event isn’t available';
+
+  @override
+  String get eventDetailNotAvailableMessage =>
+      'It may have been removed, or it isn’t open to you.';
+
+  @override
+  String get eventDetailCancelledTitle => 'This event was cancelled';
+
+  @override
+  String get eventDetailAgenda => 'Agenda';
+
+  @override
+  String get eventDetailConfirmed => '● Confirmed';
+
+  @override
+  String get eventDetailWaitlisted => '● Waitlisted';
+
+  @override
+  String get eventDetailCancelledPill => '● Cancelled';
+
+  @override
+  String eventDetailSpotsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '● $count spots left',
+      one: '● 1 spot left',
+      zero: '● Full',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventDetailCancelRsvp => 'Cancel RSVP';
+
+  @override
+  String get eventDetailLeaveWaitlist => 'Leave waitlist';
+
+  @override
+  String get eventDetailOnWaitlist =>
+      'You’re on the waitlist. We’ll email you if a spot opens.';
+
+  @override
+  String eventDetailPeopleGoing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people going',
+      one: '1 person going',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventSupporters(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count supporters',
+      one: '1 supporter',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventJoinConfirmTitle => 'Do you want to join this event?';
+
+  @override
+  String get eventJoinedToast => 'You’ve successfully joined this event!';
+
+  @override
+  String get eventJoinedSheetTitle => 'You’re going!';
+
+  @override
+  String eventJoinedSheetMessage(String title) {
+    return 'Add “$title” to your calendar and we’ll remind you so you don’t miss it.';
+  }
+
+  @override
+  String get eventJoinedSheetAdd => 'Add to calendar & remind me';
+
+  @override
+  String get eventJoinedSheetNotNow => 'Not now';
+
+  @override
+  String get eventCancelRsvpTitle => 'Cancel your RSVP?';
+
+  @override
+  String get eventCancelRsvpMessage =>
+      'Your spot will be released and the organizers will be notified. You can rejoin later if spots are still available.';
+
+  @override
+  String get eventKeepMySpot => 'Keep my spot';
+
+  @override
+  String get eventRsvpCancelledToast => 'Your RSVP was cancelled.';
+
+  @override
+  String eventReaction(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'like': 'Like',
+        'heart': 'Love',
+        'celebrate': 'Celebrate',
+        'clap': 'Clap',
+        'other': 'React',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventCommentSend => 'Send';
+
+  @override
+  String get eventCommentReply => 'Reply';
+
+  @override
+  String get eventCommentLike => 'Like';
+
+  @override
+  String get eventCommentDelete => 'Delete';
+
+  @override
+  String get eventCommentDeleteTitle => 'Delete this comment?';
+
+  @override
+  String eventCommentsViewAll(int count) {
+    return 'View all $count comments';
+  }
+
+  @override
+  String get eventCommentsEmptyTitle => 'No comments yet';
+
+  @override
+  String get eventCommentsEmptyMessage =>
+      'Be the first to share a thought about this event.';
+
+  @override
+  String get eventCommentsNewest => 'Newest';
+
+  @override
+  String get eventCommentsTop => 'Top';
+
+  @override
+  String eventCommentReplyingTo(String name) {
+    return 'Replying to $name';
+  }
+
+  @override
+  String eventCommentReplies(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'View $count replies',
+      one: 'View 1 reply',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventCommentHideReplies => 'Hide replies';
+
+  @override
+  String get eventParticipantsTitle => 'Participants';
+
+  @override
+  String get eventParticipantsSearchHint => 'Search participants';
+
+  @override
+  String eventParticipantsChip(String label, int count) {
+    return '$label $count';
+  }
+
+  @override
+  String eventParticipantsType(String type) {
+    String _temp0 = intl.Intl.selectLogic(
+      type,
+      {
+        'student': 'Students',
+        'staff': 'Staff',
+        'alumni': 'Old boys',
+        'guardian': 'Parents',
+        'other': 'All',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventParticipantsGoing => 'Going';
+
+  @override
+  String get eventParticipantsDecline => 'Decline Attendance';
+
+  @override
+  String get eventParticipantsJoin => 'Join';
+
+  @override
+  String get eventParticipantsEmptyTitle => 'No one has joined yet';
+
+  @override
+  String get eventParticipantsEmptyMessage =>
+      'Be the first to join this event and invite others along.';
+
+  @override
+  String get eventParticipantsJoinEvent => 'Join event';
+
+  @override
+  String get eventParticipantsNoResults => 'No participants found';
+
+  @override
+  String get eventDeclineTitle => 'Decline attendance?';
+
+  @override
+  String get eventDeclineMessage =>
+      'Your spot will be released and you’ll be removed from the participants list. You can rejoin later if spots are still available.';
+
+  @override
+  String get eventDeclineConfirm => 'Decline attendance';
+
+  @override
+  String get donationHelpFund => 'Help fund this event';
+
+  @override
+  String donationPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get donationCustom => 'Custom';
+
+  @override
+  String donationCustomLabel(String currency) {
+    return 'Custom amount ($currency)';
+  }
+
+  @override
+  String donationMinimum(String amount) {
+    return 'Minimum donation is $amount';
+  }
+
+  @override
+  String donationMaximum(String amount) {
+    return 'Maximum donation is $amount';
+  }
+
+  @override
+  String get donationMessageLabel => 'Leave a message of support (optional)';
+
+  @override
+  String get donationMessageHint => 'e.g. Fervet Opus in Campis! Go Robotics!';
+
+  @override
+  String get donationAnonymous => 'Donate anonymously';
+
+  @override
+  String get donationAnonymousHint => 'Hide your name from the public roll';
+
+  @override
+  String donationSubmit(String amount) {
+    return 'Donate $amount';
+  }
+
+  @override
+  String get donationProcessing => 'Processing…';
+
+  @override
+  String get donationSecure =>
+      '256-bit SSL encrypted · Secure payment via JC Trust';
+
+  @override
+  String get donationMerchant => 'Jamaica College';
+
+  @override
+  String get donationThanksTitle => 'Thank You for Your Donation!';
+
+  @override
+  String get donationReceiptAmount => 'Amount';
+
+  @override
+  String get donationReceiptEvent => 'Event';
+
+  @override
+  String get donationReceiptPayment => 'Payment';
+
+  @override
+  String get donationReceiptDate => 'Date';
+
+  @override
+  String get donationReceiptNumber => 'Receipt no.';
+
+  @override
+  String donationCard(String brand, String last4) {
+    return '$brand •••• $last4';
+  }
+
+  @override
+  String get donationBackToEvent => 'Back to event';
+
+  @override
+  String get donationEmailReceipt => 'Email me a receipt';
+
+  @override
+  String get donationReceiptSent => 'Receipt sent to your email.';
+
+  @override
+  String get donationReceiptNotReady =>
+      'Your receipt will be ready once the payment is confirmed.';
+
+  @override
+  String get donationFailedTitle => 'Payment didn’t go through';
+
+  @override
+  String get donationFailedMessage =>
+      'Your card was declined. You haven’t been charged. Please try again or use a different payment method.';
+
+  @override
+  String get donationOtherMethod => 'Use another payment method';
+
+  @override
+  String get donationCancel => 'Cancel donation';
+
+  @override
+  String get donationConfirmingTitle => 'We’re confirming your payment';
+
+  @override
+  String get donationConfirmingMessage =>
+      'This can take a minute. We’ll email your receipt as soon as it’s confirmed.';
+
+  @override
+  String get donationErrorClosed =>
+      'This event isn’t taking donations any more.';
+
+  @override
+  String donationEventLine(String date, String venue) {
+    return '$date · $venue';
+  }
 }

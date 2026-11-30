@@ -2,6 +2,7 @@
 
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import 'setup_counts.dart';
 import 'setup_steps.dart';
 
 part 'setup_progress.freezed.dart';
@@ -16,6 +17,10 @@ part 'setup_progress.g.dart';
 class const SetupProgress({
   @JsonKey(required: true, disallowNullValue: true)
   required final SetupSteps steps,
+
+  /// Rows that are not archived, per section.
+  @JsonKey(required: true, disallowNullValue: true)
+  required final SetupCounts counts,
 
   @JsonKey(
     required: true,
@@ -40,7 +45,7 @@ class const SetupProgress({
   )
   final Map<String, Object?> additionalProperties = const {},
 }) with _$SetupProgress {
-  static const _knownKeys = <String>{"steps", "done", "total"};
+  static const _knownKeys = <String>{"steps", "counts", "done", "total"};
 
   factory SetupProgress.fromJson(Map<String, Object?> json) =>
       _$SetupProgressFromJson(json);

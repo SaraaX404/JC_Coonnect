@@ -16,11 +16,11 @@ import 'package:retrofit/retrofit.dart'
         Headers,
         Header;
 
+import '../events/models/document_upload_envelope.dart'
+    show DocumentUploadEnvelope;
 import '../invitations/models/application_envelope.dart'
     show ApplicationEnvelope;
 import '../invitations/models/document_envelope.dart' show DocumentEnvelope;
-import '../invitations/models/document_upload_envelope.dart'
-    show DocumentUploadEnvelope;
 import '../members/models/document_confirm_request.dart'
     show DocumentConfirmRequest;
 import '../members/models/document_upload_request_request.dart'

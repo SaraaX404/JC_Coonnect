@@ -7,12 +7,13 @@ import 'package:jc_connect_app/src/features/auth/presentation/mfa_screen.dart';
 import 'package:jc_connect_app/src/features/auth/presentation/reset_password_screen.dart';
 import 'package:jc_connect_app/src/features/auth/presentation/welcome_screen.dart';
 import 'package:jc_connect_app/src/features/calendar/presentation/my_calendar_screen.dart';
+import 'package:jc_connect_app/src/features/home/presentation/home_screen.dart';
 import 'package:jc_connect_app/src/features/education/presentation/education_screen.dart';
 import 'package:jc_connect_app/src/features/education/presentation/lesson_overview_screen.dart';
-import 'package:jc_connect_app/src/features/events/data/mock_events.dart';
-import 'package:jc_connect_app/src/features/events/domain/event_record.dart';
+import 'package:jc_connect_app/src/features/events/presentation/event_comments_screen.dart';
 import 'package:jc_connect_app/src/features/events/presentation/event_detail_screen.dart';
 import 'package:jc_connect_app/src/features/events/presentation/event_donation_screen.dart';
+import 'package:jc_connect_app/src/features/events/presentation/event_participants_screen.dart';
 import 'package:jc_connect_app/src/features/events/presentation/events_screen.dart';
 import 'package:jc_connect_app/src/features/onboarding/domain/sign_up_data.dart';
 import 'package:jc_connect_app/src/features/onboarding/presentation/account_details_screen.dart';
@@ -26,8 +27,17 @@ import 'package:jc_connect_app/src/features/onboarding/presentation/submitted_sc
 import 'package:jc_connect_app/src/features/onboarding/presentation/teacher_details_screen.dart';
 import 'package:jc_connect_app/src/features/onboarding/presentation/terms_screen.dart';
 import 'package:jc_connect_app/src/features/onboarding/presentation/verify_email_screen.dart';
+import 'package:material_ui/material_ui.dart';
 
-GoRouter createRouter() => GoRouter(
+/// [sessionExpired] (from `sessionExpiredProvider`) sends every route to
+/// "Session expired" once the server refuses the refresh token.
+GoRouter createRouter({ValueNotifier<bool>? sessionExpired}) => GoRouter(
+  refreshListenable: sessionExpired,
+  redirect: (_, state) =>
+      sessionExpired?.value == true &&
+          state.matchedLocation != Routes.sessionExpired
+      ? Routes.sessionExpired
+      : null,
   routes: [
     GoRoute(
       path: Routes.welcome,
@@ -45,7 +55,10 @@ GoRouter createRouter() => GoRouter(
       path: Routes.sessionExpired,
       builder: (context, _) => JcSystemState(
         kind: JcSystemStateKind.sessionExpired,
-        onAction: () => context.go(Routes.login),
+        onAction: () {
+          sessionExpired?.value = false;
+          context.go(Routes.login);
+        },
       ),
     ),
     GoRoute(
@@ -98,16 +111,23 @@ GoRouter createRouter() => GoRouter(
         submittedAt: _signUpData(state).submittedAt ?? DateTime.now(),
       ),
     ),
+    GoRoute(path: Routes.home, builder: (_, _) => const HomeScreen()),
     GoRoute(path: Routes.events, builder: (_, _) => const EventsScreen()),
     GoRoute(
       path: '${Routes.events}/:id',
-      redirect: (_, state) => _event(state) == null ? Routes.events : null,
-      builder: (_, state) => EventDetailScreen(event: _event(state)!),
+      builder: (_, state) => EventDetailScreen(id: _id(state)),
     ),
     GoRoute(
       path: '${Routes.events}/:id/donate',
-      redirect: (_, state) => _event(state) == null ? Routes.events : null,
-      builder: (_, state) => EventDonationScreen(event: _event(state)!),
+      builder: (_, state) => EventDonationScreen(id: _id(state)),
+    ),
+    GoRoute(
+      path: '${Routes.events}/:id/participants',
+      builder: (_, state) => EventParticipantsScreen(id: _id(state)),
+    ),
+    GoRoute(
+      path: '${Routes.events}/:id/comments',
+      builder: (_, state) => EventCommentsScreen(id: _id(state)),
     ),
     GoRoute(
       path: Routes.education,
@@ -130,7 +150,4 @@ GoRouter createRouter() => GoRouter(
 SignUpData _signUpData(GoRouterState state) =>
     state.extra as SignUpData? ?? SignUpData();
 
-EventRecord? _event(GoRouterState state) {
-  final id = state.pathParameters['id'];
-  return mockEvents.where((event) => event.id == id).firstOrNull;
-}
+String _id(GoRouterState state) => state.pathParameters['id']!;

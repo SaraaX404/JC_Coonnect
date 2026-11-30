@@ -9,11 +9,12 @@ part of 'paginated_staff_class_list_meta.dart';
 PaginatedStaffClassListMeta _$PaginatedStaffClassListMetaFromJson(
   Map<String, dynamic> json,
 ) {
-  $checkKeys(json, disallowNullValues: const ['counts']);
+  $checkKeys(json, disallowNullValues: const ['counts', 'total']);
   return PaginatedStaffClassListMeta(
     next: json['next'] as String?,
     previous: json['previous'] as String?,
     counts: PaginatedStaffClassListMeta._read_counts(json['counts']),
+    total: PaginatedStaffClassListMeta._read_total(json['total']),
     additionalProperties:
         PaginatedStaffClassListMeta._extras(json, 'additionalProperties') ==
             null
@@ -30,4 +31,5 @@ Map<String, dynamic> _$PaginatedStaffClassListMetaToJson(
   'next': ?instance.next,
   'previous': ?instance.previous,
   'counts': ?PaginatedStaffClassListMeta._write_counts(instance.counts),
+  'total': ?PaginatedStaffClassListMeta._write_total(instance.total),
 };

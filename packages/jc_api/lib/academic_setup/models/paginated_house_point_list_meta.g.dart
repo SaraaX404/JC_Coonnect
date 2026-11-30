@@ -9,11 +9,12 @@ part of 'paginated_house_point_list_meta.dart';
 PaginatedHousePointListMeta _$PaginatedHousePointListMetaFromJson(
   Map<String, dynamic> json,
 ) {
-  $checkKeys(json, disallowNullValues: const ['counts']);
+  $checkKeys(json, disallowNullValues: const ['counts', 'total']);
   return PaginatedHousePointListMeta(
     next: json['next'] as String?,
     previous: json['previous'] as String?,
     counts: PaginatedHousePointListMeta._read_counts(json['counts']),
+    total: PaginatedHousePointListMeta._read_total(json['total']),
     additionalProperties:
         PaginatedHousePointListMeta._extras(json, 'additionalProperties') ==
             null
@@ -30,4 +31,5 @@ Map<String, dynamic> _$PaginatedHousePointListMetaToJson(
   'next': ?instance.next,
   'previous': ?instance.previous,
   'counts': ?PaginatedHousePointListMeta._write_counts(instance.counts),
+  'total': ?PaginatedHousePointListMeta._write_total(instance.total),
 };

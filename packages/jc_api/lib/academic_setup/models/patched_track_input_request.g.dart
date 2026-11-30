@@ -11,7 +11,13 @@ PatchedTrackInputRequest _$PatchedTrackInputRequestFromJson(
 ) {
   $checkKeys(
     json,
-    disallowNullValues: const ['name', 'code', 'description', 'is_active'],
+    disallowNullValues: const [
+      'name',
+      'code',
+      'description',
+      'is_active',
+      'grade_ids',
+    ],
   );
   return PatchedTrackInputRequest(
     name: json['name'] as String?,
@@ -22,6 +28,9 @@ PatchedTrackInputRequest _$PatchedTrackInputRequestFromJson(
         : PatchedTrackInputRequest._read_isActive(
             PatchedTrackInputRequest._presentValue(json, 'is_active') as Object,
           ),
+    gradeIds: (json['grade_ids'] as List<dynamic>?)
+        ?.map((e) => e as String)
+        .toList(),
     additionalProperties:
         PatchedTrackInputRequest._extras(json, 'additionalProperties') == null
         ? const {}
@@ -38,4 +47,5 @@ Map<String, dynamic> _$PatchedTrackInputRequestToJson(
   'code': ?instance.code,
   'description': ?instance.description,
   'is_active': ?PatchedTrackInputRequest._write_isActive(instance.isActive),
+  'grade_ids': ?instance.gradeIds,
 };

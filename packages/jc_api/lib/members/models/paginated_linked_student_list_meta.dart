@@ -25,6 +25,15 @@ class const PaginatedLinkedStudentListMeta({
   )
   final Map<String, int>? counts,
 
+  /// Rows matching the filters (lists that report it).
+  @JsonKey(
+    disallowNullValue: true,
+    includeIfNull: false,
+    fromJson: PaginatedLinkedStudentListMeta._read_total,
+    toJson: PaginatedLinkedStudentListMeta._write_total,
+  )
+  final int? total,
+
   @JsonKey(
     readValue: PaginatedLinkedStudentListMeta._extras,
     fromJson: PaginatedLinkedStudentListMeta._readExtras,
@@ -32,7 +41,7 @@ class const PaginatedLinkedStudentListMeta({
   )
   final Map<String, Object?> additionalProperties = const {},
 }) with _$PaginatedLinkedStudentListMeta {
-  static const _knownKeys = <String>{"next", "previous", "counts"};
+  static const _knownKeys = <String>{"next", "previous", "counts", "total"};
 
   factory PaginatedLinkedStudentListMeta.fromJson(Map<String, Object?> json) =>
       _$PaginatedLinkedStudentListMetaFromJson(json);
@@ -44,6 +53,9 @@ class const PaginatedLinkedStudentListMeta({
         );
   static Object? _write_counts(Map<String, int>? value) =>
       value?.map((key, item) => MapEntry(key, item));
+  static int? _read_total(Object? value) =>
+      value == null ? null : _readJsonInteger(value);
+  static Object? _write_total(int? value) => value;
   static Object? _extras(Map map, String _) => {
     for (final entry in map.entries)
       if (!_knownKeys.contains(entry.key)) entry.key as String: entry.value,

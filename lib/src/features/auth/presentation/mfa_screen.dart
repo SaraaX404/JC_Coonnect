@@ -93,7 +93,7 @@ class _MfaScreenState extends ConsumerState<MfaScreen> {
           code: recovery ? null : text,
           recoveryCode: recovery ? text : null,
         );
-    if (mounted) context.go(Routes.events);
+    if (mounted) context.go(Routes.home);
   });
 
   void _onResend() => unawaited(

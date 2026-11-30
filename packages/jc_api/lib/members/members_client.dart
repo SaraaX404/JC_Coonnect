@@ -22,9 +22,9 @@ import 'package:retrofit/retrofit.dart'
 import '../alumni/models/paginated_connection_list.dart'
     show PaginatedConnectionList;
 import '../auth/models/empty_envelope.dart' show EmptyEnvelope;
-import '../invitations/models/document_envelope.dart' show DocumentEnvelope;
-import '../invitations/models/document_upload_envelope.dart'
+import '../events/models/document_upload_envelope.dart'
     show DocumentUploadEnvelope;
+import '../invitations/models/document_envelope.dart' show DocumentEnvelope;
 import 'models/document_confirm_request.dart' show DocumentConfirmRequest;
 import 'models/document_upload_request_request.dart'
     show DocumentUploadRequestRequest;

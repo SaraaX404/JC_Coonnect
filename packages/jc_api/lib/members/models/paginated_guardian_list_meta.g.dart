@@ -9,11 +9,12 @@ part of 'paginated_guardian_list_meta.dart';
 PaginatedGuardianListMeta _$PaginatedGuardianListMetaFromJson(
   Map<String, dynamic> json,
 ) {
-  $checkKeys(json, disallowNullValues: const ['counts']);
+  $checkKeys(json, disallowNullValues: const ['counts', 'total']);
   return PaginatedGuardianListMeta(
     next: json['next'] as String?,
     previous: json['previous'] as String?,
     counts: PaginatedGuardianListMeta._read_counts(json['counts']),
+    total: PaginatedGuardianListMeta._read_total(json['total']),
     additionalProperties:
         PaginatedGuardianListMeta._extras(json, 'additionalProperties') == null
         ? const {}
@@ -29,4 +30,5 @@ Map<String, dynamic> _$PaginatedGuardianListMetaToJson(
   'next': ?instance.next,
   'previous': ?instance.previous,
   'counts': ?PaginatedGuardianListMeta._write_counts(instance.counts),
+  'total': ?PaginatedGuardianListMeta._write_total(instance.total),
 };

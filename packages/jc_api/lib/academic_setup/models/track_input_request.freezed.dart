@@ -27,20 +27,20 @@ $TrackInputRequestCopyWith<TrackInputRequest> get copyWith => _$TrackInputReques
 @override
 bool operator ==(Object other) {
   final _this = this as TrackInputRequest;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TrackInputRequest&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.code, _this.code) || other.code == _this.code)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.isActive, _this.isActive) || other.isActive == _this.isActive)&&const DeepCollectionEquality().equals(other.additionalProperties, _this.additionalProperties));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TrackInputRequest&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.code, _this.code) || other.code == _this.code)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.isActive, _this.isActive) || other.isActive == _this.isActive)&&const DeepCollectionEquality().equals(other.gradeIds, _this.gradeIds)&&const DeepCollectionEquality().equals(other.additionalProperties, _this.additionalProperties));
 }
 
 
 @override
 int get hashCode {
   final _this = this as TrackInputRequest;
-  return Object.hash(runtimeType,_this.name,_this.code,_this.description,_this.isActive,const DeepCollectionEquality().hash(_this.additionalProperties));
+  return Object.hash(runtimeType,_this.name,_this.code,_this.description,_this.isActive,const DeepCollectionEquality().hash(_this.gradeIds),const DeepCollectionEquality().hash(_this.additionalProperties));
 }
 
 @override
 String toString() {
   final _this = this as TrackInputRequest;
-  return 'TrackInputRequest(name: ${_this.name}, code: ${_this.code}, description: ${_this.description}, isActive: ${_this.isActive}, additionalProperties: ${_this.additionalProperties})';
+  return 'TrackInputRequest(name: ${_this.name}, code: ${_this.code}, description: ${_this.description}, isActive: ${_this.isActive}, gradeIds: ${_this.gradeIds}, additionalProperties: ${_this.additionalProperties})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $TrackInputRequestCopyWith<$Res>  {
   factory $TrackInputRequestCopyWith(TrackInputRequest value, $Res Function(TrackInputRequest) _then) = _$TrackInputRequestCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(required: true, disallowNullValue: true) String name,@JsonKey(disallowNullValue: true, includeIfNull: false) String? code,@JsonKey(disallowNullValue: true, includeIfNull: false) String? description,@JsonKey(name: "is_active", disallowNullValue: true, readValue: TrackInputRequest._presentValue, fromJson: TrackInputRequest._read_isActive, toJson: TrackInputRequest._write_isActive) bool isActive,@JsonKey(readValue: TrackInputRequest._extras, fromJson: TrackInputRequest._readExtras, includeToJson: false) Map<String, Object?> additionalProperties
+@JsonKey(required: true, disallowNullValue: true) String name,@JsonKey(disallowNullValue: true, includeIfNull: false) String? code,@JsonKey(disallowNullValue: true, includeIfNull: false) String? description,@JsonKey(name: "is_active", disallowNullValue: true, readValue: TrackInputRequest._presentValue, fromJson: TrackInputRequest._read_isActive, toJson: TrackInputRequest._write_isActive) bool isActive,@JsonKey(name: "grade_ids", required: true, disallowNullValue: true) List<String> gradeIds,@JsonKey(readValue: TrackInputRequest._extras, fromJson: TrackInputRequest._readExtras, includeToJson: false) Map<String, Object?> additionalProperties
 });
 
 
@@ -68,13 +68,14 @@ class _$TrackInputRequestCopyWithImpl<$Res>
 
 /// Create a copy of TrackInputRequest
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? code = freezed,Object? description = freezed,Object? isActive = null,Object? additionalProperties = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? code = freezed,Object? description = freezed,Object? isActive = null,Object? gradeIds = null,Object? additionalProperties = null,}) {
   return _then(TrackInputRequest(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,code: freezed == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
 as String?,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String?,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
-as bool,additionalProperties: null == additionalProperties ? _self.additionalProperties : additionalProperties // ignore: cast_nullable_to_non_nullable
+as bool,gradeIds: null == gradeIds ? _self.gradeIds : gradeIds // ignore: cast_nullable_to_non_nullable
+as List<String>,additionalProperties: null == additionalProperties ? _self.additionalProperties : additionalProperties // ignore: cast_nullable_to_non_nullable
 as Map<String, Object?>,
   ));
 }

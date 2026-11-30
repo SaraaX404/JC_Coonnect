@@ -178,18 +178,6 @@ abstract class AppLocalizations {
   /// **'Browse events'**
   String get calendarBrowseEvents;
 
-  /// Events calendar: empty day.
-  ///
-  /// In en, this message translates to:
-  /// **'No events, sport fixtures or club meetings on this day.'**
-  String get calendarEmptyDay;
-
-  /// Events calendar: header for the selected day.
-  ///
-  /// In en, this message translates to:
-  /// **'Events on {month} {day}'**
-  String calendarEventsOnDay(String month, int day);
-
   /// My calendar screen: filter chip showing every kind.
   ///
   /// In en, this message translates to:
@@ -363,12 +351,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Continue'**
   String get commonContinue;
-
-  /// Shared: date.
-  ///
-  /// In en, this message translates to:
-  /// **'Date'**
-  String get commonDate;
 
   /// Shared: date of birth.
   ///
@@ -556,58 +538,22 @@ abstract class AppLocalizations {
   /// **'Enter amount'**
   String get donationAmountHint;
 
-  /// Event donation screen: amount label.
-  ///
-  /// In en, this message translates to:
-  /// **'Amount'**
-  String get donationAmountLabel;
-
   /// Event donation screen: choose amount.
   ///
   /// In en, this message translates to:
   /// **'Choose an amount'**
   String get donationChooseAmount;
 
-  /// Event donation screen: continue to payment.
-  ///
-  /// In en, this message translates to:
-  /// **'Continue to payment'**
-  String get donationContinueToPayment;
-
-  /// Event donation screen: description.
-  ///
-  /// In en, this message translates to:
-  /// **'Every contribution helps JC keep community events accessible.'**
-  String get donationDescription;
-
-  /// Event donation screen: heading.
-  ///
-  /// In en, this message translates to:
-  /// **'Support this event'**
-  String get donationHeading;
-
-  /// Event donation screen: other amount.
-  ///
-  /// In en, this message translates to:
-  /// **'Other'**
-  String get donationOtherAmount;
-
-  /// Event donation screen: step title.
-  ///
-  /// In en, this message translates to:
-  /// **'Donation'**
-  String get donationStepTitle;
-
   /// Event donation screen: thanks message.
   ///
   /// In en, this message translates to:
-  /// **'Thank you. Your donation has been recorded.'**
+  /// **'We’re truly grateful for your support—it helps us continue making an impact through our events, sports, and education.'**
   String get donationThanksMessage;
 
   /// Event donation screen: title.
   ///
   /// In en, this message translates to:
-  /// **'Donate to event'**
+  /// **'Donate to Event'**
   String get donationTitle;
 
   /// Education screen: change.
@@ -679,7 +625,7 @@ abstract class AppLocalizations {
   /// Event list card: rsvp.
   ///
   /// In en, this message translates to:
-  /// **'+ RSVP'**
+  /// **'RSVP'**
   String get eventCardRsvp;
 
   /// Event detail screen: about.
@@ -699,12 +645,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add to Calendar'**
   String get eventDetailAddToCalendar;
-
-  /// Event detail screen: added to calendar.
-  ///
-  /// In en, this message translates to:
-  /// **'Event added to your calendar.'**
-  String get eventDetailAddedToCalendar;
 
   /// Event detail screen: are you going.
   ///
@@ -733,7 +673,7 @@ abstract class AppLocalizations {
   /// Event detail screen: event date and time.
   ///
   /// In en, this message translates to:
-  /// **'{date} · {time} EST'**
+  /// **'{date} · {time}'**
   String eventDetailDateTimeValue(String date, String time);
 
   /// Event detail screen: donate.
@@ -832,12 +772,6 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 Event} other{{count} Events}}'**
   String eventsCount(int count);
 
-  /// Events screen: empty description.
-  ///
-  /// In en, this message translates to:
-  /// **'Try another search or clear your filters to see more of the JC community calendar.'**
-  String get eventsEmptyDescription;
-
   /// Events screen: empty title.
   ///
   /// In en, this message translates to:
@@ -847,14 +781,8 @@ abstract class AppLocalizations {
   /// Events screen: filter title.
   ///
   /// In en, this message translates to:
-  /// **'Filter events'**
+  /// **'Filters'**
   String get eventsFilterTitle;
-
-  /// Events screen: my calendar.
-  ///
-  /// In en, this message translates to:
-  /// **'My calendar'**
-  String get eventsMyCalendar;
 
   /// Events screen: search hint.
   ///
@@ -987,6 +915,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Guardian'**
   String get guardianTitle;
+
+  /// Home screen: link from upcoming events to My calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get homeCalendarLink;
+
+  /// Home screen: tooltip of the calendar button in the header.
+  ///
+  /// In en, this message translates to:
+  /// **'My calendar'**
+  String get homeCalendarTooltip;
+
+  /// Home screen: year the school was founded, next to its name.
+  ///
+  /// In en, this message translates to:
+  /// **'Est. 1789'**
+  String get homeEstablished;
+
+  /// Home screen: section heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest news'**
+  String get homeLatestNews;
+
+  /// Home screen: tooltip of the bell button in the header.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get homeNotificationsTooltip;
+
+  /// Home screen: school name above the greeting.
+  ///
+  /// In en, this message translates to:
+  /// **'JAMAICA COLLEGE'**
+  String get homeSchoolName;
+
+  /// Home screen: link to every news item.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get homeSeeAll;
+
+  /// Home screen: tile for the alumni network.
+  ///
+  /// In en, this message translates to:
+  /// **'Alumni Connect'**
+  String get homeTileAlumni;
+
+  /// Home screen: tile for donations.
+  ///
+  /// In en, this message translates to:
+  /// **'Donations'**
+  String get homeTileDonations;
+
+  /// Home screen: tile that opens education.
+  ///
+  /// In en, this message translates to:
+  /// **'Education'**
+  String get homeTileEducation;
+
+  /// Home screen: tile that opens events.
+  ///
+  /// In en, this message translates to:
+  /// **'Events'**
+  String get homeTileEvents;
+
+  /// Home screen: tile for the school shop.
+  ///
+  /// In en, this message translates to:
+  /// **'Merchandise'**
+  String get homeTileMerchandise;
+
+  /// Home screen: tile for school payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get homeTilePayments;
+
+  /// Home screen: section heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming events'**
+  String get homeUpcomingEvents;
+
+  /// Home screen: greeting with the member’s first name.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back, {name}'**
+  String homeWelcome(String name);
 
   /// Lesson overview screen: about.
   ///
@@ -2127,6 +2145,828 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'v2.4.0 • True Blue Secure Connect'**
   String get welcomeVersion;
+
+  /// Close button tooltip (toasts, sheets).
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get commonClose;
+
+  /// Cancel button.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get commonCancel;
+
+  /// Yes button in confirm sheets.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get commonYes;
+
+  /// No button in confirm sheets.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get commonNo;
+
+  /// Events search: leaves search and clears the field.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get eventsSearchCancel;
+
+  /// Events: clears the search field (tooltip and empty state button).
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get eventsClearSearch;
+
+  /// Search results header.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 result for “{query}”} other{{count} results for “{query}”}}'**
+  String eventsResultsFor(int count, String query);
+
+  /// Events: search found nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn’t find anything for “{query}”. Try a different keyword or clear your filters.'**
+  String eventsNoResultsMessage(String query);
+
+  /// Events: filters found nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No events match your filters'**
+  String get eventsNoFilterMatchesTitle;
+
+  /// Events: filters found nothing, message.
+  ///
+  /// In en, this message translates to:
+  /// **'Try fewer filters or a different date.'**
+  String get eventsNoFilterMatchesMessage;
+
+  /// Events: clears the filters (empty state button).
+  ///
+  /// In en, this message translates to:
+  /// **'Reset filters'**
+  String get eventsResetFilters;
+
+  /// Events: nothing scheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'No upcoming events'**
+  String get eventsNoUpcomingTitle;
+
+  /// Events: nothing scheduled, message.
+  ///
+  /// In en, this message translates to:
+  /// **'New events from the JC community will show up here.'**
+  String get eventsNoUpcomingMessage;
+
+  /// Events: list failed to load.
+  ///
+  /// In en, this message translates to:
+  /// **'Can’t load events'**
+  String get eventsLoadErrorTitle;
+
+  /// Events: list failed to load, message.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get eventsLoadErrorMessage;
+
+  /// Events list: section after "This week".
+  ///
+  /// In en, this message translates to:
+  /// **'Coming up'**
+  String get eventsLater;
+
+  /// Events: active filters and how many events match, e.g. "Academic · This month — 2 events".
+  ///
+  /// In en, this message translates to:
+  /// **'{filters} — {count, plural, =1{1 event} other{{count} events}}'**
+  String eventsFilterSummary(String filters, int count);
+
+  /// Events: clears every filter.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all'**
+  String get eventsClearAll;
+
+  /// Events: tooltip of the calendar button while the calendar shows.
+  ///
+  /// In en, this message translates to:
+  /// **'List view'**
+  String get eventsListView;
+
+  /// Event category group (chips, filter sheet, card label).
+  ///
+  /// In en, this message translates to:
+  /// **'{group, select, sports{Sports} academic{Academic} arts_culture{Arts} community{Community} other{Other}}'**
+  String eventsCategoryGroup(String group);
+
+  /// Event card category, e.g. "Academic • STEM".
+  ///
+  /// In en, this message translates to:
+  /// **'{group} • {category}'**
+  String eventsCategoryLabel(String group, String category);
+
+  /// Filter sheet date choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Any time'**
+  String get eventsDateAnyTime;
+
+  /// Filter sheet date choice.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get eventsDateThisMonth;
+
+  /// Filter sheet date choice: opens the range picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date range…'**
+  String get eventsDatePickRange;
+
+  /// Filter sheet: the picked date range.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} – {end}'**
+  String eventsDateRange(String start, String end);
+
+  /// Filter sheet section.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get eventsFilterCategory;
+
+  /// Filter sheet section.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get eventsFilterDate;
+
+  /// Filter sheet section.
+  ///
+  /// In en, this message translates to:
+  /// **'Show only'**
+  String get eventsFilterShowOnly;
+
+  /// Filter sheet checkbox.
+  ///
+  /// In en, this message translates to:
+  /// **'I’m going'**
+  String get eventsFilterGoing;
+
+  /// Filter sheet checkbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Donations open'**
+  String get eventsFilterDonationsOpen;
+
+  /// Filter sheet checkbox hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Events accepting contributions'**
+  String get eventsFilterDonationsOpenHint;
+
+  /// Filter sheet checkbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Has spots left'**
+  String get eventsFilterHasSpots;
+
+  /// Filter sheet: clears the filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get eventsFilterReset;
+
+  /// Filter sheet: applies the filters; live count.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No events} =1{Show 1 event} other{Show {count} events}}'**
+  String eventsFilterShow(int count);
+
+  /// Calendar view tooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get eventsCalendarPreviousMonth;
+
+  /// Calendar view tooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get eventsCalendarNextMonth;
+
+  /// Calendar view: events on the selected day.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No events} =1{1 event} other{{count} events}}'**
+  String eventsDayCount(int count);
+
+  /// Calendar view: selected day has no events.
+  ///
+  /// In en, this message translates to:
+  /// **'No events on this day.'**
+  String get eventsCalendarEmptyDay;
+
+  /// Event card: the user joined.
+  ///
+  /// In en, this message translates to:
+  /// **'Going'**
+  String get eventCardGoing;
+
+  /// Event card: the user is on the waitlist.
+  ///
+  /// In en, this message translates to:
+  /// **'Waitlisted'**
+  String get eventCardWaitlisted;
+
+  /// Event card and detail: the event was cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get eventCardCancelled;
+
+  /// Event card: people going.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} going'**
+  String eventGoingCount(int count);
+
+  /// Event start and end time.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} – {end}'**
+  String eventTimeRange(String start, String end);
+
+  /// Comment age in minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}m ago'**
+  String eventTimeAgoMinutes(int count);
+
+  /// Comment age in hours.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}h ago'**
+  String eventTimeAgoHours(int count);
+
+  /// Comment age in days.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}d ago'**
+  String eventTimeAgoDays(int count);
+
+  /// Badge for a member type (comments, participants).
+  ///
+  /// In en, this message translates to:
+  /// **'{type, select, student{Student} staff{Staff} alumni{Old boy} guardian{Parent} admin{Staff} other{Member}}'**
+  String eventMemberType(String type);
+
+  /// Participants: the user’s own row.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get eventYou;
+
+  /// RSVP error event_full.
+  ///
+  /// In en, this message translates to:
+  /// **'This event just filled up.'**
+  String get eventErrorFull;
+
+  /// Error event_cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'This event was cancelled.'**
+  String get eventErrorCancelled;
+
+  /// RSVP error event_ended.
+  ///
+  /// In en, this message translates to:
+  /// **'This event has already ended.'**
+  String get eventErrorEnded;
+
+  /// RSVP error rsvp_closed.
+  ///
+  /// In en, this message translates to:
+  /// **'This event doesn’t take RSVPs.'**
+  String get eventErrorRsvpClosed;
+
+  /// Join failed toast (3.6).
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t join this event. Please try again.'**
+  String get eventJoinFailed;
+
+  /// Event details: 404.
+  ///
+  /// In en, this message translates to:
+  /// **'This event isn’t available'**
+  String get eventDetailNotAvailableTitle;
+
+  /// Event details: 404 message.
+  ///
+  /// In en, this message translates to:
+  /// **'It may have been removed, or it isn’t open to you.'**
+  String get eventDetailNotAvailableMessage;
+
+  /// Event details: cancelled banner.
+  ///
+  /// In en, this message translates to:
+  /// **'This event was cancelled'**
+  String get eventDetailCancelledTitle;
+
+  /// Event details: sessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Agenda'**
+  String get eventDetailAgenda;
+
+  /// RSVP card pill when going.
+  ///
+  /// In en, this message translates to:
+  /// **'● Confirmed'**
+  String get eventDetailConfirmed;
+
+  /// RSVP card pill when on the waitlist.
+  ///
+  /// In en, this message translates to:
+  /// **'● Waitlisted'**
+  String get eventDetailWaitlisted;
+
+  /// RSVP card pill for a cancelled event.
+  ///
+  /// In en, this message translates to:
+  /// **'● Cancelled'**
+  String get eventDetailCancelledPill;
+
+  /// RSVP card pill when the event has a capacity.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{● Full} =1{● 1 spot left} other{● {count} spots left}}'**
+  String eventDetailSpotsLeft(int count);
+
+  /// RSVP card and cancel sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel RSVP'**
+  String get eventDetailCancelRsvp;
+
+  /// RSVP card when waitlisted.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave waitlist'**
+  String get eventDetailLeaveWaitlist;
+
+  /// RSVP card and toast when waitlisted.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re on the waitlist. We’ll email you if a spot opens.'**
+  String get eventDetailOnWaitlist;
+
+  /// RSVP card.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 person going} other{{count} people going}}'**
+  String eventDetailPeopleGoing(int count);
+
+  /// Funding card supporters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 supporter} other{{count} supporters}}'**
+  String eventSupporters(int count);
+
+  /// Join confirm sheet (3.1).
+  ///
+  /// In en, this message translates to:
+  /// **'Do you want to join this event?'**
+  String get eventJoinConfirmTitle;
+
+  /// Join success toast (3.2).
+  ///
+  /// In en, this message translates to:
+  /// **'You’ve successfully joined this event!'**
+  String get eventJoinedToast;
+
+  /// After joining (3.3).
+  ///
+  /// In en, this message translates to:
+  /// **'You’re going!'**
+  String get eventJoinedSheetTitle;
+
+  /// After joining (3.3).
+  ///
+  /// In en, this message translates to:
+  /// **'Add “{title}” to your calendar and we’ll remind you so you don’t miss it.'**
+  String eventJoinedSheetMessage(String title);
+
+  /// After joining (3.3).
+  ///
+  /// In en, this message translates to:
+  /// **'Add to calendar & remind me'**
+  String get eventJoinedSheetAdd;
+
+  /// After joining (3.3).
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get eventJoinedSheetNotNow;
+
+  /// Cancel RSVP sheet (3.4).
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel your RSVP?'**
+  String get eventCancelRsvpTitle;
+
+  /// Cancel RSVP sheet (3.4).
+  ///
+  /// In en, this message translates to:
+  /// **'Your spot will be released and the organizers will be notified. You can rejoin later if spots are still available.'**
+  String get eventCancelRsvpMessage;
+
+  /// Cancel RSVP / decline sheets: keeps the RSVP.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep my spot'**
+  String get eventKeepMySpot;
+
+  /// Cancel RSVP result toast (3.5).
+  ///
+  /// In en, this message translates to:
+  /// **'Your RSVP was cancelled.'**
+  String get eventRsvpCancelledToast;
+
+  /// Reaction button tooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, like{Like} heart{Love} celebrate{Celebrate} clap{Clap} other{React}}'**
+  String eventReaction(String kind);
+
+  /// Comment composer send button.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get eventCommentSend;
+
+  /// Comment action.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get eventCommentReply;
+
+  /// Comment like button tooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Like'**
+  String get eventCommentLike;
+
+  /// Comment action (own comments) and its confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get eventCommentDelete;
+
+  /// Delete comment sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this comment?'**
+  String get eventCommentDeleteTitle;
+
+  /// Event details: opens the comments list.
+  ///
+  /// In en, this message translates to:
+  /// **'View all {count} comments'**
+  String eventCommentsViewAll(int count);
+
+  /// Comments empty state (2.7).
+  ///
+  /// In en, this message translates to:
+  /// **'No comments yet'**
+  String get eventCommentsEmptyTitle;
+
+  /// Comments empty state (2.7).
+  ///
+  /// In en, this message translates to:
+  /// **'Be the first to share a thought about this event.'**
+  String get eventCommentsEmptyMessage;
+
+  /// Comments sort.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest'**
+  String get eventCommentsNewest;
+
+  /// Comments sort: most liked.
+  ///
+  /// In en, this message translates to:
+  /// **'Top'**
+  String get eventCommentsTop;
+
+  /// Comment composer while replying.
+  ///
+  /// In en, this message translates to:
+  /// **'Replying to {name}'**
+  String eventCommentReplyingTo(String name);
+
+  /// Comment: shows its replies.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{View 1 reply} other{View {count} replies}}'**
+  String eventCommentReplies(int count);
+
+  /// Comment: hides its replies.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide replies'**
+  String get eventCommentHideReplies;
+
+  /// Participants screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'Participants'**
+  String get eventParticipantsTitle;
+
+  /// Participants search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search participants'**
+  String get eventParticipantsSearchHint;
+
+  /// Participants: the selected chip with its count, e.g. "All 86".
+  ///
+  /// In en, this message translates to:
+  /// **'{label} {count}'**
+  String eventParticipantsChip(String label, int count);
+
+  /// Participants filter chip.
+  ///
+  /// In en, this message translates to:
+  /// **'{type, select, student{Students} staff{Staff} alumni{Old boys} guardian{Parents} other{All}}'**
+  String eventParticipantsType(String type);
+
+  /// Participants list header.
+  ///
+  /// In en, this message translates to:
+  /// **'Going'**
+  String get eventParticipantsGoing;
+
+  /// Participants: the user’s own row action.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline Attendance'**
+  String get eventParticipantsDecline;
+
+  /// Participants: floating join button.
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get eventParticipantsJoin;
+
+  /// Participants empty state (4.4).
+  ///
+  /// In en, this message translates to:
+  /// **'No one has joined yet'**
+  String get eventParticipantsEmptyTitle;
+
+  /// Participants empty state (4.4).
+  ///
+  /// In en, this message translates to:
+  /// **'Be the first to join this event and invite others along.'**
+  String get eventParticipantsEmptyMessage;
+
+  /// Participants empty state action.
+  ///
+  /// In en, this message translates to:
+  /// **'Join event'**
+  String get eventParticipantsJoinEvent;
+
+  /// Participants: search found nobody.
+  ///
+  /// In en, this message translates to:
+  /// **'No participants found'**
+  String get eventParticipantsNoResults;
+
+  /// Decline sheet (4.6).
+  ///
+  /// In en, this message translates to:
+  /// **'Decline attendance?'**
+  String get eventDeclineTitle;
+
+  /// Decline sheet (4.6).
+  ///
+  /// In en, this message translates to:
+  /// **'Your spot will be released and you’ll be removed from the participants list. You can rejoin later if spots are still available.'**
+  String get eventDeclineMessage;
+
+  /// Decline sheet destructive action.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline attendance'**
+  String get eventDeclineConfirm;
+
+  /// Donate form funding header.
+  ///
+  /// In en, this message translates to:
+  /// **'Help fund this event'**
+  String get donationHelpFund;
+
+  /// Donate form: funded percent.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%'**
+  String donationPercent(int percent);
+
+  /// Donate: custom amount chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get donationCustom;
+
+  /// Donate: custom amount field.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom amount ({currency})'**
+  String donationCustomLabel(String currency);
+
+  /// Donate: amount too small.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum donation is {amount}'**
+  String donationMinimum(String amount);
+
+  /// Donate: amount too large.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum donation is {amount}'**
+  String donationMaximum(String amount);
+
+  /// Donate: message field.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave a message of support (optional)'**
+  String get donationMessageLabel;
+
+  /// Donate: message hint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Fervet Opus in Campis! Go Robotics!'**
+  String get donationMessageHint;
+
+  /// Donate: anonymous switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Donate anonymously'**
+  String get donationAnonymous;
+
+  /// Donate: anonymous switch hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide your name from the public roll'**
+  String get donationAnonymousHint;
+
+  /// Donate button.
+  ///
+  /// In en, this message translates to:
+  /// **'Donate {amount}'**
+  String donationSubmit(String amount);
+
+  /// Donate button while paying (5.5).
+  ///
+  /// In en, this message translates to:
+  /// **'Processing…'**
+  String get donationProcessing;
+
+  /// Donate: under the button.
+  ///
+  /// In en, this message translates to:
+  /// **'256-bit SSL encrypted · Secure payment via JC Trust'**
+  String get donationSecure;
+
+  /// Merchant name on the card payment sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Jamaica College'**
+  String get donationMerchant;
+
+  /// Donation success (5.6).
+  ///
+  /// In en, this message translates to:
+  /// **'Thank You for Your Donation!'**
+  String get donationThanksTitle;
+
+  /// Donation receipt row.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get donationReceiptAmount;
+
+  /// Donation receipt row.
+  ///
+  /// In en, this message translates to:
+  /// **'Event'**
+  String get donationReceiptEvent;
+
+  /// Donation receipt row.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get donationReceiptPayment;
+
+  /// Donation receipt row.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get donationReceiptDate;
+
+  /// Donation receipt row.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt no.'**
+  String get donationReceiptNumber;
+
+  /// Donation receipt: the card.
+  ///
+  /// In en, this message translates to:
+  /// **'{brand} •••• {last4}'**
+  String donationCard(String brand, String last4);
+
+  /// Donation success.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to event'**
+  String get donationBackToEvent;
+
+  /// Donation success.
+  ///
+  /// In en, this message translates to:
+  /// **'Email me a receipt'**
+  String get donationEmailReceipt;
+
+  /// Toast after emailing the receipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt sent to your email.'**
+  String get donationReceiptSent;
+
+  /// Receipt not_completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your receipt will be ready once the payment is confirmed.'**
+  String get donationReceiptNotReady;
+
+  /// Donation failed (5.7).
+  ///
+  /// In en, this message translates to:
+  /// **'Payment didn’t go through'**
+  String get donationFailedTitle;
+
+  /// Donation failed (5.7).
+  ///
+  /// In en, this message translates to:
+  /// **'Your card was declined. You haven’t been charged. Please try again or use a different payment method.'**
+  String get donationFailedMessage;
+
+  /// Donation failed (5.7).
+  ///
+  /// In en, this message translates to:
+  /// **'Use another payment method'**
+  String get donationOtherMethod;
+
+  /// Donation failed (5.7).
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel donation'**
+  String get donationCancel;
+
+  /// Donation still pending after 30 s.
+  ///
+  /// In en, this message translates to:
+  /// **'We’re confirming your payment'**
+  String get donationConfirmingTitle;
+
+  /// Donation still pending after 30 s.
+  ///
+  /// In en, this message translates to:
+  /// **'This can take a minute. We’ll email your receipt as soon as it’s confirmed.'**
+  String get donationConfirmingMessage;
+
+  /// Error donations_closed.
+  ///
+  /// In en, this message translates to:
+  /// **'This event isn’t taking donations any more.'**
+  String get donationErrorClosed;
+
+  /// Donate form: the event date and venue under its title.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} · {venue}'**
+  String donationEventLine(String date, String venue);
 }
 
 class _AppLocalizationsDelegate

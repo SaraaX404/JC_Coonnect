@@ -2,6 +2,8 @@
 
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import 'ref.dart';
+
 part 'track.freezed.dart';
 part 'track.g.dart';
 
@@ -24,6 +26,20 @@ class const Track({
   @JsonKey(name: "is_active", required: true, disallowNullValue: true)
   required final bool isActive,
 
+  /// Grades the track applies to.
+  @JsonKey(required: true, disallowNullValue: true)
+  required final List<Ref> grades,
+
+  /// Students enrolled (not left) in the current academic year.
+  @JsonKey(
+    name: "student_count",
+    required: true,
+    disallowNullValue: true,
+    fromJson: Track._read_studentCount,
+    toJson: Track._write_studentCount,
+  )
+  required final int studentCount,
+
   @JsonKey(
     name: "archived_at",
     required: true,
@@ -45,11 +61,15 @@ class const Track({
     "code",
     "description",
     "is_active",
+    "grades",
+    "student_count",
     "archived_at",
   };
 
   factory Track.fromJson(Map<String, Object?> json) => _$TrackFromJson(json);
 
+  static int _read_studentCount(Object? value) => _readJsonInteger(value);
+  static Object? _write_studentCount(int value) => value;
   static DateTime? _read_archivedAt(Object? value) =>
       value == null ? null : DateTime.parse(value as String).toUtc();
   static Object? _write_archivedAt(DateTime? value) =>
@@ -65,4 +85,14 @@ class const Track({
       if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
     ..._$TrackToJson(this),
   };
+}
+
+int _readJsonInteger(Object? value) {
+  if (value is int) {
+    return value;
+  }
+  if (value is double && value.isFinite && value == value.toInt()) {
+    return value.toInt();
+  }
+  throw FormatException('Expected a JSON integer.', value);
 }

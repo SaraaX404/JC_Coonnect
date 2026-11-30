@@ -18,6 +18,7 @@ Grade _$GradeFromJson(Map<String, dynamic> json) {
       'is_active',
       'archived_at',
       'class_count',
+      'student_count',
     ],
     disallowNullValues: const [
       'id',
@@ -27,6 +28,7 @@ Grade _$GradeFromJson(Map<String, dynamic> json) {
       'sort_order',
       'is_active',
       'class_count',
+      'student_count',
     ],
   );
   return Grade(
@@ -38,6 +40,7 @@ Grade _$GradeFromJson(Map<String, dynamic> json) {
     isActive: json['is_active'] as bool,
     archivedAt: Grade._read_archivedAt(json['archived_at']),
     classCount: Grade._read_classCount(json['class_count']),
+    studentCount: Grade._read_studentCount(json['student_count']),
     additionalProperties: Grade._extras(json, 'additionalProperties') == null
         ? const {}
         : Grade._readExtras(Grade._extras(json, 'additionalProperties')),
@@ -53,4 +56,5 @@ Map<String, dynamic> _$GradeToJson(Grade instance) => <String, dynamic>{
   'is_active': instance.isActive,
   'archived_at': Grade._write_archivedAt(instance.archivedAt),
   'class_count': ?Grade._write_classCount(instance.classCount),
+  'student_count': ?Grade._write_studentCount(instance.studentCount),
 };

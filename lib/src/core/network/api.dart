@@ -3,6 +3,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jc_api/jc_api.dart';
 import 'package:jc_connect_app/l10n/l10n.dart';
+import 'package:jc_connect_app/src/core/network/auth_interceptor.dart';
+import 'package:jc_connect_app/src/core/session/token_store.dart';
 
 /// From `--dart-define-from-file=env/<env>.json`, as [originFor] adjusts it.
 String get apiOrigin => originFor(
@@ -24,17 +26,28 @@ String originFor(String origin, TargetPlatform platform) =>
 const schoolId = String.fromEnvironment('SCHOOL_ID');
 
 /// The backend checks `X-Client` against the token audience on every call.
-final dioProvider = Provider<Dio>(
-  (ref) => Dio(
-    BaseOptions(
-      // Generated paths start with /api/v1.
-      baseUrl: apiOrigin,
-      connectTimeout: const Duration(seconds: 10),
-      receiveTimeout: const Duration(seconds: 30),
-      headers: {'X-Client': 'mobile'},
-    ),
-  ),
+BaseOptions get _options => BaseOptions(
+  // Generated paths start with /api/v1.
+  baseUrl: apiOrigin,
+  connectTimeout: const Duration(seconds: 10),
+  receiveTimeout: const Duration(seconds: 30),
+  headers: {'X-Client': 'mobile'},
 );
+
+/// Every call carries the access token (see [AuthInterceptor]).
+final dioProvider = Provider<Dio>((ref) {
+  final dio = Dio(_options);
+  final expired = ref.watch(sessionExpiredProvider);
+  dio.interceptors.add(
+    AuthInterceptor(
+      dio: dio,
+      tokens: ref.watch(tokenStoreProvider),
+      refreshDio: Dio(_options),
+      onExpired: () => expired.value = true,
+    ),
+  );
+  return dio;
+});
 
 /// The generated client (`packages/jc_api`, `make api`).
 final jcApiProvider = Provider<JcApi>((ref) => JcApi(ref.watch(dioProvider)));
@@ -52,6 +65,9 @@ class ApiException implements Exception {
   String message(AppLocalizations l10n) => status == null
       ? l10n.systemOfflineMessage
       : l10n.systemServerErrorMessage;
+
+  /// The server wasn't reached (no network, timeout).
+  bool get offline => status == null;
 
   @override
   String toString() => 'ApiException($status, $code)';

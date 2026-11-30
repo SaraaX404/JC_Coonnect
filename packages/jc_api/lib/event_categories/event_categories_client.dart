@@ -16,6 +16,9 @@ import 'package:retrofit/retrofit.dart'
         Headers,
         Path;
 
+import 'models/event_categories_list_category_group.dart'
+    as models
+    show EventCategoriesListCategoryGroup;
 import 'models/event_categories_list_status.dart'
     as models
     show EventCategoriesListStatus;
@@ -40,11 +43,7 @@ abstract class EventCategoriesClient {
 
   final Dio _transport;
 
-  /// View mixin: one required permission per HTTP method.
-  ///
-  /// ``required_perms = {"GET": "users.view", "POST": "users.manage"}``; a tuple
-  /// means any one of them (``("groups.manage", "clubs.manage_assigned")``).
-  /// A method missing from the map is denied (fail closed).
+  /// Search by name (`?search=`); filter with `?status=active|inactive|archived` (default: everything not archived); order by `name`, `category_group` or `created_at`. `meta.counts` has the rows per status for the other filters. Cursor pagination: follow `meta.next`. Needs `academic_setup.view`.
   Future<models.PaginatedEventCategoryList> eventCategoriesList({
     Map<String, Object?> extra = const {
       "openapi.security": [
@@ -60,6 +59,9 @@ abstract class EventCategoriesClient {
     },
     CancelToken? cancelToken,
     Options? options,
+
+    /// Only categories in this group.
+    models.EventCategoriesListCategoryGroup? categoryGroup,
 
     /// The pagination cursor value.
     String? cursor,
@@ -87,6 +89,7 @@ abstract class EventCategoriesClient {
       "/api/v1/event-categories",
       options: _options,
       queryParameters: <String, Object?>{
+        if (categoryGroup != null) "category_group": categoryGroup.toJson(),
         if (cursor != null) "cursor": cursor,
         if (ordering != null) "ordering": ordering,
         if (pageSize != null) "page_size": pageSize,
@@ -140,11 +143,7 @@ abstract class EventCategoriesClient {
     );
   }
 
-  /// View mixin: one required permission per HTTP method.
-  ///
-  /// ``required_perms = {"GET": "users.view", "POST": "users.manage"}``; a tuple
-  /// means any one of them (``("groups.manage", "clubs.manage_assigned")``).
-  /// A method missing from the map is denied (fail closed).
+  /// Names are unique per school. Needs `academic_setup.manage`.
   @POST('/api/v1/event-categories')
   @Headers({'Content-Type': 'application/json'})
   Future<EventCategoryEnvelope> eventCategoriesCreate({
@@ -198,11 +197,7 @@ abstract class EventCategoriesClient {
     );
   }
 
-  /// View mixin: one required permission per HTTP method.
-  ///
-  /// ``required_perms = {"GET": "users.view", "POST": "users.manage"}``; a tuple
-  /// means any one of them (``("groups.manage", "clubs.manage_assigned")``).
-  /// A method missing from the map is denied (fail closed).
+  /// One event category. Needs `academic_setup.view`.
   @GET('/api/v1/event-categories/{id}')
   Future<EventCategoryEnvelope> eventCategoriesRetrieve({
     @Extras()
@@ -223,11 +218,7 @@ abstract class EventCategoriesClient {
     @Path('id') required String id,
   });
 
-  /// View mixin: one required permission per HTTP method.
-  ///
-  /// ``required_perms = {"GET": "users.view", "POST": "users.manage"}``; a tuple
-  /// means any one of them (``("groups.manage", "clubs.manage_assigned")``).
-  /// A method missing from the map is denied (fail closed).
+  /// Partial update. Needs `academic_setup.manage`.
   Future<EventCategoryEnvelope> eventCategoriesPartialUpdate({
     Map<String, Object?> extra = const {
       "openapi.security": [
@@ -306,7 +297,7 @@ abstract class EventCategoriesClient {
     );
   }
 
-  /// `/archive` is the UI's delete; `/restore` brings it back.
+  /// `/archive` is the UI's delete; `/restore` brings it back. Both are idempotent and return the category. Needs `academic_setup.manage`.
   @POST('/api/v1/event-categories/{id}/archive')
   Future<EventCategoryEnvelope> eventCategoriesArchiveCreate({
     @Extras()
@@ -359,7 +350,7 @@ abstract class EventCategoriesClient {
     );
   }
 
-  /// `/archive` is the UI's delete; `/restore` brings it back.
+  /// `/archive` is the UI's delete; `/restore` brings it back. Both are idempotent and return the category. Needs `academic_setup.manage`.
   @POST('/api/v1/event-categories/{id}/restore')
   Future<EventCategoryEnvelope> eventCategoriesRestoreCreate({
     @Extras()

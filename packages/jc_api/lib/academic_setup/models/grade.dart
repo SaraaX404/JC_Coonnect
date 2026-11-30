@@ -60,6 +60,16 @@ class const Grade({
   )
   required final int classCount,
 
+  /// Students enrolled (not left) in the current academic year.
+  @JsonKey(
+    name: "student_count",
+    required: true,
+    disallowNullValue: true,
+    fromJson: Grade._read_studentCount,
+    toJson: Grade._write_studentCount,
+  )
+  required final int studentCount,
+
   @JsonKey(
     readValue: Grade._extras,
     fromJson: Grade._readExtras,
@@ -76,6 +86,7 @@ class const Grade({
     "is_active",
     "archived_at",
     "class_count",
+    "student_count",
   };
 
   factory Grade.fromJson(Map<String, Object?> json) => _$GradeFromJson(json);
@@ -90,6 +101,8 @@ class const Grade({
       value?.toUtc().toIso8601String();
   static int _read_classCount(Object? value) => _readJsonInteger(value);
   static Object? _write_classCount(int value) => value;
+  static int _read_studentCount(Object? value) => _readJsonInteger(value);
+  static Object? _write_studentCount(int value) => value;
   static Object? _extras(Map map, String _) => {
     for (final entry in map.entries)
       if (!_knownKeys.contains(entry.key)) entry.key as String: entry.value,

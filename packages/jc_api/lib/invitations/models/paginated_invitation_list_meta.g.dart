@@ -9,11 +9,12 @@ part of 'paginated_invitation_list_meta.dart';
 PaginatedInvitationListMeta _$PaginatedInvitationListMetaFromJson(
   Map<String, dynamic> json,
 ) {
-  $checkKeys(json, disallowNullValues: const ['counts']);
+  $checkKeys(json, disallowNullValues: const ['counts', 'total']);
   return PaginatedInvitationListMeta(
     next: json['next'] as String?,
     previous: json['previous'] as String?,
     counts: PaginatedInvitationListMeta._read_counts(json['counts']),
+    total: PaginatedInvitationListMeta._read_total(json['total']),
     additionalProperties:
         PaginatedInvitationListMeta._extras(json, 'additionalProperties') ==
             null
@@ -30,4 +31,5 @@ Map<String, dynamic> _$PaginatedInvitationListMetaToJson(
   'next': ?instance.next,
   'previous': ?instance.previous,
   'counts': ?PaginatedInvitationListMeta._write_counts(instance.counts),
+  'total': ?PaginatedInvitationListMeta._write_total(instance.total),
 };

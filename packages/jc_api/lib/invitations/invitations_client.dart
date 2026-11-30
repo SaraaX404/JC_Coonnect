@@ -17,13 +17,14 @@ import 'package:retrofit/retrofit.dart'
         Path,
         Query;
 
+import '../events/models/document_upload_envelope.dart'
+    show DocumentUploadEnvelope;
 import 'models/accept_request_request.dart' show AcceptRequest$Request;
 import 'models/applicant_confirm_request.dart' show ApplicantConfirmRequest;
 import 'models/applicant_upload_request_request.dart'
     show ApplicantUploadRequestRequest;
 import 'models/application_envelope.dart' show ApplicationEnvelope;
 import 'models/document_envelope.dart' show DocumentEnvelope;
-import 'models/document_upload_envelope.dart' show DocumentUploadEnvelope;
 import 'models/invitation_create_request.dart' show InvitationCreateRequest;
 import 'models/invitation_envelope.dart' show InvitationEnvelope;
 import 'models/invitation_preview_envelope.dart' show InvitationPreviewEnvelope;
