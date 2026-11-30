@@ -1,325 +1,215 @@
-import 'package:go_router/go_router.dart';
-import 'package:jc_connect_app/src/core/routing/routes.dart';
 import 'package:intl/intl.dart';
+import 'package:jc_api/jc_api.dart' as api;
 import 'package:jc_connect_app/l10n/l10n.dart';
-import 'package:jc_connect_app/src/features/events/data/mock_events.dart';
 import 'package:jc_connect_app/src/core/theme/jc_colors.dart';
-import 'package:jc_connect_app/src/core/theme/jc_text_styles.dart';
-import 'package:jc_connect_app/src/features/events/domain/event_record.dart';
 import 'package:material_ui/material_ui.dart';
 
-class EventCalendar extends StatefulWidget {
-  const EventCalendar({super.key, required this.events});
-  final List<EventRecord> events;
+/// The month grid of "Events — calendar view" (1.7): Sunday-first weeks,
+/// a gold dot under days with [events], today outlined, [selected] filled.
+class EventCalendar extends StatelessWidget {
+  const EventCalendar({
+    super.key,
+    required this.month,
+    required this.events,
+    required this.selected,
+    required this.onMonth,
+    required this.onDay,
+  });
+
+  /// The first day of the shown month (local).
+  final DateTime month;
+  final List<api.Event> events;
+  final DateTime selected;
+  final ValueChanged<DateTime> onMonth;
+  final ValueChanged<DateTime> onDay;
+
+  static bool sameDay(DateTime a, DateTime b) =>
+      a.year == b.year && a.month == b.month && a.day == b.day;
+
+  /// Whether [event] takes place on [day] (local), multi-day events included.
+  static bool on(api.Event event, DateTime day) {
+    final start = event.startsAt.toLocal();
+    final end = event.endsAt.toLocal();
+    final dayStart = DateTime(day.year, day.month, day.day);
+    return start.isBefore(dayStart.add(const Duration(days: 1))) &&
+        end.isAfter(dayStart);
+  }
 
   @override
-  State<EventCalendar> createState() => _EventCalendarState();
-}
-
-class _EventCalendarState extends State<EventCalendar> {
-  int selectedDay = 18;
-  final days = const [
-    26,
-    27,
-    28,
-    29,
-    30,
-    31,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14,
-    15,
-    16,
-    17,
-    18,
-    19,
-    20,
-    21,
-    22,
-    23,
-    24,
-    25,
-    26,
-    27,
-    28,
-    29,
-    30,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-  ];
-
-  List<EventRecord> get selectedEvents => widget.events.where((event) {
-    final day = int.tryParse(
-      event.date.split(' ').elementAt(1).replaceAll(',', ''),
-    );
-    return day == selectedDay;
-  }).toList();
-
-  @override
-  Widget build(BuildContext context) => ListView(
-    padding: const EdgeInsets.fromLTRB(12, 4, 12, 32),
-    children: [
-      Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          IconButton(onPressed: () {}, icon: const Icon(Icons.chevron_left)),
-          const Text(
-            mockCalendarMonth,
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-          ),
-          IconButton(onPressed: () {}, icon: const Icon(Icons.chevron_right)),
-        ],
-      ),
-      Container(
-        padding: const EdgeInsets.fromLTRB(8, 12, 8, 10),
-        decoration: BoxDecoration(
-          border: Border.all(color: JcColors.border),
-          borderRadius: BorderRadius.circular(14),
-        ),
-        child: Column(
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              // 2024-01-01 is a Monday, so this yields Mon..Sun initials.
-              children:
-                  List.generate(
-                        7,
-                        (i) => DateFormat.EEEEE(
-                          Localizations.localeOf(context).toString(),
-                        ).format(DateTime(2024, 1, 1 + i)),
-                      )
-                      .map(
-                        (day) => SizedBox(
-                          width: 34,
-                          child: Center(
-                            child: Text(day, style: JcTextStyles.small),
-                          ),
-                        ),
-                      )
-                      .toList(),
-            ),
-            const SizedBox(height: 8),
-            GridView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemCount: days.length,
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 7,
-                mainAxisExtent: 42,
-              ),
-              itemBuilder: (context, index) {
-                final day = days[index];
-                final inMonth = index >= 6 && index < 36;
-                final selected = inMonth && day == selectedDay;
-                final hasEvent = widget.events.any(
-                  (event) =>
-                      int.tryParse(
-                        event.date.split(' ').elementAt(1).replaceAll(',', ''),
-                      ) ==
-                      day,
-                );
-                return InkWell(
-                  onTap: inMonth
-                      ? () => setState(() => selectedDay = day)
-                      : null,
-                  child: Column(
-                    children: [
-                      Container(
-                        width: 30,
-                        height: 30,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: selected
-                              ? JcColors.primary
-                              : Colors.transparent,
-                          shape: BoxShape.circle,
-                        ),
-                        child: Text(
-                          '$day',
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: selected
-                                ? Colors.white
-                                : inMonth
-                                ? JcColors.text
-                                : JcColors.muted.withAlpha(100),
-                            fontWeight: selected
-                                ? FontWeight.w700
-                                : FontWeight.w400,
-                          ),
-                        ),
-                      ),
-                      if (hasEvent)
-                        Container(
-                          width: 4,
-                          height: 4,
-                          decoration: const BoxDecoration(
-                            color: JcColors.primary,
-                            shape: BoxShape.circle,
-                          ),
-                        ),
-                    ],
-                  ),
-                );
-              },
-            ),
-          ],
-        ),
-      ),
-      const SizedBox(height: 20),
-      Text(
-        context.l10n.calendarEventsOnDay(mockCalendarMonthName, selectedDay),
-        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-      ),
-      const SizedBox(height: 10),
-      if (selectedEvents.isEmpty)
-        Text(
-          context.l10n.calendarEmptyDay,
-          style: JcTextStyles.body,
-        )
-      else
-        ...selectedEvents.map(
-          (event) => Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: _EventCard(event: event),
-          ),
-        ),
-    ],
-  );
-}
-
-class _EventCard extends StatelessWidget {
-  const _EventCard({required this.event});
-  final EventRecord event;
-
-  @override
-  Widget build(BuildContext context) => InkWell(
-    onTap: () => context.push(Routes.event(event.id)),
-    borderRadius: BorderRadius.circular(14),
-    child: Container(
-      padding: const EdgeInsets.all(14),
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final locale = Localizations.localeOf(context).toString();
+    // DateTime.weekday: Monday 1 … Sunday 7; the grid starts on Sunday.
+    final first = month.subtract(Duration(days: month.weekday % 7));
+    final today = DateTime.now();
+    return Container(
+      padding: const EdgeInsets.fromLTRB(10, 10, 10, 6),
       decoration: BoxDecoration(
         color: Colors.white,
-        border: Border.all(color: JcColors.border),
         borderRadius: BorderRadius.circular(14),
         boxShadow: const [
           BoxShadow(
-            color: Color(0x08000000),
-            blurRadius: 8,
-            offset: Offset(0, 3),
+            color: JcColors.shadow,
+            blurRadius: 6,
+            offset: Offset(0, 2),
           ),
         ],
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                width: 48,
-                height: 48,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: JcColors.softBlue,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Icon(
-                  event.isSport
-                      ? Icons.sports_soccer_outlined
-                      : Icons.event_outlined,
-                  color: JcColors.primary,
-                  size: 24,
-                ),
+              _MonthButton(
+                tooltip: l10n.eventsCalendarPreviousMonth,
+                icon: Icons.chevron_left,
+                onTap: () => onMonth(DateTime(month.year, month.month - 1)),
               ),
-              const SizedBox(width: 12),
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 4,
-                      ),
-                      decoration: BoxDecoration(
-                        color: JcColors.softYellow,
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: Text(
-                        event.category,
-                        style: const TextStyle(
-                          fontSize: 11,
-                          color: JcColors.text,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 7),
-                    Text(
-                      event.title,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ],
+                child: Text(
+                  DateFormat.yMMMM(locale).format(month),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
-              const Icon(Icons.chevron_right, color: JcColors.muted),
+              _MonthButton(
+                tooltip: l10n.eventsCalendarNextMonth,
+                icon: Icons.chevron_right,
+                onTap: () => onMonth(DateTime(month.year, month.month + 1)),
+              ),
             ],
           ),
           const SizedBox(height: 12),
-          Text(event.description, style: JcTextStyles.small),
-          const SizedBox(height: 12),
-          Wrap(
-            spacing: 12,
-            runSpacing: 6,
+          Row(
             children: [
-              _EventMeta(
-                icon: Icons.calendar_today_outlined,
-                label: event.date,
-              ),
-              _EventMeta(icon: Icons.schedule_outlined, label: event.time),
-              _EventMeta(
-                icon: Icons.location_on_outlined,
-                label: event.location,
-              ),
+              // 2023-01-01 is a Sunday.
+              for (var i = 0; i < 7; i++)
+                Expanded(
+                  child: Text(
+                    DateFormat.EEEEE(locale).format(DateTime(2023, 1, 1 + i)),
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(fontSize: 12, color: JcColors.muted),
+                  ),
+                ),
             ],
           ),
+          const SizedBox(height: 4),
+          for (var week = 0; week < 6; week++)
+            Row(
+              children: [
+                for (var d = 0; d < 7; d++)
+                  Expanded(
+                    child: _Day(
+                      day: DateTime(
+                        first.year,
+                        first.month,
+                        first.day + week * 7 + d,
+                      ),
+                      month: month,
+                      today: today,
+                      selected: selected,
+                      events: events,
+                      onTap: onDay,
+                    ),
+                  ),
+              ],
+            ),
         ],
       ),
-    ),
-  );
+    );
+  }
 }
 
-class _EventMeta extends StatelessWidget {
-  const _EventMeta({required this.icon, required this.label});
-  final IconData icon;
-  final String label;
+class _Day extends StatelessWidget {
+  const _Day({
+    required this.day,
+    required this.month,
+    required this.today,
+    required this.selected,
+    required this.events,
+    required this.onTap,
+  });
+  final DateTime day;
+  final DateTime month;
+  final DateTime today;
+  final DateTime selected;
+  final List<api.Event> events;
+  final ValueChanged<DateTime> onTap;
 
   @override
-  Widget build(BuildContext context) => Row(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      Icon(icon, size: 14, color: JcColors.muted),
-      const SizedBox(width: 4),
-      Text(label, style: JcTextStyles.small),
-    ],
+  Widget build(BuildContext context) {
+    final inMonth = day.month == month.month;
+    final isSelected = EventCalendar.sameDay(day, selected);
+    final isToday = EventCalendar.sameDay(day, today);
+    final hasEvents = inMonth && events.any((e) => EventCalendar.on(e, day));
+    return InkWell(
+      onTap: inMonth ? () => onTap(day) : null,
+      customBorder: const CircleBorder(),
+      child: SizedBox(
+        height: 48,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              width: 36,
+              height: 36,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: isSelected ? JcColors.primary : null,
+                borderRadius: BorderRadius.circular(8),
+                border: isToday && !isSelected
+                    ? Border.all(color: JcColors.primary)
+                    : null,
+              ),
+              child: Text(
+                '${day.day}',
+                style: TextStyle(
+                  fontSize: 14,
+                  color: isSelected
+                      ? Colors.white
+                      : inMonth
+                      ? JcColors.text
+                      : JcColors.muted.withValues(alpha: 0.5),
+                  fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
+                ),
+              ),
+            ),
+            const SizedBox(height: 2),
+            Container(
+              width: 4,
+              height: 4,
+              decoration: BoxDecoration(
+                color: hasEvents ? JcColors.gold : null,
+                shape: BoxShape.circle,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _MonthButton extends StatelessWidget {
+  const _MonthButton({
+    required this.tooltip,
+    required this.icon,
+    required this.onTap,
+  });
+  final String tooltip;
+  final IconData icon;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => IconButton.outlined(
+    tooltip: tooltip,
+    onPressed: onTap,
+    icon: Icon(icon, size: 18),
+    style: IconButton.styleFrom(
+      side: const BorderSide(color: JcColors.border),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+    ),
   );
 }

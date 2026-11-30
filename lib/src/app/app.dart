@@ -1,19 +1,23 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jc_connect_app/l10n/l10n.dart';
 import 'package:jc_connect_app/src/app/router.dart';
+import 'package:jc_connect_app/src/core/session/token_store.dart';
 import 'package:jc_connect_app/src/core/theme/jc_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
-class JcConnectApp extends StatefulWidget {
+class JcConnectApp extends ConsumerStatefulWidget {
   const JcConnectApp({super.key});
 
   @override
-  State<JcConnectApp> createState() => _JcConnectAppState();
+  ConsumerState<JcConnectApp> createState() => _JcConnectAppState();
 }
 
-class _JcConnectAppState extends State<JcConnectApp> {
+class _JcConnectAppState extends ConsumerState<JcConnectApp> {
   // One router per app instance, so tests never share navigation state.
-  final GoRouter _router = createRouter();
+  late final GoRouter _router = createRouter(
+    sessionExpired: ref.read(sessionExpiredProvider),
+  );
 
   @override
   void dispose() {

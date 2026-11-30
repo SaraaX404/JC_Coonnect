@@ -24,6 +24,8 @@ abstract final class Routes {
   static const events = '/events';
   static String event(String id) => '/events/$id';
   static String eventDonate(String id) => '/events/$id/donate';
+  static String eventParticipants(String id) => '/events/$id/participants';
+  static String eventComments(String id) => '/events/$id/comments';
 
   static const education = '/education';
   static const lesson = '/education/lesson';

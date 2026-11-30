@@ -56,22 +56,6 @@
   "@calendarBrowseEvents": {
     "description": "My calendar screen: empty day button that opens events."
   },
-  "calendarEmptyDay": "No events, sport fixtures or club meetings on this day.",
-  "@calendarEmptyDay": {
-    "description": "Events calendar: empty day."
-  },
-  "calendarEventsOnDay": "Events on {month} {day}",
-  "@calendarEventsOnDay": {
-    "description": "Events calendar: header for the selected day.",
-    "placeholders": {
-      "month": {
-        "type": "String"
-      },
-      "day": {
-        "type": "int"
-      }
-    }
-  },
   "calendarFilterAll": "All",
   "@calendarFilterAll": {
     "description": "My calendar screen: filter chip showing every kind."
@@ -246,10 +230,6 @@
   "@commonContinue": {
     "description": "Shared: continue."
   },
-  "commonDate": "Date",
-  "@commonDate": {
-    "description": "Shared: date."
-  },
   "commonDateOfBirth": "Date of birth",
   "@commonDateOfBirth": {
     "description": "Shared: date of birth."
@@ -387,39 +367,15 @@
   "@donationAmountHint": {
     "description": "Event donation screen: amount hint."
   },
-  "donationAmountLabel": "Amount",
-  "@donationAmountLabel": {
-    "description": "Event donation screen: amount label."
-  },
   "donationChooseAmount": "Choose an amount",
   "@donationChooseAmount": {
     "description": "Event donation screen: choose amount."
   },
-  "donationContinueToPayment": "Continue to payment",
-  "@donationContinueToPayment": {
-    "description": "Event donation screen: continue to payment."
-  },
-  "donationDescription": "Every contribution helps JC keep community events accessible.",
-  "@donationDescription": {
-    "description": "Event donation screen: description."
-  },
-  "donationHeading": "Support this event",
-  "@donationHeading": {
-    "description": "Event donation screen: heading."
-  },
-  "donationOtherAmount": "Other",
-  "@donationOtherAmount": {
-    "description": "Event donation screen: other amount."
-  },
-  "donationStepTitle": "Donation",
-  "@donationStepTitle": {
-    "description": "Event donation screen: step title."
-  },
-  "donationThanksMessage": "Thank you. Your donation has been recorded.",
+  "donationThanksMessage": "We’re truly grateful for your support—it helps us continue making an impact through our events, sports, and education.",
   "@donationThanksMessage": {
     "description": "Event donation screen: thanks message."
   },
-  "donationTitle": "Donate to event",
+  "donationTitle": "Donate to Event",
   "@donationTitle": {
     "description": "Event donation screen: title."
   },
@@ -477,7 +433,7 @@
   "@educationViewTimetable": {
     "description": "Education screen: view timetable."
   },
-  "eventCardRsvp": "+ RSVP",
+  "eventCardRsvp": "RSVP",
   "@eventCardRsvp": {
     "description": "Event list card: rsvp."
   },
@@ -492,10 +448,6 @@
   "eventDetailAddToCalendar": "Add to Calendar",
   "@eventDetailAddToCalendar": {
     "description": "Event detail screen: add to calendar."
-  },
-  "eventDetailAddedToCalendar": "Event added to your calendar.",
-  "@eventDetailAddedToCalendar": {
-    "description": "Event detail screen: added to calendar."
   },
   "eventDetailAreYouGoing": "Are you going?",
   "@eventDetailAreYouGoing": {
@@ -513,7 +465,7 @@
   "@eventDetailDateTime": {
     "description": "Event detail screen: date time."
   },
-  "eventDetailDateTimeValue": "{date} · {time} EST",
+  "eventDetailDateTimeValue": "{date} · {time}",
   "@eventDetailDateTimeValue": {
     "description": "Event detail screen: event date and time.",
     "placeholders": {
@@ -609,21 +561,13 @@
       }
     }
   },
-  "eventsEmptyDescription": "Try another search or clear your filters to see more of the JC community calendar.",
-  "@eventsEmptyDescription": {
-    "description": "Events screen: empty description."
-  },
   "eventsEmptyTitle": "No events found",
   "@eventsEmptyTitle": {
     "description": "Events screen: empty title."
   },
-  "eventsFilterTitle": "Filter events",
+  "eventsFilterTitle": "Filters",
   "@eventsFilterTitle": {
     "description": "Events screen: filter title."
-  },
-  "eventsMyCalendar": "My calendar",
-  "@eventsMyCalendar": {
-    "description": "Events screen: my calendar."
   },
   "eventsSearchHint": "Search events",
   "@eventsSearchHint": {
@@ -1583,5 +1527,732 @@
   "welcomeVersion": "v2.4.0 • True Blue Secure Connect",
   "@welcomeVersion": {
     "description": "Welcome screen: version."
+  },
+  "commonClose": "Close",
+  "@commonClose": {
+    "description": "Close button tooltip (toasts, sheets)."
+  },
+  "commonCancel": "Cancel",
+  "@commonCancel": {
+    "description": "Cancel button."
+  },
+  "commonYes": "Yes",
+  "@commonYes": {
+    "description": "Yes button in confirm sheets."
+  },
+  "commonNo": "No",
+  "@commonNo": {
+    "description": "No button in confirm sheets."
+  },
+  "eventsSearchCancel": "Cancel",
+  "@eventsSearchCancel": {
+    "description": "Events search: leaves search and clears the field."
+  },
+  "eventsClearSearch": "Clear search",
+  "@eventsClearSearch": {
+    "description": "Events: clears the search field (tooltip and empty state button)."
+  },
+  "eventsResultsFor": "{count, plural, =1{1 result for “{query}”} other{{count} results for “{query}”}}",
+  "@eventsResultsFor": {
+    "description": "Search results header.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "eventsNoResultsMessage": "We couldn’t find anything for “{query}”. Try a different keyword or clear your filters.",
+  "@eventsNoResultsMessage": {
+    "description": "Events: search found nothing.",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "eventsNoFilterMatchesTitle": "No events match your filters",
+  "@eventsNoFilterMatchesTitle": {
+    "description": "Events: filters found nothing."
+  },
+  "eventsNoFilterMatchesMessage": "Try fewer filters or a different date.",
+  "@eventsNoFilterMatchesMessage": {
+    "description": "Events: filters found nothing, message."
+  },
+  "eventsResetFilters": "Reset filters",
+  "@eventsResetFilters": {
+    "description": "Events: clears the filters (empty state button)."
+  },
+  "eventsNoUpcomingTitle": "No upcoming events",
+  "@eventsNoUpcomingTitle": {
+    "description": "Events: nothing scheduled."
+  },
+  "eventsNoUpcomingMessage": "New events from the JC community will show up here.",
+  "@eventsNoUpcomingMessage": {
+    "description": "Events: nothing scheduled, message."
+  },
+  "eventsLoadErrorTitle": "Can’t load events",
+  "@eventsLoadErrorTitle": {
+    "description": "Events: list failed to load."
+  },
+  "eventsLoadErrorMessage": "Check your connection and try again.",
+  "@eventsLoadErrorMessage": {
+    "description": "Events: list failed to load, message."
+  },
+  "eventsLater": "Coming up",
+  "@eventsLater": {
+    "description": "Events list: section after \"This week\"."
+  },
+  "eventsFilterSummary": "{filters} — {count, plural, =1{1 event} other{{count} events}}",
+  "@eventsFilterSummary": {
+    "description": "Events: active filters and how many events match, e.g. \"Academic · This month — 2 events\".",
+    "placeholders": {
+      "filters": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsClearAll": "Clear all",
+  "@eventsClearAll": {
+    "description": "Events: clears every filter."
+  },
+  "eventsListView": "List view",
+  "@eventsListView": {
+    "description": "Events: tooltip of the calendar button while the calendar shows."
+  },
+  "eventsCategoryGroup": "{group, select, sports{Sports} academic{Academic} arts_culture{Arts} community{Community} other{Other}}",
+  "@eventsCategoryGroup": {
+    "description": "Event category group (chips, filter sheet, card label).",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "eventsCategoryLabel": "{group} • {category}",
+  "@eventsCategoryLabel": {
+    "description": "Event card category, e.g. \"Academic • STEM\".",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "eventsDateAnyTime": "Any time",
+  "@eventsDateAnyTime": {
+    "description": "Filter sheet date choice."
+  },
+  "eventsDateThisMonth": "This month",
+  "@eventsDateThisMonth": {
+    "description": "Filter sheet date choice."
+  },
+  "eventsDatePickRange": "Pick a date range…",
+  "@eventsDatePickRange": {
+    "description": "Filter sheet date choice: opens the range picker."
+  },
+  "eventsDateRange": "{start} – {end}",
+  "@eventsDateRange": {
+    "description": "Filter sheet: the picked date range.",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "eventsFilterCategory": "Category",
+  "@eventsFilterCategory": {
+    "description": "Filter sheet section."
+  },
+  "eventsFilterDate": "Date",
+  "@eventsFilterDate": {
+    "description": "Filter sheet section."
+  },
+  "eventsFilterShowOnly": "Show only",
+  "@eventsFilterShowOnly": {
+    "description": "Filter sheet section."
+  },
+  "eventsFilterGoing": "I’m going",
+  "@eventsFilterGoing": {
+    "description": "Filter sheet checkbox."
+  },
+  "eventsFilterDonationsOpen": "Donations open",
+  "@eventsFilterDonationsOpen": {
+    "description": "Filter sheet checkbox."
+  },
+  "eventsFilterDonationsOpenHint": "Events accepting contributions",
+  "@eventsFilterDonationsOpenHint": {
+    "description": "Filter sheet checkbox hint."
+  },
+  "eventsFilterHasSpots": "Has spots left",
+  "@eventsFilterHasSpots": {
+    "description": "Filter sheet checkbox."
+  },
+  "eventsFilterReset": "Reset",
+  "@eventsFilterReset": {
+    "description": "Filter sheet: clears the filters."
+  },
+  "eventsFilterShow": "{count, plural, =0{No events} =1{Show 1 event} other{Show {count} events}}",
+  "@eventsFilterShow": {
+    "description": "Filter sheet: applies the filters; live count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsCalendarPreviousMonth": "Previous month",
+  "@eventsCalendarPreviousMonth": {
+    "description": "Calendar view tooltip."
+  },
+  "eventsCalendarNextMonth": "Next month",
+  "@eventsCalendarNextMonth": {
+    "description": "Calendar view tooltip."
+  },
+  "eventsDayCount": "{count, plural, =0{No events} =1{1 event} other{{count} events}}",
+  "@eventsDayCount": {
+    "description": "Calendar view: events on the selected day.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsCalendarEmptyDay": "No events on this day.",
+  "@eventsCalendarEmptyDay": {
+    "description": "Calendar view: selected day has no events."
+  },
+  "eventCardGoing": "Going",
+  "@eventCardGoing": {
+    "description": "Event card: the user joined."
+  },
+  "eventCardWaitlisted": "Waitlisted",
+  "@eventCardWaitlisted": {
+    "description": "Event card: the user is on the waitlist."
+  },
+  "eventCardCancelled": "Cancelled",
+  "@eventCardCancelled": {
+    "description": "Event card and detail: the event was cancelled."
+  },
+  "eventGoingCount": "{count} going",
+  "@eventGoingCount": {
+    "description": "Event card: people going.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventTimeRange": "{start} – {end}",
+  "@eventTimeRange": {
+    "description": "Event start and end time.",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "eventTimeAgoMinutes": "{count}m ago",
+  "@eventTimeAgoMinutes": {
+    "description": "Comment age in minutes.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventTimeAgoHours": "{count}h ago",
+  "@eventTimeAgoHours": {
+    "description": "Comment age in hours.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventTimeAgoDays": "{count}d ago",
+  "@eventTimeAgoDays": {
+    "description": "Comment age in days.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventMemberType": "{type, select, student{Student} staff{Staff} alumni{Old boy} guardian{Parent} admin{Staff} other{Member}}",
+  "@eventMemberType": {
+    "description": "Badge for a member type (comments, participants).",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "eventYou": "You",
+  "@eventYou": {
+    "description": "Participants: the user’s own row."
+  },
+  "eventErrorFull": "This event just filled up.",
+  "@eventErrorFull": {
+    "description": "RSVP error event_full."
+  },
+  "eventErrorCancelled": "This event was cancelled.",
+  "@eventErrorCancelled": {
+    "description": "Error event_cancelled."
+  },
+  "eventErrorEnded": "This event has already ended.",
+  "@eventErrorEnded": {
+    "description": "RSVP error event_ended."
+  },
+  "eventErrorRsvpClosed": "This event doesn’t take RSVPs.",
+  "@eventErrorRsvpClosed": {
+    "description": "RSVP error rsvp_closed."
+  },
+  "eventJoinFailed": "Couldn’t join this event. Please try again.",
+  "@eventJoinFailed": {
+    "description": "Join failed toast (3.6)."
+  },
+  "eventDetailNotAvailableTitle": "This event isn’t available",
+  "@eventDetailNotAvailableTitle": {
+    "description": "Event details: 404."
+  },
+  "eventDetailNotAvailableMessage": "It may have been removed, or it isn’t open to you.",
+  "@eventDetailNotAvailableMessage": {
+    "description": "Event details: 404 message."
+  },
+  "eventDetailCancelledTitle": "This event was cancelled",
+  "@eventDetailCancelledTitle": {
+    "description": "Event details: cancelled banner."
+  },
+  "eventDetailAgenda": "Agenda",
+  "@eventDetailAgenda": {
+    "description": "Event details: sessions."
+  },
+  "eventDetailConfirmed": "● Confirmed",
+  "@eventDetailConfirmed": {
+    "description": "RSVP card pill when going."
+  },
+  "eventDetailWaitlisted": "● Waitlisted",
+  "@eventDetailWaitlisted": {
+    "description": "RSVP card pill when on the waitlist."
+  },
+  "eventDetailCancelledPill": "● Cancelled",
+  "@eventDetailCancelledPill": {
+    "description": "RSVP card pill for a cancelled event."
+  },
+  "eventDetailSpotsLeft": "{count, plural, =0{● Full} =1{● 1 spot left} other{● {count} spots left}}",
+  "@eventDetailSpotsLeft": {
+    "description": "RSVP card pill when the event has a capacity.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventDetailCancelRsvp": "Cancel RSVP",
+  "@eventDetailCancelRsvp": {
+    "description": "RSVP card and cancel sheet."
+  },
+  "eventDetailLeaveWaitlist": "Leave waitlist",
+  "@eventDetailLeaveWaitlist": {
+    "description": "RSVP card when waitlisted."
+  },
+  "eventDetailOnWaitlist": "You’re on the waitlist. We’ll email you if a spot opens.",
+  "@eventDetailOnWaitlist": {
+    "description": "RSVP card and toast when waitlisted."
+  },
+  "eventDetailPeopleGoing": "{count, plural, =1{1 person going} other{{count} people going}}",
+  "@eventDetailPeopleGoing": {
+    "description": "RSVP card.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventSupporters": "{count, plural, =1{1 supporter} other{{count} supporters}}",
+  "@eventSupporters": {
+    "description": "Funding card supporters.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventJoinConfirmTitle": "Do you want to join this event?",
+  "@eventJoinConfirmTitle": {
+    "description": "Join confirm sheet (3.1)."
+  },
+  "eventJoinedToast": "You’ve successfully joined this event!",
+  "@eventJoinedToast": {
+    "description": "Join success toast (3.2)."
+  },
+  "eventJoinedSheetTitle": "You’re going!",
+  "@eventJoinedSheetTitle": {
+    "description": "After joining (3.3)."
+  },
+  "eventJoinedSheetMessage": "Add “{title}” to your calendar and we’ll remind you so you don’t miss it.",
+  "@eventJoinedSheetMessage": {
+    "description": "After joining (3.3).",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "eventJoinedSheetAdd": "Add to calendar & remind me",
+  "@eventJoinedSheetAdd": {
+    "description": "After joining (3.3)."
+  },
+  "eventJoinedSheetNotNow": "Not now",
+  "@eventJoinedSheetNotNow": {
+    "description": "After joining (3.3)."
+  },
+  "eventCancelRsvpTitle": "Cancel your RSVP?",
+  "@eventCancelRsvpTitle": {
+    "description": "Cancel RSVP sheet (3.4)."
+  },
+  "eventCancelRsvpMessage": "Your spot will be released and the organizers will be notified. You can rejoin later if spots are still available.",
+  "@eventCancelRsvpMessage": {
+    "description": "Cancel RSVP sheet (3.4)."
+  },
+  "eventKeepMySpot": "Keep my spot",
+  "@eventKeepMySpot": {
+    "description": "Cancel RSVP / decline sheets: keeps the RSVP."
+  },
+  "eventRsvpCancelledToast": "Your RSVP was cancelled.",
+  "@eventRsvpCancelledToast": {
+    "description": "Cancel RSVP result toast (3.5)."
+  },
+  "eventReaction": "{kind, select, like{Like} heart{Love} celebrate{Celebrate} clap{Clap} other{React}}",
+  "@eventReaction": {
+    "description": "Reaction button tooltip.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "eventCommentSend": "Send",
+  "@eventCommentSend": {
+    "description": "Comment composer send button."
+  },
+  "eventCommentReply": "Reply",
+  "@eventCommentReply": {
+    "description": "Comment action."
+  },
+  "eventCommentLike": "Like",
+  "@eventCommentLike": {
+    "description": "Comment like button tooltip."
+  },
+  "eventCommentDelete": "Delete",
+  "@eventCommentDelete": {
+    "description": "Comment action (own comments) and its confirm."
+  },
+  "eventCommentDeleteTitle": "Delete this comment?",
+  "@eventCommentDeleteTitle": {
+    "description": "Delete comment sheet."
+  },
+  "eventCommentsViewAll": "View all {count} comments",
+  "@eventCommentsViewAll": {
+    "description": "Event details: opens the comments list.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventCommentsEmptyTitle": "No comments yet",
+  "@eventCommentsEmptyTitle": {
+    "description": "Comments empty state (2.7)."
+  },
+  "eventCommentsEmptyMessage": "Be the first to share a thought about this event.",
+  "@eventCommentsEmptyMessage": {
+    "description": "Comments empty state (2.7)."
+  },
+  "eventCommentsNewest": "Newest",
+  "@eventCommentsNewest": {
+    "description": "Comments sort."
+  },
+  "eventCommentsTop": "Top",
+  "@eventCommentsTop": {
+    "description": "Comments sort: most liked."
+  },
+  "eventCommentReplyingTo": "Replying to {name}",
+  "@eventCommentReplyingTo": {
+    "description": "Comment composer while replying.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "eventCommentReplies": "{count, plural, =1{View 1 reply} other{View {count} replies}}",
+  "@eventCommentReplies": {
+    "description": "Comment: shows its replies.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventCommentHideReplies": "Hide replies",
+  "@eventCommentHideReplies": {
+    "description": "Comment: hides its replies."
+  },
+  "eventParticipantsTitle": "Participants",
+  "@eventParticipantsTitle": {
+    "description": "Participants screen title."
+  },
+  "eventParticipantsSearchHint": "Search participants",
+  "@eventParticipantsSearchHint": {
+    "description": "Participants search."
+  },
+  "eventParticipantsChip": "{label} {count}",
+  "@eventParticipantsChip": {
+    "description": "Participants: the selected chip with its count, e.g. \"All 86\".",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventParticipantsType": "{type, select, student{Students} staff{Staff} alumni{Old boys} guardian{Parents} other{All}}",
+  "@eventParticipantsType": {
+    "description": "Participants filter chip.",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "eventParticipantsGoing": "Going",
+  "@eventParticipantsGoing": {
+    "description": "Participants list header."
+  },
+  "eventParticipantsDecline": "Decline Attendance",
+  "@eventParticipantsDecline": {
+    "description": "Participants: the user’s own row action."
+  },
+  "eventParticipantsJoin": "Join",
+  "@eventParticipantsJoin": {
+    "description": "Participants: floating join button."
+  },
+  "eventParticipantsEmptyTitle": "No one has joined yet",
+  "@eventParticipantsEmptyTitle": {
+    "description": "Participants empty state (4.4)."
+  },
+  "eventParticipantsEmptyMessage": "Be the first to join this event and invite others along.",
+  "@eventParticipantsEmptyMessage": {
+    "description": "Participants empty state (4.4)."
+  },
+  "eventParticipantsJoinEvent": "Join event",
+  "@eventParticipantsJoinEvent": {
+    "description": "Participants empty state action."
+  },
+  "eventParticipantsNoResults": "No participants found",
+  "@eventParticipantsNoResults": {
+    "description": "Participants: search found nobody."
+  },
+  "eventDeclineTitle": "Decline attendance?",
+  "@eventDeclineTitle": {
+    "description": "Decline sheet (4.6)."
+  },
+  "eventDeclineMessage": "Your spot will be released and you’ll be removed from the participants list. You can rejoin later if spots are still available.",
+  "@eventDeclineMessage": {
+    "description": "Decline sheet (4.6)."
+  },
+  "eventDeclineConfirm": "Decline attendance",
+  "@eventDeclineConfirm": {
+    "description": "Decline sheet destructive action."
+  },
+  "donationHelpFund": "Help fund this event",
+  "@donationHelpFund": {
+    "description": "Donate form funding header."
+  },
+  "donationPercent": "{percent}%",
+  "@donationPercent": {
+    "description": "Donate form: funded percent.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "donationCustom": "Custom",
+  "@donationCustom": {
+    "description": "Donate: custom amount chip."
+  },
+  "donationCustomLabel": "Custom amount ({currency})",
+  "@donationCustomLabel": {
+    "description": "Donate: custom amount field.",
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "donationMinimum": "Minimum donation is {amount}",
+  "@donationMinimum": {
+    "description": "Donate: amount too small.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "donationMaximum": "Maximum donation is {amount}",
+  "@donationMaximum": {
+    "description": "Donate: amount too large.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "donationMessageLabel": "Leave a message of support (optional)",
+  "@donationMessageLabel": {
+    "description": "Donate: message field."
+  },
+  "donationMessageHint": "e.g. Fervet Opus in Campis! Go Robotics!",
+  "@donationMessageHint": {
+    "description": "Donate: message hint."
+  },
+  "donationAnonymous": "Donate anonymously",
+  "@donationAnonymous": {
+    "description": "Donate: anonymous switch."
+  },
+  "donationAnonymousHint": "Hide your name from the public roll",
+  "@donationAnonymousHint": {
+    "description": "Donate: anonymous switch hint."
+  },
+  "donationSubmit": "Donate {amount}",
+  "@donationSubmit": {
+    "description": "Donate button.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "donationProcessing": "Processing…",
+  "@donationProcessing": {
+    "description": "Donate button while paying (5.5)."
+  },
+  "donationSecure": "256-bit SSL encrypted · Secure payment via JC Trust",
+  "@donationSecure": {
+    "description": "Donate: under the button."
+  },
+  "donationMerchant": "Jamaica College",
+  "@donationMerchant": {
+    "description": "Merchant name on the card payment sheet."
+  },
+  "donationThanksTitle": "Thank You for Your Donation!",
+  "@donationThanksTitle": {
+    "description": "Donation success (5.6)."
+  },
+  "donationReceiptAmount": "Amount",
+  "@donationReceiptAmount": {
+    "description": "Donation receipt row."
+  },
+  "donationReceiptEvent": "Event",
+  "@donationReceiptEvent": {
+    "description": "Donation receipt row."
+  },
+  "donationReceiptPayment": "Payment",
+  "@donationReceiptPayment": {
+    "description": "Donation receipt row."
+  },
+  "donationReceiptDate": "Date",
+  "@donationReceiptDate": {
+    "description": "Donation receipt row."
+  },
+  "donationReceiptNumber": "Receipt no.",
+  "@donationReceiptNumber": {
+    "description": "Donation receipt row."
+  },
+  "donationCard": "{brand} •••• {last4}",
+  "@donationCard": {
+    "description": "Donation receipt: the card.",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      },
+      "last4": {
+        "type": "String"
+      }
+    }
+  },
+  "donationBackToEvent": "Back to event",
+  "@donationBackToEvent": {
+    "description": "Donation success."
+  },
+  "donationEmailReceipt": "Email me a receipt",
+  "@donationEmailReceipt": {
+    "description": "Donation success."
+  },
+  "donationReceiptSent": "Receipt sent to your email.",
+  "@donationReceiptSent": {
+    "description": "Toast after emailing the receipt."
+  },
+  "donationReceiptNotReady": "Your receipt will be ready once the payment is confirmed.",
+  "@donationReceiptNotReady": {
+    "description": "Receipt not_completed."
+  },
+  "donationFailedTitle": "Payment didn’t go through",
+  "@donationFailedTitle": {
+    "description": "Donation failed (5.7)."
+  },
+  "donationFailedMessage": "Your card was declined. You haven’t been charged. Please try again or use a different payment method.",
+  "@donationFailedMessage": {
+    "description": "Donation failed (5.7)."
+  },
+  "donationOtherMethod": "Use another payment method",
+  "@donationOtherMethod": {
+    "description": "Donation failed (5.7)."
+  },
+  "donationCancel": "Cancel donation",
+  "@donationCancel": {
+    "description": "Donation failed (5.7)."
+  },
+  "donationConfirmingTitle": "We’re confirming your payment",
+  "@donationConfirmingTitle": {
+    "description": "Donation still pending after 30 s."
+  },
+  "donationConfirmingMessage": "This can take a minute. We’ll email your receipt as soon as it’s confirmed.",
+  "@donationConfirmingMessage": {
+    "description": "Donation still pending after 30 s."
+  },
+  "donationErrorClosed": "This event isn’t taking donations any more.",
+  "@donationErrorClosed": {
+    "description": "Error donations_closed."
+  },
+  "donationEventLine": "{date} · {venue}",
+  "@donationEventLine": {
+    "description": "Donate form: the event date and venue under its title.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "venue": {
+        "type": "String"
+      }
+    }
   }
 }

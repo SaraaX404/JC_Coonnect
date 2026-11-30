@@ -78,4 +78,64 @@ with tenant_context(school):
         if not EventCategory.objects.filter(name=name).exists():
             EventCategory.objects.create(name=name, category_group=group); added.append(f"category {name}")
 
+    # Published events a few days ahead of whenever this runs, so the app's
+    # default list (events not ended yet) always has something. One is
+    # cancelled, one full with a waitlist, one asks for donations.
+    from datetime import datetime, time, timedelta
+    from zoneinfo import ZoneInfo
+    from apps.events import services as events
+    from apps.events.models import Event, Location
+    tz = ZoneInfo(school.timezone or "America/Jamaica")
+    def at(days, hour, minute=0):
+        return datetime.combine(date.today() + timedelta(days=days), time(hour, minute), tz)
+    venues = {}
+    for name, address in [("Ashenheim Annex STEM Lab", "Main campus"), ("Karl Hendrickson Auditorium", "Main campus"),
+                          ("Ashenheim Hall", "Main campus"), ("Science Block Laboratories", "Science Block"),
+                          ("JC Playing Field", "Hope Road"), ("Manning Theatre", "Main campus")]:
+        venues[name] = Location.objects.filter(name=name).first() or Location.objects.create(name=name, address=address)
+    category = {c.name: c for c in EventCategory.objects.all()}
+    tech = Department.objects.get(name="Technology")
+    # Services take the user id (not the membership id) as the actor.
+    admin = SchoolUser.objects.filter(member_type__in=["staff", "admin"], status="active").first()
+    actor_id = admin.user_id
+    seeds = [
+        dict(title="FTC Robotics Autonomous Demo", category=category["STEM"], location=venues["Ashenheim Annex STEM Lab"],
+             starts_at=at(2, 10), ends_at=at(2, 13), capacity=120, is_donation_funded=True, funding_goal_minor=20_000_000,
+             funding_description="Robotics kits, arena setup & competition entry fees.",
+             description="Join the Jamaica College Robotics team as they unveil the 2025-2026 competition chassis in live "
+                         "autonomous navigation mode. Experience fast-paced scrimmage rounds, autonomous path-planning demos, "
+                         "and hands-on coding telemetry with our national champions before regional qualifiers."),
+        dict(title="Sixth Form Career Mentorship Breakfast", category=category["Alumni"],
+             location=venues["Karl Hendrickson Auditorium"], starts_at=at(3, 8), ends_at=at(3, 10, 30),
+             description="Connect with JC Old Boys working across technology, medicine, business and the creative industries."),
+        dict(title="PTA & Teacher Consultation Meet", category=category["PTA"], location=venues["Ashenheim Hall"],
+             starts_at=at(4, 17), ends_at=at(4, 19, 30),
+             description="A dedicated afternoon for parents and teachers to meet, share updates and plan student support."),
+        dict(title="True Blue Football Fixture", category=category["Football"], location=venues["JC Playing Field"],
+             starts_at=at(6, 14), ends_at=at(6, 17), capacity=1, waitlist_enabled=True,
+             description="Support the team from the stands as Jamaica College hosts the annual True Blue fixture."),
+        dict(title="True Blue Christmas Concert", category=category["Live Concert"], location=venues["Manning Theatre"],
+             starts_at=at(10, 18), ends_at=at(10, 20),
+             description="An evening of music and community before the Christmas break."),
+        dict(title="Annual STEM & Science Camp", category=category["STEM"], location=venues["Science Block Laboratories"],
+             starts_at=at(14, 9), ends_at=at(14, 14), is_donation_funded=True, funding_goal_minor=50_000_000,
+             funding_description="Lab consumables and camp lunches.",
+             description="Interactive exhibits, student experiments and hands-on activities for the whole JC community."),
+    ]
+    for data in seeds:
+        if Event.objects.filter(title=data["title"]).exists():
+            continue
+        event = events.create_event(actor_id=actor_id, organizer_department=tech, **data)
+        events.publish_event(event, actor_id=actor_id, notify=False)
+        added.append(f"event {event.title}")
+        if event.title == "True Blue Christmas Concert":
+            events.cancel_event(event, actor_id=actor_id, reason="Venue unavailable",
+                                message="Manning Theatre is under repair; we will share a new date soon.")
+        if event.title == "True Blue Football Fixture":
+            events.join_event(event, actor_id=actor_id)
+        if event.title == "FTC Robotics Autonomous Demo":
+            for body in ["Pleased with the sensor PID tuning this week. Come early for front-row arena seating!",
+                         "Proud to see JC leading in robotics."]:
+                events.add_comment(event, actor_id=actor_id, body=body)
+
 print("added:", len(added)); print(", ".join(added))

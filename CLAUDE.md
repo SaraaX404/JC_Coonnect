@@ -37,8 +37,11 @@ lib/
       widgets/                  Jc* components used by 2+ features (JcScaffold, JcButton, JcInput, JcPanel…)
       routing/routes.dart       Routes: every path (Routes.event(id))
       network/api.dart          dioProvider (base URL, X-Client: mobile), jcApiProvider, apiCall, ApiException, originFor
-      session/token_store.dart  TokenStore: tokens in flutter_secure_storage only
+      network/auth_interceptor.dart  bearer token on every call; one refresh on 401, then retry; refused → session expired
+      network/api_page.dart     ApiPage, cursorOf (meta.next), PagedItems (infinite lists without duplicate rows)
+      session/token_store.dart  TokenStore: tokens in flutter_secure_storage only; sessionExpiredProvider (router → /session-expired)
       utils/show_message.dart   showMessage (snackbar)
+      utils/show_toast.dart     showToast (Figma top toast: success / info / error)
     features/<name>/
       domain/                   pure Dart types (JcRole, SignUpData, EventRecord)
       data/                     <name>_repository.dart (API calls + its provider), mock_<name>.dart demo content
@@ -51,7 +54,7 @@ api/                            openapi.yaml (copy of the backend's), swagger_pa
 packages/jc_api/                GENERATED API client (never edit)
 ```
 
-Features today: `auth` (welcome, login, reset password), `onboarding` (sign-up flow: role → account → verify → role details (students then add guardians) → terms → review → submitted), `events` (list, calendar, detail, donation), `education` (subjects, lesson overview), `calendar` (my calendar: week/month, filters), `home` (the hub after login: area tiles, upcoming events, news). The bottom bar is `core/widgets/jc_bottom_nav.dart`.
+Features today: `auth` (welcome, login, reset password), `onboarding` (sign-up flow: role → account → verify → role details (students then add guardians) → terms → review → submitted), `events` (live API: list with search, chips, filter sheet and month calendar; details with RSVP, reactions and comments; participants; all comments; donate with Stripe PaymentSheet), `education` (subjects, lesson overview), `calendar` (my calendar: week/month, filters), `home` (the hub after login: area tiles, upcoming events, news). The bottom bar is `core/widgets/jc_bottom_nav.dart`.
 
 ## Rules
 
@@ -83,7 +86,9 @@ Features today: `auth` (welcome, login, reset password), `onboarding` (sign-up f
 - **The API client is generated**, never hand-written: `packages/jc_api` (swagger_parser → Retrofit + freezed). `make api` copies `../jsc_be/openapi.yml` to `api/openapi.yaml` and regenerates; commit both. Never edit `packages/jc_api` by hand; CI fails if it doesn't match `api/openapi.yaml`. Calls look like `api.auth.authLoginCreate(body: LoginRequest(...))` (operation id minus `api_v1_`).
 - Use the generated models directly where they fit (`SchoolChoice`); add a domain type only when the UI needs a different shape (`LoginNeedsCode`). No 1:1 mappers, no hand-parsed JSON.
 - Calls go through a repository in `features/<f>/data/`, wrapped in `apiCall` (from `jcApiProvider`). Repositories throw only `ApiException(status, code)`: `status == null` offline, `0` unreadable response. Screens map it to copy; `ApiException.message` is the fallback.
-- State: `flutter_riverpod` plain providers (no codegen yet). Screens that call the API are `ConsumerStatefulWidget`s and read the repository with `ref.read`. Tests override the repository provider with a fake (`test/helpers/fake_auth_repository.dart`); never hit a real server in tests.
+- State: `flutter_riverpod` plain providers (no codegen yet). Screens that call the API are `ConsumerStatefulWidget`s and read the repository with `ref.read`. Tests override the repository provider with a fake (`test/helpers/fake_auth_repository.dart`, `fake_events_repository.dart`; fixtures in `event_fixtures.dart` go through the generated `fromJson`); never hit a real server in tests. Optimistic updates (RSVP, reactions, comment likes) take the server's answer after, and roll back on `ApiException`.
+- Lists follow `meta.next` (`cursorOf`), 20 per page, through `PagedItems`; never build page numbers.
+- Money is integer minor units end to end; format with `eventMoney` (the event's `currency`). Times arrive in UTC; show `.toLocal()`.
 - `API_ORIGIN` (scheme + host, no `/api/v1`: the generated paths include it) and `SCHOOL_ID` (the school's uuid, which sign-up needs) come from `env/<env>.json` via `--dart-define-from-file`.
 
 ### Localisation
@@ -117,11 +122,12 @@ Features today: `auth` (welcome, login, reset password), `onboarding` (sign-up f
 - **Never clear dev data**: no `docker compose down -v`, no deleting rows, no resets, no schema or column changes. To get more dummy data, extend `tool/seed_dev_backend.py` (adds only what is missing, through the backend's services) and run `make seed`.
 - The dev school is Jamaica College (`SCHOOL_ID` in `env/dev.json`). The student register holds admission numbers `0001`-`0050` (e.g. `0001` is Kemar Brown). After `make seed` there is a current year 2026-2027, Grades 7-13 with classes `7A`-`13D`, tracks, houses, subjects, departments, 5 sports and 5 clubs.
 - Emailed codes (sign-up, login) land in Mailpit: http://localhost:8025.
+- Donations only turn `completed` when Stripe's webhook reaches the backend: run `stripe listen --forward-to localhost:8000/api/v1/payments/stripe/webhook` and put the `whsec_…` it prints in `../jsc_be/.env` as `STRIPE_WEBHOOK_SECRET` (restart the api container). Test cards: `4242 4242 4242 4242` (paid), `4000 0025 0000 3155` (3-D Secure), `4000 0000 0000 0002` (declined). The publishable key comes from the API; never put a Stripe key in the app.
 - The Android emulator reaches the Mac at `10.0.2.2`; `originFor` in `core/network/api.dart` swaps `localhost` for it. After changing `env/*.json`, restart the app (hot reload keeps the old defines).
 - Smoke-test endpoints against the local backend before saying an API change works; never point tests at it.
 
 ### Security
-- No secrets in the repo. Tokens (once auth is wired) only in `flutter_secure_storage`.
+- No secrets in the repo. Tokens only in `flutter_secure_storage`. Card data only in Stripe's sheet (`flutter_stripe`; Android needs `FlutterFragmentActivity` and an AppCompat/MaterialComponents theme, already set).
 - Never commit real personal data; fixtures use obviously fake data.
 
 ## Git

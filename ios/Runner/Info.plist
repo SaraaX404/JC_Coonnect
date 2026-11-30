@@ -66,5 +66,11 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSCalendarsUsageDescription</key>
+	<string>JC Connect adds the events you join to your calendar.</string>
+	<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
+	<string>JC Connect adds the events you join to your calendar.</string>
+	<key>NSContactsUsageDescription</key>
+	<string>JC Connect lets you invite people to events you add to your calendar.</string>
 </dict>
 </plist>

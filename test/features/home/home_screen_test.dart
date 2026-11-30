@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:jc_connect_app/src/core/routing/routes.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../helpers/fake_events_repository.dart';
 import '../../helpers/pump_app.dart';
 
 Future<GoRouter> _pumpHome(WidgetTester tester) {
@@ -11,7 +12,12 @@ Future<GoRouter> _pumpHome(WidgetTester tester) {
     ..physicalSize = const Size(1170, 6000)
     ..devicePixelRatio = 3;
   addTearDown(tester.view.reset);
-  return pumpRouter(tester, location: Routes.home);
+  // Events and their details load from the API; never hit a server here.
+  return pumpRouter(
+    tester,
+    location: Routes.home,
+    overrides: [FakeEventsRepository().asOverride],
+  );
 }
 
 Future<void> _tap(WidgetTester tester, Finder finder) async {
