@@ -7,7 +7,7 @@ t ?= test
 # Hand-written Dart only: generated files keep the generator's formatting.
 SOURCES = $$(find lib test tool -name '*.dart' ! -path 'lib/l10n/generated/*' 2>/dev/null)
 
-.PHONY: get gen api format format-check analyze test check run run-prod
+.PHONY: get gen api format format-check analyze test check run run-prod seed
 
 get:
 	$(FLUTTER) pub get
@@ -46,3 +46,7 @@ run:
 
 run-prod:
 	$(FLUTTER) run --release --dart-define-from-file=env/prod.json
+
+# Adds the dummy data the app needs to the local backend (../jsc_be running).
+seed:
+	@docker exec -i jsc_be-api-1 python manage.py shell < tool/seed_dev_backend.py 2>/dev/null | grep added

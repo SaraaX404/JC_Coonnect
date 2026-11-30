@@ -17,10 +17,12 @@ class _Adapter implements HttpClientAdapter {
   late RequestOptions request;
 
   /// The JSON body, however the client handed it to Dio.
-  Map<String, Object?> get sent => jsonDecode(switch (request.data) {
-    final String raw => raw,
-    final other => jsonEncode(other),
-  }) as Map<String, Object?>;
+  Map<String, Object?> get sent =>
+      jsonDecode(switch (request.data) {
+            final String raw => raw,
+            final other => jsonEncode(other),
+          })
+          as Map<String, Object?>;
 
   @override
   Future<ResponseBody> fetch(
