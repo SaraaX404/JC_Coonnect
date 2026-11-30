@@ -9,11 +9,12 @@ part of 'paginated_subject_list_meta.dart';
 PaginatedSubjectListMeta _$PaginatedSubjectListMetaFromJson(
   Map<String, dynamic> json,
 ) {
-  $checkKeys(json, disallowNullValues: const ['counts']);
+  $checkKeys(json, disallowNullValues: const ['counts', 'total']);
   return PaginatedSubjectListMeta(
     next: json['next'] as String?,
     previous: json['previous'] as String?,
     counts: PaginatedSubjectListMeta._read_counts(json['counts']),
+    total: PaginatedSubjectListMeta._read_total(json['total']),
     additionalProperties:
         PaginatedSubjectListMeta._extras(json, 'additionalProperties') == null
         ? const {}
@@ -29,4 +30,5 @@ Map<String, dynamic> _$PaginatedSubjectListMetaToJson(
   'next': ?instance.next,
   'previous': ?instance.previous,
   'counts': ?PaginatedSubjectListMeta._write_counts(instance.counts),
+  'total': ?PaginatedSubjectListMeta._write_total(instance.total),
 };

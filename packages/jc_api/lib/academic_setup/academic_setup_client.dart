@@ -38,6 +38,7 @@ import 'models/departments_list_status.dart'
     show DepartmentsListStatus;
 import 'models/grade_envelope.dart' show GradeEnvelope;
 import 'models/grade_input_request.dart' show GradeInputRequest;
+import 'models/grades_list_level.dart' as models show GradesListLevel;
 import 'models/grades_list_status.dart' as models show GradesListStatus;
 import 'models/house_envelope.dart' show HouseEnvelope;
 import 'models/house_input_request.dart' show HouseInputRequest;
@@ -94,11 +95,7 @@ abstract class AcademicSetupClient {
 
   final Dio _transport;
 
-  /// View mixin: one required permission per HTTP method.
-  ///
-  /// ``required_perms = {"GET": "users.view", "POST": "users.manage"}``; a tuple
-  /// means any one of them (``("groups.manage", "clubs.manage_assigned")``).
-  /// A method missing from the map is denied (fail closed).
+  /// Search by name (`?search=`) and filter with `?status=active|inactive|archived` (default: everything not archived). `meta.counts` has the rows per status for the other filters. Cursor pagination: follow `meta.next` (`?page_size=` up to 200). `grades` are the grades the track applies to; `student_count` is active enrolments on the track in the current academic year. Needs `academic_setup.view`.
   Future<models.PaginatedTrackList> academicTracksList({
     Map<String, Object?> extra = const {
       "openapi.security": [
@@ -117,6 +114,9 @@ abstract class AcademicSetupClient {
 
     /// The pagination cursor value.
     String? cursor,
+
+    /// Only tracks that apply to this grade.
+    String? grade,
 
     /// Which field to use when ordering the results.
     String? ordering,
@@ -142,6 +142,7 @@ abstract class AcademicSetupClient {
       options: _options,
       queryParameters: <String, Object?>{
         if (cursor != null) "cursor": cursor,
+        if (grade != null) "grade": grade,
         if (ordering != null) "ordering": ordering,
         if (pageSize != null) "page_size": pageSize,
         if (search != null) "search": search,
@@ -192,11 +193,7 @@ abstract class AcademicSetupClient {
     return TrackEnvelope.fromJson(response.data as Map<String, Object?>);
   }
 
-  /// View mixin: one required permission per HTTP method.
-  ///
-  /// ``required_perms = {"GET": "users.view", "POST": "users.manage"}``; a tuple
-  /// means any one of them (``("groups.manage", "clubs.manage_assigned")``).
-  /// A method missing from the map is denied (fail closed).
+  /// `grade_ids` needs at least one grade; archived grades can't be added. Names are unique per school. Needs `academic_setup.manage`.
   @POST('/api/v1/academic-tracks')
   @Headers({'Content-Type': 'application/json'})
   Future<TrackEnvelope> academicTracksCreate({
@@ -248,11 +245,7 @@ abstract class AcademicSetupClient {
     return TrackEnvelope.fromJson(response.data as Map<String, Object?>);
   }
 
-  /// View mixin: one required permission per HTTP method.
-  ///
-  /// ``required_perms = {"GET": "users.view", "POST": "users.manage"}``; a tuple
-  /// means any one of them (``("groups.manage", "clubs.manage_assigned")``).
-  /// A method missing from the map is denied (fail closed).
+  /// One track. Needs `academic_setup.view`.
   @GET('/api/v1/academic-tracks/{id}')
   Future<TrackEnvelope> academicTracksRetrieve({
     @Extras()
@@ -273,11 +266,7 @@ abstract class AcademicSetupClient {
     @Path('id') required String id,
   });
 
-  /// View mixin: one required permission per HTTP method.
-  ///
-  /// ``required_perms = {"GET": "users.view", "POST": "users.manage"}``; a tuple
-  /// means any one of them (``("groups.manage", "clubs.manage_assigned")``).
-  /// A method missing from the map is denied (fail closed).
+  /// Partial update. `grade_ids` replaces the whole set (at least one); archived grades can't be added, ones the track already has may stay. Needs `academic_setup.manage`.
   Future<TrackEnvelope> academicTracksPartialUpdate({
     Map<String, Object?> extra = const {
       "openapi.security": [
@@ -352,7 +341,7 @@ abstract class AcademicSetupClient {
     return TrackEnvelope.fromJson(response.data as Map<String, Object?>);
   }
 
-  /// `/archive` hides the row from pickers (the UI's delete); `/restore` brings it back.
+  /// `/archive` hides the row from pickers (the UI's delete); `/restore` brings it back. Both are idempotent and return the row. Needs `academic_setup.manage`.
   @POST('/api/v1/academic-tracks/{id}/archive')
   Future<TrackEnvelope> academicTracksArchiveCreate({
     @Extras()
@@ -403,7 +392,7 @@ abstract class AcademicSetupClient {
     return TrackEnvelope.fromJson(response.data as Map<String, Object?>);
   }
 
-  /// `/archive` hides the row from pickers (the UI's delete); `/restore` brings it back.
+  /// `/archive` hides the row from pickers (the UI's delete); `/restore` brings it back. Both are idempotent and return the row. Needs `academic_setup.manage`.
   @POST('/api/v1/academic-tracks/{id}/restore')
   Future<TrackEnvelope> academicTracksRestoreCreate({
     @Extras()
@@ -424,7 +413,7 @@ abstract class AcademicSetupClient {
     @Path('id') required String id,
   });
 
-  /// `meta.counts` has the number of years per status.
+  /// Search by name (`?search=`); order by `name` or `start_date` (default newest first). `meta.counts` has the number of years per status. Needs `academic_setup.view`.
   Future<models.PaginatedAcademicYearList> academicYearsList({
     Map<String, Object?> extra = const {
       "openapi.security": [
@@ -452,6 +441,8 @@ abstract class AcademicSetupClient {
 
     /// A search term.
     String? search,
+
+    /// The year's own status. Default: every year, archived included.
     models.AcademicYearsListStatus? status,
   }) async {
     final _options = (options ?? Options()).copyWith(
@@ -516,7 +507,7 @@ abstract class AcademicSetupClient {
     return AcademicYearEnvelope.fromJson(response.data as Map<String, Object?>);
   }
 
-  /// Creates the year with `term_count` empty terms (Term 1..N).
+  /// Creates an `upcoming` year with `term_count` (1-12) empty terms (Term 1..N). Use `/set-current` to make it the current year. Needs `academic_setup.manage`.
   @POST('/api/v1/academic-years')
   @Headers({'Content-Type': 'application/json'})
   Future<AcademicYearEnvelope> academicYearsCreate({
@@ -568,11 +559,7 @@ abstract class AcademicSetupClient {
     return AcademicYearEnvelope.fromJson(response.data as Map<String, Object?>);
   }
 
-  /// View mixin: one required permission per HTTP method.
-  ///
-  /// ``required_perms = {"GET": "users.view", "POST": "users.manage"}``; a tuple
-  /// means any one of them (``("groups.manage", "clubs.manage_assigned")``).
-  /// A method missing from the map is denied (fail closed).
+  /// One academic year with its terms and class count. Needs `academic_setup.view`.
   @GET('/api/v1/academic-years/{id}')
   Future<AcademicYearEnvelope> academicYearsRetrieve({
     @Extras()
@@ -593,7 +580,7 @@ abstract class AcademicSetupClient {
     @Path('id') required String id,
   });
 
-  /// Changing `term_count` adds empty terms or removes the last ones.
+  /// Changing `term_count` adds empty terms or removes the last ones. Status only changes through `/set-current`, `/archive` and `/restore`. Needs `academic_setup.manage`.
   Future<AcademicYearEnvelope> academicYearsPartialUpdate({
     Map<String, Object?> extra = const {
       "openapi.security": [
@@ -668,7 +655,7 @@ abstract class AcademicSetupClient {
     return AcademicYearEnvelope.fromJson(response.data as Map<String, Object?>);
   }
 
-  /// Archive sets status `archived` (not allowed for the current year); restore sets it back to `upcoming`.
+  /// Archive sets status `archived`; restore sets it back to `upcoming`. Neither is allowed for the current year (400). Needs `academic_setup.manage`.
   @POST('/api/v1/academic-years/{id}/archive')
   Future<AcademicYearEnvelope> academicYearsArchiveCreate({
     @Extras()
@@ -729,11 +716,7 @@ abstract class AcademicSetupClient {
     return PaginatedClassList.fromJson(response.data as Map<String, Object?>);
   }
 
-  /// View mixin: one required permission per HTTP method.
-  ///
-  /// ``required_perms = {"GET": "users.view", "POST": "users.manage"}``; a tuple
-  /// means any one of them (``("groups.manage", "clubs.manage_assigned")``).
-  /// A method missing from the map is denied (fail closed).
+  /// The year's classes that are not archived; search by name. Needs `academic_setup.view`.
   @GET('/api/v1/academic-years/{id}/classes')
   Future<PaginatedClassList> academicYearsClassesList({
     @Extras()
@@ -796,7 +779,7 @@ abstract class AcademicSetupClient {
     return AcademicYearEnvelope.fromJson(response.data as Map<String, Object?>);
   }
 
-  /// Archive sets status `archived` (not allowed for the current year); restore sets it back to `upcoming`.
+  /// Archive sets status `archived`; restore sets it back to `upcoming`. Neither is allowed for the current year (400). Needs `academic_setup.manage`.
   @POST('/api/v1/academic-years/{id}/restore')
   Future<AcademicYearEnvelope> academicYearsRestoreCreate({
     @Extras()
@@ -847,7 +830,7 @@ abstract class AcademicSetupClient {
     return AcademicYearEnvelope.fromJson(response.data as Map<String, Object?>);
   }
 
-  /// Only one year is current. The previous current year becomes `archived` if it started earlier, otherwise `upcoming`.
+  /// Only one year is current. The previous current year becomes `archived` if it started earlier, otherwise `upcoming`. An archived year must be restored first. Needs `academic_setup.manage`.
   @POST('/api/v1/academic-years/{id}/set-current')
   Future<AcademicYearEnvelope> academicYearsSetCurrentCreate({
     @Extras()
@@ -868,11 +851,7 @@ abstract class AcademicSetupClient {
     @Path('id') required String id,
   });
 
-  /// View mixin: one required permission per HTTP method.
-  ///
-  /// ``required_perms = {"GET": "users.view", "POST": "users.manage"}``; a tuple
-  /// means any one of them (``("groups.manage", "clubs.manage_assigned")``).
-  /// A method missing from the map is denied (fail closed).
+  /// Search by name (`?search=`) and filter with `?status=active|inactive|archived` (default: everything not archived). `meta.counts` has the rows per status for the other filters. Cursor pagination: follow `meta.next` (`?page_size=` up to 200). Classes have no inactive state. `student_count` is active enrolments. Needs `academic_setup.view`.
   Future<PaginatedClassList> classesList({
     Map<String, Object?> extra = const {
       "openapi.security": [
@@ -888,10 +867,14 @@ abstract class AcademicSetupClient {
     },
     CancelToken? cancelToken,
     Options? options,
+
+    /// Only classes in this year.
     String? academicYear,
 
     /// The pagination cursor value.
     String? cursor,
+
+    /// Only classes of this grade.
     String? grade,
 
     /// Which field to use when ordering the results.
@@ -968,7 +951,7 @@ abstract class AcademicSetupClient {
     return ClassEnvelope.fromJson(response.data as Map<String, Object?>);
   }
 
-  /// The grade must be active. Names are unique within a year.
+  /// The grade must be active. Names are unique within a year. `form_teacher_id` is a member's user id. Needs `academic_setup.manage`.
   @POST('/api/v1/classes')
   @Headers({'Content-Type': 'application/json'})
   Future<ClassEnvelope> classesCreate({
@@ -1020,11 +1003,7 @@ abstract class AcademicSetupClient {
     return ClassEnvelope.fromJson(response.data as Map<String, Object?>);
   }
 
-  /// View mixin: one required permission per HTTP method.
-  ///
-  /// ``required_perms = {"GET": "users.view", "POST": "users.manage"}``; a tuple
-  /// means any one of them (``("groups.manage", "clubs.manage_assigned")``).
-  /// A method missing from the map is denied (fail closed).
+  /// One class. Needs `academic_setup.view`.
   @GET('/api/v1/classes/{id}')
   Future<ClassEnvelope> classesRetrieve({
     @Extras()
@@ -1045,11 +1024,7 @@ abstract class AcademicSetupClient {
     @Path('id') required String id,
   });
 
-  /// View mixin: one required permission per HTTP method.
-  ///
-  /// ``required_perms = {"GET": "users.view", "POST": "users.manage"}``; a tuple
-  /// means any one of them (``("groups.manage", "clubs.manage_assigned")``).
-  /// A method missing from the map is denied (fail closed).
+  /// Partial update. A new grade must be active; names stay unique within the year. Needs `academic_setup.manage`.
   Future<ClassEnvelope> classesPartialUpdate({
     Map<String, Object?> extra = const {
       "openapi.security": [
@@ -1124,7 +1099,7 @@ abstract class AcademicSetupClient {
     return ClassEnvelope.fromJson(response.data as Map<String, Object?>);
   }
 
-  /// `/archive` hides the row from pickers (the UI's delete); `/restore` brings it back.
+  /// `/archive` hides the row from pickers (the UI's delete); `/restore` brings it back. Both are idempotent and return the row. Needs `academic_setup.manage`.
   @POST('/api/v1/classes/{id}/archive')
   Future<ClassEnvelope> classesArchiveCreate({
     @Extras()
@@ -1175,7 +1150,7 @@ abstract class AcademicSetupClient {
     return ClassEnvelope.fromJson(response.data as Map<String, Object?>);
   }
 
-  /// `/archive` hides the row from pickers (the UI's delete); `/restore` brings it back.
+  /// `/archive` hides the row from pickers (the UI's delete); `/restore` brings it back. Both are idempotent and return the row. Needs `academic_setup.manage`.
   @POST('/api/v1/classes/{id}/restore')
   Future<ClassEnvelope> classesRestoreCreate({
     @Extras()
@@ -1454,7 +1429,7 @@ abstract class AcademicSetupClient {
     return DepartmentEnvelope.fromJson(response.data as Map<String, Object?>);
   }
 
-  /// `/archive` hides the row from pickers (the UI's delete); `/restore` brings it back.
+  /// `/archive` hides the row from pickers (the UI's delete); `/restore` brings it back. Both are idempotent and return the row. Needs `academic_setup.manage`.
   @POST('/api/v1/departments/{id}/archive')
   Future<DepartmentEnvelope> departmentsArchiveCreate({
     @Extras()
@@ -1505,7 +1480,7 @@ abstract class AcademicSetupClient {
     return DepartmentEnvelope.fromJson(response.data as Map<String, Object?>);
   }
 
-  /// `/archive` hides the row from pickers (the UI's delete); `/restore` brings it back.
+  /// `/archive` hides the row from pickers (the UI's delete); `/restore` brings it back. Both are idempotent and return the row. Needs `academic_setup.manage`.
   @POST('/api/v1/departments/{id}/restore')
   Future<DepartmentEnvelope> departmentsRestoreCreate({
     @Extras()
@@ -1526,11 +1501,7 @@ abstract class AcademicSetupClient {
     @Path('id') required String id,
   });
 
-  /// View mixin: one required permission per HTTP method.
-  ///
-  /// ``required_perms = {"GET": "users.view", "POST": "users.manage"}``; a tuple
-  /// means any one of them (``("groups.manage", "clubs.manage_assigned")``).
-  /// A method missing from the map is denied (fail closed).
+  /// Search by name (`?search=`) and filter with `?status=active|inactive|archived` (default: everything not archived). `meta.counts` has the rows per status for the other filters. Cursor pagination: follow `meta.next` (`?page_size=` up to 200). Default order: `sort_order`. `student_count` is active enrolments in the current academic year. Needs `academic_setup.view`.
   Future<models.PaginatedGradeList> gradesList({
     Map<String, Object?> extra = const {
       "openapi.security": [
@@ -1549,6 +1520,9 @@ abstract class AcademicSetupClient {
 
     /// The pagination cursor value.
     String? cursor,
+
+    /// Only grades at this level.
+    models.GradesListLevel? level,
 
     /// Which field to use when ordering the results.
     String? ordering,
@@ -1574,6 +1548,7 @@ abstract class AcademicSetupClient {
       options: _options,
       queryParameters: <String, Object?>{
         if (cursor != null) "cursor": cursor,
+        if (level != null) "level": level.toJson(),
         if (ordering != null) "ordering": ordering,
         if (pageSize != null) "page_size": pageSize,
         if (search != null) "search": search,
@@ -1624,11 +1599,7 @@ abstract class AcademicSetupClient {
     return GradeEnvelope.fromJson(response.data as Map<String, Object?>);
   }
 
-  /// View mixin: one required permission per HTTP method.
-  ///
-  /// ``required_perms = {"GET": "users.view", "POST": "users.manage"}``; a tuple
-  /// means any one of them (``("groups.manage", "clubs.manage_assigned")``).
-  /// A method missing from the map is denied (fail closed).
+  /// Name and code are unique per school. Needs `academic_setup.manage`.
   @POST('/api/v1/grades')
   @Headers({'Content-Type': 'application/json'})
   Future<GradeEnvelope> gradesCreate({
@@ -1680,11 +1651,7 @@ abstract class AcademicSetupClient {
     return GradeEnvelope.fromJson(response.data as Map<String, Object?>);
   }
 
-  /// View mixin: one required permission per HTTP method.
-  ///
-  /// ``required_perms = {"GET": "users.view", "POST": "users.manage"}``; a tuple
-  /// means any one of them (``("groups.manage", "clubs.manage_assigned")``).
-  /// A method missing from the map is denied (fail closed).
+  /// One grade. Needs `academic_setup.view`.
   @GET('/api/v1/grades/{id}')
   Future<GradeEnvelope> gradesRetrieve({
     @Extras()
@@ -1705,11 +1672,7 @@ abstract class AcademicSetupClient {
     @Path('id') required String id,
   });
 
-  /// View mixin: one required permission per HTTP method.
-  ///
-  /// ``required_perms = {"GET": "users.view", "POST": "users.manage"}``; a tuple
-  /// means any one of them (``("groups.manage", "clubs.manage_assigned")``).
-  /// A method missing from the map is denied (fail closed).
+  /// Partial update. An inactive or archived grade can't get new classes. Needs `academic_setup.manage`.
   Future<GradeEnvelope> gradesPartialUpdate({
     Map<String, Object?> extra = const {
       "openapi.security": [
@@ -1784,7 +1747,7 @@ abstract class AcademicSetupClient {
     return GradeEnvelope.fromJson(response.data as Map<String, Object?>);
   }
 
-  /// `/archive` hides the row from pickers (the UI's delete); `/restore` brings it back.
+  /// `/archive` hides the row from pickers (the UI's delete); `/restore` brings it back. Both are idempotent and return the row. Needs `academic_setup.manage`.
   @POST('/api/v1/grades/{id}/archive')
   Future<GradeEnvelope> gradesArchiveCreate({
     @Extras()
@@ -1835,7 +1798,7 @@ abstract class AcademicSetupClient {
     return GradeEnvelope.fromJson(response.data as Map<String, Object?>);
   }
 
-  /// `/archive` hides the row from pickers (the UI's delete); `/restore` brings it back.
+  /// `/archive` hides the row from pickers (the UI's delete); `/restore` brings it back. Both are idempotent and return the row. Needs `academic_setup.manage`.
   @POST('/api/v1/grades/{id}/restore')
   Future<GradeEnvelope> gradesRestoreCreate({
     @Extras()
@@ -1856,11 +1819,7 @@ abstract class AcademicSetupClient {
     @Path('id') required String id,
   });
 
-  /// View mixin: one required permission per HTTP method.
-  ///
-  /// ``required_perms = {"GET": "users.view", "POST": "users.manage"}``; a tuple
-  /// means any one of them (``("groups.manage", "clubs.manage_assigned")``).
-  /// A method missing from the map is denied (fail closed).
+  /// Search by name (`?search=`) and filter with `?status=active|inactive|archived` (default: everything not archived). `meta.counts` has the rows per status for the other filters. Cursor pagination: follow `meta.next` (`?page_size=` up to 200). Houses have no inactive state. `member_count` is students in the house; `points_total` is the points ledger's sum. Needs `academic_setup.view`.
   Future<models.PaginatedHouseList> housesList({
     Map<String, Object?> extra = const {
       "openapi.security": [
@@ -1954,7 +1913,7 @@ abstract class AcademicSetupClient {
     return HouseEnvelope.fromJson(response.data as Map<String, Object?>);
   }
 
-  /// The captain must be a student and the house master a staff member.
+  /// `colour` is a hex like `#1A2B3C`. The captain must be a student and the house master a staff member (user ids). Needs `academic_setup.manage`.
   @POST('/api/v1/houses')
   @Headers({'Content-Type': 'application/json'})
   Future<HouseEnvelope> housesCreate({
@@ -2006,11 +1965,7 @@ abstract class AcademicSetupClient {
     return HouseEnvelope.fromJson(response.data as Map<String, Object?>);
   }
 
-  /// View mixin: one required permission per HTTP method.
-  ///
-  /// ``required_perms = {"GET": "users.view", "POST": "users.manage"}``; a tuple
-  /// means any one of them (``("groups.manage", "clubs.manage_assigned")``).
-  /// A method missing from the map is denied (fail closed).
+  /// One house. Needs `academic_setup.view`.
   @GET('/api/v1/houses/{id}')
   Future<HouseEnvelope> housesRetrieve({
     @Extras()
@@ -2031,11 +1986,7 @@ abstract class AcademicSetupClient {
     @Path('id') required String id,
   });
 
-  /// View mixin: one required permission per HTTP method.
-  ///
-  /// ``required_perms = {"GET": "users.view", "POST": "users.manage"}``; a tuple
-  /// means any one of them (``("groups.manage", "clubs.manage_assigned")``).
-  /// A method missing from the map is denied (fail closed).
+  /// Partial update. The captain must be a student and the house master a staff member. Needs `academic_setup.manage`.
   Future<HouseEnvelope> housesPartialUpdate({
     Map<String, Object?> extra = const {
       "openapi.security": [
@@ -2110,7 +2061,7 @@ abstract class AcademicSetupClient {
     return HouseEnvelope.fromJson(response.data as Map<String, Object?>);
   }
 
-  /// `/archive` hides the row from pickers (the UI's delete); `/restore` brings it back.
+  /// `/archive` hides the row from pickers (the UI's delete); `/restore` brings it back. Both are idempotent and return the row. Needs `academic_setup.manage`.
   @POST('/api/v1/houses/{id}/archive')
   Future<HouseEnvelope> housesArchiveCreate({
     @Extras()
@@ -2169,7 +2120,7 @@ abstract class AcademicSetupClient {
     );
   }
 
-  /// The house's points ledger, newest first; `meta.total` is the sum.
+  /// The house's points ledger, newest first; `meta.total` is the sum. Needs `academic_setup.view`.
   @GET('/api/v1/houses/{id}/points')
   Future<PaginatedHousePointList> housesPointsList({
     @Extras()
@@ -2234,7 +2185,7 @@ abstract class AcademicSetupClient {
     return HouseEnvelope.fromJson(response.data as Map<String, Object?>);
   }
 
-  /// Award (positive) or deduct (negative) points; returns the house with its new total.
+  /// Award (positive) or deduct (negative) points, never 0; returns the house with its new total. Archived houses can't get points. Needs `houses.points.award`.
   @POST('/api/v1/houses/{id}/points')
   @Headers({'Content-Type': 'application/json'})
   Future<HouseEnvelope> housesPointsCreate({
@@ -2287,7 +2238,7 @@ abstract class AcademicSetupClient {
     return HouseEnvelope.fromJson(response.data as Map<String, Object?>);
   }
 
-  /// `/archive` hides the row from pickers (the UI's delete); `/restore` brings it back.
+  /// `/archive` hides the row from pickers (the UI's delete); `/restore` brings it back. Both are idempotent and return the row. Needs `academic_setup.manage`.
   @POST('/api/v1/houses/{id}/restore')
   Future<HouseEnvelope> housesRestoreCreate({
     @Extras()
@@ -2340,7 +2291,7 @@ abstract class AcademicSetupClient {
     );
   }
 
-  /// The Academic Setup checklist: a step is done once it has a usable row.
+  /// The Academic Setup checklist: a step is done once it has a usable row (grades and tracks must also be active). `counts` are the rows that are not archived per section, including event categories (not a checklist step). Needs `academic_setup.view`.
   @GET('/api/v1/settings/academic-setup/progress')
   Future<SetupProgressEnvelope> settingsAcademicSetupProgressRetrieve({
     @Extras()
@@ -2618,7 +2569,7 @@ abstract class AcademicSetupClient {
     return SubjectEnvelope.fromJson(response.data as Map<String, Object?>);
   }
 
-  /// `/archive` hides the row from pickers (the UI's delete); `/restore` brings it back.
+  /// `/archive` hides the row from pickers (the UI's delete); `/restore` brings it back. Both are idempotent and return the row. Needs `academic_setup.manage`.
   @POST('/api/v1/subjects/{id}/archive')
   Future<SubjectEnvelope> subjectsArchiveCreate({
     @Extras()
@@ -2669,7 +2620,7 @@ abstract class AcademicSetupClient {
     return SubjectEnvelope.fromJson(response.data as Map<String, Object?>);
   }
 
-  /// `/archive` hides the row from pickers (the UI's delete); `/restore` brings it back.
+  /// `/archive` hides the row from pickers (the UI's delete); `/restore` brings it back. Both are idempotent and return the row. Needs `academic_setup.manage`.
   @POST('/api/v1/subjects/{id}/restore')
   Future<SubjectEnvelope> subjectsRestoreCreate({
     @Extras()

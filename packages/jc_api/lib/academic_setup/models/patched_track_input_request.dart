@@ -28,6 +28,10 @@ class const PatchedTrackInputRequest({
   )
   final bool isActive = true,
 
+  /// At least one. On PATCH it replaces the whole set.
+  @JsonKey(name: "grade_ids", disallowNullValue: true, includeIfNull: false)
+  final List<String>? gradeIds,
+
   @JsonKey(
     readValue: PatchedTrackInputRequest._extras,
     fromJson: PatchedTrackInputRequest._readExtras,
@@ -40,6 +44,7 @@ class const PatchedTrackInputRequest({
     "code",
     "description",
     "is_active",
+    "grade_ids",
   };
 
   factory PatchedTrackInputRequest.fromJson(Map<String, Object?> json) =>

@@ -8,14 +8,18 @@ import 'exports.dart'
         AcademicSetupClient,
         AlumniClient,
         AuthClient,
+        DonationsClient,
         EventCategoriesClient,
+        EventsClient,
         GroupsClient,
         HealthClient,
         InvitationsClient,
+        LocationsClient,
         MembersClient,
         PermissionsClient,
         RolesClient,
-        SignUpClient;
+        SignUpClient,
+        SpeakersClient;
 
 export 'exports.dart';
 
@@ -36,11 +40,18 @@ final class JcApi {
       clients.AcademicSetupClient(_client);
   late final clients.AlumniClient alumni = clients.AlumniClient(_client);
   late final clients.AuthClient auth = clients.AuthClient(_client);
+  late final clients.DonationsClient donations = clients.DonationsClient(
+    _client,
+  );
   late final clients.EventCategoriesClient eventCategories =
       clients.EventCategoriesClient(_client);
+  late final clients.EventsClient events = clients.EventsClient(_client);
   late final clients.GroupsClient groups = clients.GroupsClient(_client);
   late final clients.HealthClient health = clients.HealthClient(_client);
   late final clients.InvitationsClient invitations = clients.InvitationsClient(
+    _client,
+  );
+  late final clients.LocationsClient locations = clients.LocationsClient(
     _client,
   );
   late final clients.MembersClient members = clients.MembersClient(_client);
@@ -49,4 +60,5 @@ final class JcApi {
   );
   late final clients.RolesClient roles = clients.RolesClient(_client);
   late final clients.SignUpClient signUp = clients.SignUpClient(_client);
+  late final clients.SpeakersClient speakers = clients.SpeakersClient(_client);
 }

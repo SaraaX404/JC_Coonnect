@@ -6,12 +6,11 @@ paths:
   /api/v1/academic-tracks:
     get:
       operationId: api_v1_academic_tracks_list
-      description: |-
-        View mixin: one required permission per HTTP method.
-
-        ``required_perms = {"GET": "users.view", "POST": "users.manage"}``; a tuple
-        means any one of them (``("groups.manage", "clubs.manage_assigned")``).
-        A method missing from the map is denied (fail closed).
+      description: 'Search by name (`?search=`) and filter with `?status=active|inactive|archived`
+        (default: everything not archived). `meta.counts` has the rows per status
+        for the other filters. Cursor pagination: follow `meta.next` (`?page_size=`
+        up to 200). `grades` are the grades the track applies to; `student_count`
+        is active enrolments on the track in the current academic year. Needs `academic_setup.view`.'
       parameters:
       - in: header
         name: X-Client
@@ -28,6 +27,12 @@ paths:
         description: The pagination cursor value.
         schema:
           type: string
+      - in: query
+        name: grade
+        schema:
+          type: string
+          format: uuid
+        description: Only tracks that apply to this grade.
       - name: ordering
         required: false
         in: query
@@ -87,12 +92,8 @@ paths:
           description: ''
     post:
       operationId: api_v1_academic_tracks_create
-      description: |-
-        View mixin: one required permission per HTTP method.
-
-        ``required_perms = {"GET": "users.view", "POST": "users.manage"}``; a tuple
-        means any one of them (``("groups.manage", "clubs.manage_assigned")``).
-        A method missing from the map is denied (fail closed).
+      description: '`grade_ids` needs at least one grade; archived grades can''t be
+        added. Names are unique per school. Needs `academic_setup.manage`.'
       parameters:
       - in: header
         name: X-Client
@@ -147,12 +148,7 @@ paths:
   /api/v1/academic-tracks/{id}:
     get:
       operationId: api_v1_academic_tracks_retrieve
-      description: |-
-        View mixin: one required permission per HTTP method.
-
-        ``required_perms = {"GET": "users.view", "POST": "users.manage"}``; a tuple
-        means any one of them (``("groups.manage", "clubs.manage_assigned")``).
-        A method missing from the map is denied (fail closed).
+      description: One track. Needs `academic_setup.view`.
       parameters:
       - in: header
         name: X-Client
@@ -200,12 +196,9 @@ paths:
           description: ''
     patch:
       operationId: api_v1_academic_tracks_partial_update
-      description: |-
-        View mixin: one required permission per HTTP method.
-
-        ``required_perms = {"GET": "users.view", "POST": "users.manage"}``; a tuple
-        means any one of them (``("groups.manage", "clubs.manage_assigned")``).
-        A method missing from the map is denied (fail closed).
+      description: Partial update. `grade_ids` replaces the whole set (at least one);
+        archived grades can't be added, ones the track already has may stay. Needs
+        `academic_setup.manage`.
       parameters:
       - in: header
         name: X-Client
@@ -272,7 +265,7 @@ paths:
     post:
       operationId: api_v1_academic_tracks_archive_create
       description: '`/archive` hides the row from pickers (the UI''s delete); `/restore`
-        brings it back.'
+        brings it back. Both are idempotent and return the row. Needs `academic_setup.manage`.'
       parameters:
       - in: header
         name: X-Client
@@ -322,7 +315,7 @@ paths:
     post:
       operationId: api_v1_academic_tracks_restore_create
       description: '`/archive` hides the row from pickers (the UI''s delete); `/restore`
-        brings it back.'
+        brings it back. Both are idempotent and return the row. Needs `academic_setup.manage`.'
       parameters:
       - in: header
         name: X-Client
@@ -371,7 +364,8 @@ paths:
   /api/v1/academic-years:
     get:
       operationId: api_v1_academic_years_list
-      description: '`meta.counts` has the number of years per status.'
+      description: Search by name (`?search=`); order by `name` or `start_date` (default
+        newest first). `meta.counts` has the number of years per status. Needs `academic_setup.view`.
       parameters:
       - in: header
         name: X-Client
@@ -414,6 +408,7 @@ paths:
           - archived
           - current
           - upcoming
+        description: 'The year''s own status. Default: every year, archived included.'
       tags:
       - academic setup
       security:
@@ -445,7 +440,8 @@ paths:
           description: ''
     post:
       operationId: api_v1_academic_years_create
-      description: Creates the year with `term_count` empty terms (Term 1..N).
+      description: Creates an `upcoming` year with `term_count` (1-12) empty terms
+        (Term 1..N). Use `/set-current` to make it the current year. Needs `academic_setup.manage`.
       parameters:
       - in: header
         name: X-Client
@@ -500,12 +496,7 @@ paths:
   /api/v1/academic-years/{id}:
     get:
       operationId: api_v1_academic_years_retrieve
-      description: |-
-        View mixin: one required permission per HTTP method.
-
-        ``required_perms = {"GET": "users.view", "POST": "users.manage"}``; a tuple
-        means any one of them (``("groups.manage", "clubs.manage_assigned")``).
-        A method missing from the map is denied (fail closed).
+      description: One academic year with its terms and class count. Needs `academic_setup.view`.
       parameters:
       - in: header
         name: X-Client
@@ -554,6 +545,8 @@ paths:
     patch:
       operationId: api_v1_academic_years_partial_update
       description: Changing `term_count` adds empty terms or removes the last ones.
+        Status only changes through `/set-current`, `/archive` and `/restore`. Needs
+        `academic_setup.manage`.
       parameters:
       - in: header
         name: X-Client
@@ -619,8 +612,8 @@ paths:
   /api/v1/academic-years/{id}/archive:
     post:
       operationId: api_v1_academic_years_archive_create
-      description: Archive sets status `archived` (not allowed for the current year);
-        restore sets it back to `upcoming`.
+      description: Archive sets status `archived`; restore sets it back to `upcoming`.
+        Neither is allowed for the current year (400). Needs `academic_setup.manage`.
       parameters:
       - in: header
         name: X-Client
@@ -675,12 +668,8 @@ paths:
   /api/v1/academic-years/{id}/classes:
     get:
       operationId: api_v1_academic_years_classes_list
-      description: |-
-        View mixin: one required permission per HTTP method.
-
-        ``required_perms = {"GET": "users.view", "POST": "users.manage"}``; a tuple
-        means any one of them (``("groups.manage", "clubs.manage_assigned")``).
-        A method missing from the map is denied (fail closed).
+      description: The year's classes that are not archived; search by name. Needs
+        `academic_setup.view`.
       parameters:
       - in: header
         name: X-Client
@@ -753,8 +742,8 @@ paths:
   /api/v1/academic-years/{id}/restore:
     post:
       operationId: api_v1_academic_years_restore_create
-      description: Archive sets status `archived` (not allowed for the current year);
-        restore sets it back to `upcoming`.
+      description: Archive sets status `archived`; restore sets it back to `upcoming`.
+        Neither is allowed for the current year (400). Needs `academic_setup.manage`.
       parameters:
       - in: header
         name: X-Client
@@ -810,7 +799,8 @@ paths:
     post:
       operationId: api_v1_academic_years_set_current_create
       description: Only one year is current. The previous current year becomes `archived`
-        if it started earlier, otherwise `upcoming`.
+        if it started earlier, otherwise `upcoming`. An archived year must be restored
+        first. Needs `academic_setup.manage`.
       parameters:
       - in: header
         name: X-Client
@@ -1738,12 +1728,11 @@ paths:
   /api/v1/classes:
     get:
       operationId: api_v1_classes_list
-      description: |-
-        View mixin: one required permission per HTTP method.
-
-        ``required_perms = {"GET": "users.view", "POST": "users.manage"}``; a tuple
-        means any one of them (``("groups.manage", "clubs.manage_assigned")``).
-        A method missing from the map is denied (fail closed).
+      description: 'Search by name (`?search=`) and filter with `?status=active|inactive|archived`
+        (default: everything not archived). `meta.counts` has the rows per status
+        for the other filters. Cursor pagination: follow `meta.next` (`?page_size=`
+        up to 200). Classes have no inactive state. `student_count` is active enrolments.
+        Needs `academic_setup.view`.'
       parameters:
       - in: header
         name: X-Client
@@ -1759,6 +1748,7 @@ paths:
         schema:
           type: string
           format: uuid
+        description: Only classes in this year.
       - name: cursor
         required: false
         in: query
@@ -1770,6 +1760,7 @@ paths:
         schema:
           type: string
           format: uuid
+        description: Only classes of this grade.
       - name: ordering
         required: false
         in: query
@@ -1829,7 +1820,8 @@ paths:
           description: ''
     post:
       operationId: api_v1_classes_create
-      description: The grade must be active. Names are unique within a year.
+      description: The grade must be active. Names are unique within a year. `form_teacher_id`
+        is a member's user id. Needs `academic_setup.manage`.
       parameters:
       - in: header
         name: X-Client
@@ -1884,12 +1876,7 @@ paths:
   /api/v1/classes/{id}:
     get:
       operationId: api_v1_classes_retrieve
-      description: |-
-        View mixin: one required permission per HTTP method.
-
-        ``required_perms = {"GET": "users.view", "POST": "users.manage"}``; a tuple
-        means any one of them (``("groups.manage", "clubs.manage_assigned")``).
-        A method missing from the map is denied (fail closed).
+      description: One class. Needs `academic_setup.view`.
       parameters:
       - in: header
         name: X-Client
@@ -1937,12 +1924,8 @@ paths:
           description: ''
     patch:
       operationId: api_v1_classes_partial_update
-      description: |-
-        View mixin: one required permission per HTTP method.
-
-        ``required_perms = {"GET": "users.view", "POST": "users.manage"}``; a tuple
-        means any one of them (``("groups.manage", "clubs.manage_assigned")``).
-        A method missing from the map is denied (fail closed).
+      description: Partial update. A new grade must be active; names stay unique within
+        the year. Needs `academic_setup.manage`.
       parameters:
       - in: header
         name: X-Client
@@ -2009,7 +1992,7 @@ paths:
     post:
       operationId: api_v1_classes_archive_create
       description: '`/archive` hides the row from pickers (the UI''s delete); `/restore`
-        brings it back.'
+        brings it back. Both are idempotent and return the row. Needs `academic_setup.manage`.'
       parameters:
       - in: header
         name: X-Client
@@ -2059,7 +2042,7 @@ paths:
     post:
       operationId: api_v1_classes_restore_create
       description: '`/archive` hides the row from pickers (the UI''s delete); `/restore`
-        brings it back.'
+        brings it back. Both are idempotent and return the row. Needs `academic_setup.manage`.'
       parameters:
       - in: header
         name: X-Client
@@ -2374,7 +2357,7 @@ paths:
     post:
       operationId: api_v1_departments_archive_create
       description: '`/archive` hides the row from pickers (the UI''s delete); `/restore`
-        brings it back.'
+        brings it back. Both are idempotent and return the row. Needs `academic_setup.manage`.'
       parameters:
       - in: header
         name: X-Client
@@ -2424,7 +2407,7 @@ paths:
     post:
       operationId: api_v1_departments_restore_create
       description: '`/archive` hides the row from pickers (the UI''s delete); `/restore`
-        brings it back.'
+        brings it back. Both are idempotent and return the row. Needs `academic_setup.manage`.'
       parameters:
       - in: header
         name: X-Client
@@ -2470,15 +2453,12 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorEnvelope'
           description: ''
-  /api/v1/event-categories:
+  /api/v1/donations/{id}:
     get:
-      operationId: api_v1_event_categories_list
-      description: |-
-        View mixin: one required permission per HTTP method.
-
-        ``required_perms = {"GET": "users.view", "POST": "users.manage"}``; a tuple
-        means any one of them (``("groups.manage", "clubs.manage_assigned")``).
-        A method missing from the map is denied (fail closed).
+      operationId: api_v1_donations_retrieve
+      description: 'The caller''s own donation (anyone else''s is 404). Poll it while
+        "Processing…": `pending` until Stripe confirms, then `completed` (with the
+        receipt) or `failed`. Needs `events.view`.'
       parameters:
       - in: header
         name: X-Client
@@ -2489,6 +2469,125 @@ paths:
           - web
         description: Calling client; must match the token audience.
         required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - donations
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DonationEnvelope'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/donations/{id}/receipt:
+    post:
+      operationId: api_v1_donations_receipt_create
+      description: '"Email me a receipt" (one is also sent when it completes). 409
+        `not_completed`. Needs `events.view`.'
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - donations
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DonationEnvelope'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/event-categories:
+    get:
+      operationId: api_v1_event_categories_list
+      description: 'Search by name (`?search=`); filter with `?status=active|inactive|archived`
+        (default: everything not archived); order by `name`, `category_group` or `created_at`.
+        `meta.counts` has the rows per status for the other filters. Cursor pagination:
+        follow `meta.next`. Needs `academic_setup.view`.'
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      - in: query
+        name: category_group
+        schema:
+          type: string
+          enum:
+          - academic
+          - arts_culture
+          - community
+          - other
+          - sports
+        description: Only categories in this group.
       - name: cursor
         required: false
         in: query
@@ -2554,12 +2653,7 @@ paths:
           description: ''
     post:
       operationId: api_v1_event_categories_create
-      description: |-
-        View mixin: one required permission per HTTP method.
-
-        ``required_perms = {"GET": "users.view", "POST": "users.manage"}``; a tuple
-        means any one of them (``("groups.manage", "clubs.manage_assigned")``).
-        A method missing from the map is denied (fail closed).
+      description: Names are unique per school. Needs `academic_setup.manage`.
       parameters:
       - in: header
         name: X-Client
@@ -2614,12 +2708,7 @@ paths:
   /api/v1/event-categories/{id}:
     get:
       operationId: api_v1_event_categories_retrieve
-      description: |-
-        View mixin: one required permission per HTTP method.
-
-        ``required_perms = {"GET": "users.view", "POST": "users.manage"}``; a tuple
-        means any one of them (``("groups.manage", "clubs.manage_assigned")``).
-        A method missing from the map is denied (fail closed).
+      description: One event category. Needs `academic_setup.view`.
       parameters:
       - in: header
         name: X-Client
@@ -2667,12 +2756,7 @@ paths:
           description: ''
     patch:
       operationId: api_v1_event_categories_partial_update
-      description: |-
-        View mixin: one required permission per HTTP method.
-
-        ``required_perms = {"GET": "users.view", "POST": "users.manage"}``; a tuple
-        means any one of them (``("groups.manage", "clubs.manage_assigned")``).
-        A method missing from the map is denied (fail closed).
+      description: Partial update. Needs `academic_setup.manage`.
       parameters:
       - in: header
         name: X-Client
@@ -2738,7 +2822,8 @@ paths:
   /api/v1/event-categories/{id}/archive:
     post:
       operationId: api_v1_event_categories_archive_create
-      description: '`/archive` is the UI''s delete; `/restore` brings it back.'
+      description: '`/archive` is the UI''s delete; `/restore` brings it back. Both
+        are idempotent and return the category. Needs `academic_setup.manage`.'
       parameters:
       - in: header
         name: X-Client
@@ -2787,7 +2872,8 @@ paths:
   /api/v1/event-categories/{id}/restore:
     post:
       operationId: api_v1_event_categories_restore_create
-      description: '`/archive` is the UI''s delete; `/restore` brings it back.'
+      description: '`/archive` is the UI''s delete; `/restore` brings it back. Both
+        are idempotent and return the category. Needs `academic_setup.manage`.'
       parameters:
       - in: header
         name: X-Client
@@ -2833,15 +2919,457 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorEnvelope'
           description: ''
-  /api/v1/grades:
+  /api/v1/events:
     get:
-      operationId: api_v1_grades_list
-      description: |-
-        View mixin: one required permission per HTTP method.
+      operationId: api_v1_events_list
+      description: Soonest first. Without `date_from`/`date_to` only events that have
+        not ended are listed; with them, events overlapping the range (the phone computes
+        "this week" / "this month"; the calendar view asks for one month and marks
+        the days). `?search=` matches title, category, venue and organizer department.
+        Members only see events for everyone or for a group they (or a child of theirs)
+        are in; staff and admins see all. `meta.total` = rows matching the filters.
+        Needs `events.view`.
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      - in: query
+        name: category_group
+        schema:
+          type: array
+          items:
+            enum:
+            - sports
+            - academic
+            - arts_culture
+            - community
+            - other
+            type: string
+            description: |-
+              * `sports` - Sports
+              * `academic` - Academic
+              * `arts_culture` - Arts Culture
+              * `community` - Community
+              * `other` - Other
+        description: Repeat for several.
+      - in: query
+        name: category_id
+        schema:
+          type: string
+          format: uuid
+      - name: cursor
+        required: false
+        in: query
+        description: The pagination cursor value.
+        schema:
+          type: string
+      - in: query
+        name: date_from
+        schema:
+          type: string
+          format: date-time
+      - in: query
+        name: date_to
+        schema:
+          type: string
+          format: date-time
+      - in: query
+        name: donations_open
+        schema:
+          type: boolean
+      - in: query
+        name: going
+        schema:
+          type: boolean
+        description: '"I''m going" (or waitlisted).'
+      - in: query
+        name: has_spots
+        schema:
+          type: boolean
+        description: '"Has spots left".'
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      - in: query
+        name: status
+        schema:
+          enum:
+          - draft
+          - scheduled
+          - published
+          - cancelled
+          - archived
+          type: string
+          minLength: 1
+        description: |-
+          Default: published and cancelled. `draft` and `archived` need `events.create` or `events.edit`.
 
-        ``required_perms = {"GET": "users.view", "POST": "users.manage"}``; a tuple
-        means any one of them (``("groups.manage", "clubs.manage_assigned")``).
-        A method missing from the map is denied (fail closed).
+          * `draft` - draft
+          * `scheduled` - scheduled
+          * `published` - published
+          * `cancelled` - cancelled
+          * `archived` - archived
+      tags:
+      - events
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedEventList'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+    post:
+      operationId: api_v1_events_create
+      description: Wizard step 1 creates a draft ("Save as draft" or "Next"); later
+        steps PATCH it and `/publish` makes it live. Needs `events.create`.
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      tags:
+      - events
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EventInputRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/EventInputRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/EventInputRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventDetailEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/events/{id}:
+    get:
+      operationId: api_v1_events_retrieve
+      description: With the agenda and audience. Drafts, scheduled, archived and events
+        not for the caller are 404 unless they hold `events.create` or `events.edit`.
+        Needs `events.view`.
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - events
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventDetailEnvelope'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+    patch:
+      operationId: api_v1_events_partial_update
+      description: Partial update (the wizard's later steps and the edit page). To
+        switch organizer, send the new one and `null` for the other. `audience` lists
+        replace the targets of that kind; `audience_scope=everyone` clears them. 409
+        `event_cancelled` once cancelled. Needs `events.edit`.
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - events
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedEventInputRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedEventInputRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedEventInputRequest'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventDetailEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/events/{id}/archive:
+    post:
+      operationId: api_v1_events_archive_create
+      description: '`/archive` is the UI''s delete; `/restore` brings it back. Both
+        are idempotent. Needs `events.edit`.'
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - events
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventDetailEnvelope'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/events/{id}/cancel:
+    post:
+      operationId: api_v1_events_cancel_create
+      description: 'Final: the event stays listed as cancelled with the reason and
+        message, and can no longer change. Only published events (409 `not_published`;
+        archive a draft instead). Needs `events.edit`.'
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - events
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CancelEventRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CancelEventRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CancelEventRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventDetailEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/events/{id}/comments:
+    get:
+      operationId: api_v1_events_comments_list
+      description: Newest first (`?ordering=-like_count` for "Top"); the inline preview
+        asks for `?page_size=3`. `?parent_id=` lists a comment's replies. `meta.total`
+        = rows in this list. Anyone who can see the event. Needs `events.view`.
       parameters:
       - in: header
         name: X-Client
@@ -2858,6 +3386,1560 @@ paths:
         description: The pagination cursor value.
         schema:
           type: string
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: query
+        name: parent_id
+        schema:
+          type: string
+          format: uuid
+        description: 'The replies to this comment (default: top-level).'
+      tags:
+      - events
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCommentList'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+    post:
+      operationId: api_v1_events_comments_create
+      description: 'Comment (1-500 characters), or reply with `parent_id` (one level:
+        a reply to a reply answers its top comment). 409 `event_cancelled`. Needs
+        `events.view`.'
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - events
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CommentInputRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CommentInputRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CommentInputRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommentEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/events/{id}/comments/{comment_id}:
+    delete:
+      operationId: api_v1_events_comments_destroy
+      description: 'Delete your own comment (event managers: any). Someone else''s
+        is 404. Needs `events.view`.'
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      - in: path
+        name: comment_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - events
+      security:
+      - bearerAuth: []
+      responses:
+        '204':
+          description: No response body
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/events/{id}/comments/{comment_id}/like:
+    put:
+      operationId: api_v1_events_comments_like_update
+      description: Like (❤️). Liking twice is a no-op. Needs `events.view`.
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      - in: path
+        name: comment_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - events
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommentEnvelope'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+    delete:
+      operationId: api_v1_events_comments_like_destroy
+      description: Unlike. Needs `events.view`.
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      - in: path
+        name: comment_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - events
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommentEnvelope'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/events/{id}/donations:
+    get:
+      operationId: api_v1_events_donations_list
+      description: 'The supporter roll: completed donations, newest first. Anonymous
+        donors and all amounts are hidden unless the caller holds `events.create`
+        or `events.edit`. `meta.total` = donations. Needs `events.view`.'
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      - name: cursor
+        required: false
+        in: query
+        description: The pagination cursor value.
+        schema:
+          type: string
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - events
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedSupporterList'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+    post:
+      operationId: api_v1_events_donations_create
+      description: 'Start a card donation: a `pending` donation plus the Stripe `client_secret`
+        for the PaymentSheet. The webhook completes it; poll `GET /donations/{id}`.
+        Same `idempotency_key` = same donation (no double charge). Limits: `DONATION_MIN_MINOR`..`DONATION_MAX_MINOR`.
+        409 `event_cancelled`, `donations_closed`. Needs `events.view`.'
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - events
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StartDonationRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StartDonationRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StartDonationRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StartedDonationEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/events/{id}/media:
+    get:
+      operationId: api_v1_events_media_list
+      description: 'The gallery in display order. Video has no server thumbnail: show
+        the first frame. `meta.total` = items. Anyone who can see the event. Needs
+        `events.view`.'
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      - name: cursor
+        required: false
+        in: query
+        description: The pagination cursor value.
+        schema:
+          type: string
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - events
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedMediaList'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+    post:
+      operationId: api_v1_events_media_create
+      description: 'Gallery step 2 of 2: records the uploaded file, last in the gallery.
+        Size and type are read from storage. Confirming the same key again returns
+        the same item. Needs `events.edit`.'
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - events
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MediaConfirmRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/MediaConfirmRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/MediaConfirmRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MediaEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/events/{id}/media/{media_id}:
+    patch:
+      operationId: api_v1_events_media_partial_update
+      description: Caption or position. Needs `events.edit`.
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: media_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - events
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedMediaUpdateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedMediaUpdateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedMediaUpdateRequest'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MediaEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/events/{id}/media/{media_id}/archive:
+    post:
+      operationId: api_v1_events_media_archive_create
+      description: '`/archive` removes it from the gallery (the UI''s delete); `/restore`
+        brings it back. Both are idempotent. Needs `events.edit`.'
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: media_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - events
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MediaEnvelope'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/events/{id}/media/{media_id}/restore:
+    post:
+      operationId: api_v1_events_media_restore_create
+      description: '`/archive` removes it from the gallery (the UI''s delete); `/restore`
+        brings it back. Both are idempotent. Needs `events.edit`.'
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: media_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - events
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MediaEnvelope'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/events/{id}/media/upload-url:
+    post:
+      operationId: api_v1_events_media_upload_url_create
+      description: 'Gallery step 1 of 2: a presigned POST (photos: JPEG, PNG, WEBP
+        up to 10 MB; videos: MP4, MOV up to 200 MB; storage refuses anything else).
+        Then confirm with `POST /events/{id}/media`. 409 `gallery_full` (`GALLERY_MAX_ITEMS`),
+        `event_cancelled`. Needs `events.edit`.'
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - events
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MediaUploadRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/MediaUploadRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/MediaUploadRequestRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentUploadEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/events/{id}/participants:
+    get:
+      operationId: api_v1_events_participants_list
+      description: Who's going (confirmed), by first name, `?search=` on first or
+        last name, `?member_type=` for the chips. The caller's own row is not in the
+        list but in `meta.me` (pinned first; null when not going); `meta.total` counts
+        the list with the filters. Anyone who can see the event. Needs `events.view`.
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      - name: cursor
+        required: false
+        in: query
+        description: The pagination cursor value.
+        schema:
+          type: string
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: query
+        name: member_type
+        schema:
+          enum:
+          - student
+          - staff
+          - alumni
+          - guardian
+          type: string
+          minLength: 1
+        description: |-
+          The chips: Students, Staff, Old boys, Parents.
+
+          * `student` - student
+          * `staff` - staff
+          * `alumni` - alumni
+          * `guardian` - guardian
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - events
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedParticipantList'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/events/{id}/publish:
+    post:
+      operationId: api_v1_events_publish_create
+      description: '"Publish now" (no `publish_at`) or "Schedule for later" (status
+        `scheduled`; it goes live within a minute of `publish_at`). Call again to
+        move the time or to publish a scheduled event now. `notify` emails the audience
+        when it goes live. 400 `publish_time_past`, `publish_after_start`, `audience_empty`;
+        409 `not_draft`. Needs `events.edit`.'
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - events
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PublishRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PublishRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PublishRequest'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventDetailEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/events/{id}/reaction:
+    put:
+      operationId: api_v1_events_reaction_update
+      description: 'React (one per member: sending another kind replaces it). Returns
+        the event with `reactions` counts and `my_reaction`. 409 `event_cancelled`.
+        Needs `events.view`.'
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - events
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReactionInputRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ReactionInputRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ReactionInputRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventDetailEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+    delete:
+      operationId: api_v1_events_reaction_destroy
+      description: Remove the caller's reaction (tap again). Needs `events.view`.
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - events
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventDetailEnvelope'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/events/{id}/restore:
+    post:
+      operationId: api_v1_events_restore_create
+      description: '`/archive` is the UI''s delete; `/restore` brings it back. Both
+        are idempotent. Needs `events.edit`.'
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - events
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventDetailEnvelope'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/events/{id}/rsvp:
+    put:
+      operationId: api_v1_events_rsvp_update
+      description: '"Join now": `my_rsvp` becomes `going`, or `waitlisted` when the
+        event is full and has a waitlist (promoted in order as spots free up, with
+        an email). Joining twice is a no-op. 409 `event_full` (no waitlist), `event_cancelled`,
+        `event_ended`, `rsvp_closed`. Needs `events.view`.'
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - events
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventDetailEnvelope'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+    delete:
+      operationId: api_v1_events_rsvp_destroy
+      description: '"Cancel RSVP" / "Decline attendance": the spot goes to the first
+        on the waitlist. Not going is a no-op. Needs `events.view`.'
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - events
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventDetailEnvelope'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/events/{id}/sessions:
+    put:
+      operationId: api_v1_events_sessions_update
+      description: 'Save the agenda: the full list, in display order (replaces it;
+        an empty list clears it). Each session sits within the event''s times; errors
+        come back per session index. Needs `events.edit`.'
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - events
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SessionsInputRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SessionsInputRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SessionsInputRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventDetailEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/events/audience-reach:
+    post:
+      operationId: api_v1_events_audience_reach_create
+      description: '"Reaches about N members" for a set of target groups: active students
+        in them, their parents and the clubs'' members, each counted once. Needs `events.create`
+        or `events.edit`.'
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      tags:
+      - events
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AudienceInputRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AudienceInputRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AudienceInputRequest'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReachEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/events/cover/upload-url:
+    post:
+      operationId: api_v1_events_cover_upload_url_create
+      description: 'Step 1 of 2: a presigned POST for a cover image (PNG, JPEG or
+        WEBP, at most 5 MB; storage refuses anything else). Step 2: send `file_key`
+        as `cover_image_key` when creating or updating the event. Needs `events.create`
+        or `events.edit`.'
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      tags:
+      - events
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CoverUploadRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CoverUploadRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CoverUploadRequestRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentUploadEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/grades:
+    get:
+      operationId: api_v1_grades_list
+      description: 'Search by name (`?search=`) and filter with `?status=active|inactive|archived`
+        (default: everything not archived). `meta.counts` has the rows per status
+        for the other filters. Cursor pagination: follow `meta.next` (`?page_size=`
+        up to 200). Default order: `sort_order`. `student_count` is active enrolments
+        in the current academic year. Needs `academic_setup.view`.'
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      - name: cursor
+        required: false
+        in: query
+        description: The pagination cursor value.
+        schema:
+          type: string
+      - in: query
+        name: level
+        schema:
+          type: string
+          enum:
+          - lower_school
+          - sixth_form
+          - upper_school
+        description: Only grades at this level.
       - name: ordering
         required: false
         in: query
@@ -2917,12 +4999,7 @@ paths:
           description: ''
     post:
       operationId: api_v1_grades_create
-      description: |-
-        View mixin: one required permission per HTTP method.
-
-        ``required_perms = {"GET": "users.view", "POST": "users.manage"}``; a tuple
-        means any one of them (``("groups.manage", "clubs.manage_assigned")``).
-        A method missing from the map is denied (fail closed).
+      description: Name and code are unique per school. Needs `academic_setup.manage`.
       parameters:
       - in: header
         name: X-Client
@@ -2977,12 +5054,7 @@ paths:
   /api/v1/grades/{id}:
     get:
       operationId: api_v1_grades_retrieve
-      description: |-
-        View mixin: one required permission per HTTP method.
-
-        ``required_perms = {"GET": "users.view", "POST": "users.manage"}``; a tuple
-        means any one of them (``("groups.manage", "clubs.manage_assigned")``).
-        A method missing from the map is denied (fail closed).
+      description: One grade. Needs `academic_setup.view`.
       parameters:
       - in: header
         name: X-Client
@@ -3030,12 +5102,8 @@ paths:
           description: ''
     patch:
       operationId: api_v1_grades_partial_update
-      description: |-
-        View mixin: one required permission per HTTP method.
-
-        ``required_perms = {"GET": "users.view", "POST": "users.manage"}``; a tuple
-        means any one of them (``("groups.manage", "clubs.manage_assigned")``).
-        A method missing from the map is denied (fail closed).
+      description: Partial update. An inactive or archived grade can't get new classes.
+        Needs `academic_setup.manage`.
       parameters:
       - in: header
         name: X-Client
@@ -3102,7 +5170,7 @@ paths:
     post:
       operationId: api_v1_grades_archive_create
       description: '`/archive` hides the row from pickers (the UI''s delete); `/restore`
-        brings it back.'
+        brings it back. Both are idempotent and return the row. Needs `academic_setup.manage`.'
       parameters:
       - in: header
         name: X-Client
@@ -3152,7 +5220,7 @@ paths:
     post:
       operationId: api_v1_grades_restore_create
       description: '`/archive` hides the row from pickers (the UI''s delete); `/restore`
-        brings it back.'
+        brings it back. Both are idempotent and return the row. Needs `academic_setup.manage`.'
       parameters:
       - in: header
         name: X-Client
@@ -3837,12 +5905,11 @@ paths:
   /api/v1/houses:
     get:
       operationId: api_v1_houses_list
-      description: |-
-        View mixin: one required permission per HTTP method.
-
-        ``required_perms = {"GET": "users.view", "POST": "users.manage"}``; a tuple
-        means any one of them (``("groups.manage", "clubs.manage_assigned")``).
-        A method missing from the map is denied (fail closed).
+      description: 'Search by name (`?search=`) and filter with `?status=active|inactive|archived`
+        (default: everything not archived). `meta.counts` has the rows per status
+        for the other filters. Cursor pagination: follow `meta.next` (`?page_size=`
+        up to 200). Houses have no inactive state. `member_count` is students in the
+        house; `points_total` is the points ledger''s sum. Needs `academic_setup.view`.'
       parameters:
       - in: header
         name: X-Client
@@ -3918,7 +5985,8 @@ paths:
           description: ''
     post:
       operationId: api_v1_houses_create
-      description: The captain must be a student and the house master a staff member.
+      description: '`colour` is a hex like `#1A2B3C`. The captain must be a student
+        and the house master a staff member (user ids). Needs `academic_setup.manage`.'
       parameters:
       - in: header
         name: X-Client
@@ -3973,12 +6041,7 @@ paths:
   /api/v1/houses/{id}:
     get:
       operationId: api_v1_houses_retrieve
-      description: |-
-        View mixin: one required permission per HTTP method.
-
-        ``required_perms = {"GET": "users.view", "POST": "users.manage"}``; a tuple
-        means any one of them (``("groups.manage", "clubs.manage_assigned")``).
-        A method missing from the map is denied (fail closed).
+      description: One house. Needs `academic_setup.view`.
       parameters:
       - in: header
         name: X-Client
@@ -4026,12 +6089,8 @@ paths:
           description: ''
     patch:
       operationId: api_v1_houses_partial_update
-      description: |-
-        View mixin: one required permission per HTTP method.
-
-        ``required_perms = {"GET": "users.view", "POST": "users.manage"}``; a tuple
-        means any one of them (``("groups.manage", "clubs.manage_assigned")``).
-        A method missing from the map is denied (fail closed).
+      description: Partial update. The captain must be a student and the house master
+        a staff member. Needs `academic_setup.manage`.
       parameters:
       - in: header
         name: X-Client
@@ -4098,7 +6157,7 @@ paths:
     post:
       operationId: api_v1_houses_archive_create
       description: '`/archive` hides the row from pickers (the UI''s delete); `/restore`
-        brings it back.'
+        brings it back. Both are idempotent and return the row. Needs `academic_setup.manage`.'
       parameters:
       - in: header
         name: X-Client
@@ -4148,6 +6207,7 @@ paths:
     get:
       operationId: api_v1_houses_points_list
       description: The house's points ledger, newest first; `meta.total` is the sum.
+        Needs `academic_setup.view`.
       parameters:
       - in: header
         name: X-Client
@@ -4207,8 +6267,8 @@ paths:
           description: ''
     post:
       operationId: api_v1_houses_points_create
-      description: Award (positive) or deduct (negative) points; returns the house
-        with its new total.
+      description: Award (positive) or deduct (negative) points, never 0; returns
+        the house with its new total. Archived houses can't get points. Needs `houses.points.award`.
       parameters:
       - in: header
         name: X-Client
@@ -4276,7 +6336,7 @@ paths:
     post:
       operationId: api_v1_houses_restore_create
       description: '`/archive` hides the row from pickers (the UI''s delete); `/restore`
-        brings it back.'
+        brings it back. Both are idempotent and return the row. Needs `academic_setup.manage`.'
       parameters:
       - in: header
         name: X-Client
@@ -4789,6 +6849,244 @@ paths:
                 $ref: '#/components/schemas/ErrorEnvelope'
           description: ''
         '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/locations:
+    get:
+      operationId: api_v1_locations_list
+      description: 'The venue picker: saved venues, searchable by name or address
+        (`?search=`). Needs `events.view`.'
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      - name: cursor
+        required: false
+        in: query
+        description: The pagination cursor value.
+        schema:
+          type: string
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - locations
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedLocationList'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+    post:
+      operationId: api_v1_locations_create
+      description: Add a venue (`is_saved=false` for a one-off custom venue). Saved
+        venue names are unique. Needs `events.create`.
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      tags:
+      - locations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LocationInputRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LocationInputRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LocationInputRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LocationEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/locations/{id}:
+    get:
+      operationId: api_v1_locations_retrieve
+      description: One venue. Needs `events.view`.
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - locations
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LocationEnvelope'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+    patch:
+      operationId: api_v1_locations_partial_update
+      description: Partial update; `is_saved=false` takes it out of the picker. Needs
+        `events.edit`.
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - locations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedLocationInputRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedLocationInputRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedLocationInputRequest'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LocationEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
           content:
             application/json:
               schema:
@@ -6694,6 +8992,28 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorEnvelope'
           description: ''
+  /api/v1/payments/stripe/webhook:
+    post:
+      operationId: api_v1_payments_stripe_webhook_create
+      description: Stripe webhook (`payment_intent.succeeded`, `payment_intent.payment_failed`,
+        `charge.refunded`), verified with the `Stripe-Signature` header. Not for apps.
+      tags:
+      - donations
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmptyEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
   /api/v1/permissions:
     get:
       operationId: api_v1_permissions_list
@@ -7105,7 +9425,9 @@ paths:
     get:
       operationId: api_v1_settings_academic_setup_progress_retrieve
       description: 'The Academic Setup checklist: a step is done once it has a usable
-        row.'
+        row (grades and tracks must also be active). `counts` are the rows that are
+        not archived per section, including event categories (not a checklist step).
+        Needs `academic_setup.view`.'
       parameters:
       - in: header
         name: X-Client
@@ -7585,6 +9907,244 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorEnvelope'
           description: ''
+  /api/v1/speakers:
+    get:
+      operationId: api_v1_speakers_list
+      description: 'The guest speaker picker ("Past guest speakers"): saved speakers,
+        searchable by name, title or organisation. Staff speakers come from `GET /members?member_type=staff`.
+        Needs `events.view`.'
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      - name: cursor
+        required: false
+        in: query
+        description: The pagination cursor value.
+        schema:
+          type: string
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - speakers
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedSpeakerList'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+    post:
+      operationId: api_v1_speakers_create
+      description: '"Add new speaker". Needs `events.create`.'
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      tags:
+      - speakers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SpeakerInputRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SpeakerInputRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SpeakerInputRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SpeakerEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/speakers/{id}:
+    get:
+      operationId: api_v1_speakers_retrieve
+      description: One speaker. Needs `events.view`.
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - speakers
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SpeakerEnvelope'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+    patch:
+      operationId: api_v1_speakers_partial_update
+      description: Partial update; `is_saved=false` takes them out of the picker.
+        Needs `events.edit`.
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - speakers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedSpeakerInputRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedSpeakerInputRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedSpeakerInputRequest'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SpeakerEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
   /api/v1/subjects:
     get:
       operationId: api_v1_subjects_list
@@ -7854,7 +10414,7 @@ paths:
     post:
       operationId: api_v1_subjects_archive_create
       description: '`/archive` hides the row from pickers (the UI''s delete); `/restore`
-        brings it back.'
+        brings it back. Both are idempotent and return the row. Needs `academic_setup.manage`.'
       parameters:
       - in: header
         name: X-Client
@@ -7904,7 +10464,7 @@ paths:
     post:
       operationId: api_v1_subjects_restore_create
       description: '`/archive` hides the row from pickers (the UI''s delete); `/restore`
-        brings it back.'
+        brings it back. Both are idempotent and return the row. Needs `academic_setup.manage`.'
       parameters:
       - in: header
         name: X-Client
@@ -8281,7 +10841,7 @@ components:
           format: date
         term_count:
           type: integer
-          maximum: 6
+          maximum: 12
           minimum: 1
       required:
       - end_date
@@ -8687,9 +11247,77 @@ components:
       - class_id
       - subject_id
       - teacher_id
+    Audience:
+      type: object
+      properties:
+        grades:
+          type: array
+          items:
+            $ref: '#/components/schemas/Ref'
+        classes:
+          type: array
+          items:
+            $ref: '#/components/schemas/Ref'
+        houses:
+          type: array
+          items:
+            $ref: '#/components/schemas/Ref'
+        groups:
+          type: array
+          items:
+            $ref: '#/components/schemas/Ref'
+      required:
+      - classes
+      - grades
+      - groups
+      - houses
+    AudienceInputRequest:
+      type: object
+      description: Each list sent replaces that kind of target; lists left out stay.
+      properties:
+        grade_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+        class_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+        house_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+        group_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+          description: Clubs and sports.
+    AudienceScopeEnum:
+      enum:
+      - everyone
+      - specific
+      type: string
+      description: |-
+        * `everyone` - Everyone
+        * `specific` - Specific
     BlankEnum:
       enum:
       - ''
+    CancelEventRequest:
+      type: object
+      properties:
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 60
+        message:
+          type: string
+      required:
+      - reason
     CategoryGroupEnum:
       enum:
       - sports
@@ -8704,6 +11332,20 @@ components:
         * `arts_culture` - Arts Culture
         * `community` - Community
         * `other` - Other
+    CategoryRef:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        category_group:
+          type: string
+      required:
+      - category_group
+      - id
+      - name
     ChallengeRequest:
       type: object
       properties:
@@ -8928,6 +11570,96 @@ components:
           nullable: true
       required:
       - data
+    Comment:
+      type: object
+      description: '``author.member_type`` is the badge (Staff, Old boy, ...).'
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        parent_id:
+          type: string
+          format: uuid
+          nullable: true
+          readOnly: true
+        author:
+          $ref: '#/components/schemas/CommentAuthor'
+        body:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        like_count:
+          type: integer
+        reply_count:
+          type: integer
+        my_like:
+          type: boolean
+        is_mine:
+          type: boolean
+          readOnly: true
+      required:
+      - author
+      - body
+      - created_at
+      - id
+      - is_mine
+      - like_count
+      - my_like
+      - parent_id
+      - reply_count
+    CommentAuthor:
+      type: object
+      description: A member mentioned by another resource (needs ``select_related(<fk>__user)``).
+      properties:
+        id:
+          type: string
+          format: uuid
+        first_name:
+          type: string
+        last_name:
+          type: string
+        member_type:
+          type: string
+        avatar_url:
+          type: string
+          format: uri
+          nullable: true
+          readOnly: true
+      required:
+      - avatar_url
+      - first_name
+      - id
+      - last_name
+      - member_type
+    CommentEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/Comment'
+        error:
+          nullable: true
+        meta:
+          nullable: true
+      required:
+      - data
+    CommentInputRequest:
+      type: object
+      properties:
+        body:
+          type: string
+          minLength: 1
+          maxLength: 500
+        parent_id:
+          type: string
+          format: uuid
+          nullable: true
+          description: Reply to this comment.
+      required:
+      - body
     Connection:
       type: object
       properties:
@@ -9010,6 +11742,26 @@ components:
         * `pending` - Pending
         * `active` - Active
         * `ended` - Ended
+    CoverUploadRequestRequest:
+      type: object
+      properties:
+        file_name:
+          type: string
+          minLength: 1
+          maxLength: 255
+        content_type:
+          type: string
+          minLength: 1
+          description: image/jpeg, image/png or image/webp.
+          maxLength: 100
+        size_bytes:
+          type: integer
+          minimum: 1
+          description: At most 5 MB.
+      required:
+      - content_type
+      - file_name
+      - size_bytes
     Department:
       type: object
       properties:
@@ -9178,6 +11930,94 @@ components:
       - file_name
       - kind
       - size_bytes
+    Donation:
+      type: object
+      description: |-
+        The donor's own donation: poll it while "Processing…"; once ``completed``
+        it carries the receipt (screen 5.6).
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/DonationStatusEnum'
+          readOnly: true
+        amount_minor:
+          type: integer
+          readOnly: true
+        currency_code:
+          type: string
+          readOnly: true
+        message:
+          type: string
+          readOnly: true
+        is_anonymous:
+          type: boolean
+          readOnly: true
+        event:
+          $ref: '#/components/schemas/EventRef'
+        card_brand:
+          type: string
+          readOnly: true
+        card_last4:
+          type: string
+          readOnly: true
+        receipt_number:
+          type: string
+          readOnly: true
+        receipt_sent_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        donated_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - amount_minor
+      - card_brand
+      - card_last4
+      - created_at
+      - currency_code
+      - donated_at
+      - event
+      - id
+      - is_anonymous
+      - message
+      - receipt_number
+      - receipt_sent_at
+      - status
+    DonationEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/Donation'
+        error:
+          nullable: true
+        meta:
+          nullable: true
+      required:
+      - data
+    DonationStatusEnum:
+      enum:
+      - pending
+      - completed
+      - failed
+      - refunded
+      type: string
+      description: |-
+        * `pending` - Pending
+        * `completed` - Completed
+        * `failed` - Failed
+        * `refunded` - Refunded
     EmailCodeRequestRequest:
       type: object
       properties:
@@ -9278,6 +12118,122 @@ components:
           nullable: true
       required:
       - error
+    Event:
+      type: object
+      description: A list card. Exactly one of the two organizer fields is set.
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        title:
+          type: string
+          readOnly: true
+        category:
+          $ref: '#/components/schemas/CategoryRef'
+        location:
+          $ref: '#/components/schemas/LocationRef'
+        organizer_department:
+          allOf:
+          - $ref: '#/components/schemas/Ref'
+          nullable: true
+        organizer_member:
+          allOf:
+          - $ref: '#/components/schemas/MemberRef'
+          nullable: true
+        starts_at:
+          type: string
+          format: date-time
+          readOnly: true
+        ends_at:
+          type: string
+          format: date-time
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/EventStatusEnum'
+          readOnly: true
+        cover_url:
+          type: string
+          format: uri
+          nullable: true
+          readOnly: true
+        rsvp_enabled:
+          type: boolean
+          readOnly: true
+        capacity:
+          type: integer
+          readOnly: true
+          nullable: true
+        is_donation_funded:
+          type: boolean
+          readOnly: true
+        funding_goal_minor:
+          type: integer
+          readOnly: true
+          nullable: true
+        currency:
+          type: string
+        going_count:
+          type: integer
+          description: Confirmed spots (waitlist not counted).
+        going_preview:
+          type: array
+          items:
+            $ref: '#/components/schemas/Participant'
+          description: The first three going (the avatar stack).
+        my_rsvp:
+          description: 'The caller: `going`, `waitlisted`, or null (not going).'
+          nullable: true
+          readOnly: true
+          oneOf:
+          - $ref: '#/components/schemas/MyRsvpEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        spots_left:
+          type: integer
+          nullable: true
+          readOnly: true
+          description: Null = no capacity limit.
+        raised_minor:
+          type: integer
+          description: Completed donations, minor units.
+        supporter_count:
+          type: integer
+          description: Donors (anonymous ones too).
+        funding_percent:
+          type: integer
+          nullable: true
+          readOnly: true
+          description: Null = no goal.
+        archived_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - archived_at
+      - capacity
+      - category
+      - cover_url
+      - currency
+      - ends_at
+      - funding_goal_minor
+      - funding_percent
+      - going_count
+      - going_preview
+      - id
+      - is_donation_funded
+      - location
+      - my_rsvp
+      - organizer_department
+      - organizer_member
+      - raised_minor
+      - rsvp_enabled
+      - spots_left
+      - starts_at
+      - status
+      - supporter_count
+      - title
     EventCategory:
       type: object
       properties:
@@ -9338,6 +12294,332 @@ components:
       required:
       - category_group
       - name
+    EventDetail:
+      type: object
+      description: A list card. Exactly one of the two organizer fields is set.
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        title:
+          type: string
+          readOnly: true
+        category:
+          $ref: '#/components/schemas/CategoryRef'
+        location:
+          $ref: '#/components/schemas/LocationRef'
+        organizer_department:
+          allOf:
+          - $ref: '#/components/schemas/Ref'
+          nullable: true
+        organizer_member:
+          allOf:
+          - $ref: '#/components/schemas/MemberRef'
+          nullable: true
+        starts_at:
+          type: string
+          format: date-time
+          readOnly: true
+        ends_at:
+          type: string
+          format: date-time
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/EventStatusEnum'
+          readOnly: true
+        cover_url:
+          type: string
+          format: uri
+          nullable: true
+          readOnly: true
+        rsvp_enabled:
+          type: boolean
+          readOnly: true
+        capacity:
+          type: integer
+          readOnly: true
+          nullable: true
+        is_donation_funded:
+          type: boolean
+          readOnly: true
+        funding_goal_minor:
+          type: integer
+          readOnly: true
+          nullable: true
+        currency:
+          type: string
+        going_count:
+          type: integer
+          description: Confirmed spots (waitlist not counted).
+        going_preview:
+          type: array
+          items:
+            $ref: '#/components/schemas/Participant'
+          description: The first three going (the avatar stack).
+        my_rsvp:
+          description: 'The caller: `going`, `waitlisted`, or null (not going).'
+          nullable: true
+          readOnly: true
+          oneOf:
+          - $ref: '#/components/schemas/MyRsvpEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        spots_left:
+          type: integer
+          nullable: true
+          readOnly: true
+          description: Null = no capacity limit.
+        raised_minor:
+          type: integer
+          description: Completed donations, minor units.
+        supporter_count:
+          type: integer
+          description: Donors (anonymous ones too).
+        funding_percent:
+          type: integer
+          nullable: true
+          readOnly: true
+          description: Null = no goal.
+        archived_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        description:
+          type: string
+          readOnly: true
+        audience_scope:
+          allOf:
+          - $ref: '#/components/schemas/AudienceScopeEnum'
+          readOnly: true
+        audience:
+          allOf:
+          - $ref: '#/components/schemas/Audience'
+          readOnly: true
+        sessions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Session'
+        reactions:
+          allOf:
+          - $ref: '#/components/schemas/ReactionCounts'
+          readOnly: true
+        my_reaction:
+          nullable: true
+          description: |-
+            Null = no reaction.
+
+            * `like` - Like
+            * `heart` - Heart
+            * `celebrate` - Celebrate
+            * `clap` - Clap
+          oneOf:
+          - $ref: '#/components/schemas/ReactionKindEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        comment_count:
+          type: integer
+          description: Live comments and replies.
+        media_count:
+          type: integer
+          description: Photos and videos in the gallery.
+        media_preview:
+          type: array
+          items:
+            $ref: '#/components/schemas/Media'
+          description: The gallery's first three.
+        supporters_preview:
+          type: array
+          items:
+            $ref: '#/components/schemas/ParticipantPerson'
+          description: Three named supporters (avatar stack).
+        publish_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        notify_on_publish:
+          type: boolean
+          readOnly: true
+        cover_image_key:
+          type: string
+          readOnly: true
+        waitlist_enabled:
+          type: boolean
+          readOnly: true
+        funding_description:
+          type: string
+          readOnly: true
+        published_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        cancelled_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        cancellation_reason:
+          type: string
+          readOnly: true
+        cancellation_message:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - archived_at
+      - audience
+      - audience_scope
+      - cancellation_message
+      - cancellation_reason
+      - cancelled_at
+      - capacity
+      - category
+      - comment_count
+      - cover_image_key
+      - cover_url
+      - created_at
+      - currency
+      - description
+      - ends_at
+      - funding_description
+      - funding_goal_minor
+      - funding_percent
+      - going_count
+      - going_preview
+      - id
+      - is_donation_funded
+      - location
+      - media_count
+      - media_preview
+      - my_reaction
+      - my_rsvp
+      - notify_on_publish
+      - organizer_department
+      - organizer_member
+      - publish_at
+      - published_at
+      - raised_minor
+      - reactions
+      - rsvp_enabled
+      - sessions
+      - spots_left
+      - starts_at
+      - status
+      - supporter_count
+      - supporters_preview
+      - title
+      - updated_at
+      - waitlist_enabled
+    EventDetailEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/EventDetail'
+        error:
+          nullable: true
+        meta:
+          nullable: true
+      required:
+      - data
+    EventInputRequest:
+      type: object
+      description: |-
+        Create needs the wizard's step 1 (title, category, date/time, venue,
+        organizer); everything else is optional and can follow with PATCH.
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 150
+        category_id:
+          type: string
+          format: uuid
+        location_id:
+          type: string
+          format: uuid
+        organizer_department_id:
+          type: string
+          format: uuid
+          nullable: true
+          description: Set this or `organizer_member_id`, not both.
+        organizer_member_id:
+          type: string
+          format: uuid
+          nullable: true
+        starts_at:
+          type: string
+          format: date-time
+        ends_at:
+          type: string
+          format: date-time
+        description:
+          type: string
+        cover_image_key:
+          type: string
+          description: '`file_key` from `POST /events/cover/upload-url`; blank removes
+            the cover.'
+          maxLength: 512
+        rsvp_enabled:
+          type: boolean
+        waitlist_enabled:
+          type: boolean
+        capacity:
+          type: integer
+          minimum: 1
+          nullable: true
+        is_donation_funded:
+          type: boolean
+        funding_goal_minor:
+          type: integer
+          minimum: 1
+          nullable: true
+          description: In cents.
+        funding_description:
+          type: string
+        audience_scope:
+          $ref: '#/components/schemas/AudienceScopeEnum'
+        audience:
+          allOf:
+          - $ref: '#/components/schemas/AudienceInputRequest'
+          description: Target groups when `audience_scope` is `specific`.
+      required:
+      - category_id
+      - ends_at
+      - location_id
+      - starts_at
+      - title
+    EventRef:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+      required:
+      - id
+      - title
+    EventStatusEnum:
+      enum:
+      - draft
+      - scheduled
+      - published
+      - cancelled
+      type: string
+      description: |-
+        * `draft` - Draft
+        * `scheduled` - Scheduled
+        * `published` - Published
+        * `cancelled` - Cancelled
     GivingBackEnum:
       enum:
       - mentoring
@@ -9390,6 +12672,9 @@ components:
           nullable: true
         class_count:
           type: integer
+        student_count:
+          type: integer
+          description: Students enrolled (not left) in the current academic year.
       required:
       - archived_at
       - class_count
@@ -9399,6 +12684,7 @@ components:
       - level
       - name
       - sort_order
+      - student_count
     GradeEnvelope:
       type: object
       properties:
@@ -10000,6 +13286,78 @@ components:
       - student
       - verified_at
       - verified_by
+    Location:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          readOnly: true
+        address:
+          type: string
+          readOnly: true
+        capacity:
+          type: integer
+          readOnly: true
+          nullable: true
+        is_saved:
+          type: boolean
+          readOnly: true
+      required:
+      - address
+      - capacity
+      - id
+      - is_saved
+      - name
+    LocationEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/Location'
+        error:
+          nullable: true
+        meta:
+          nullable: true
+      required:
+      - data
+    LocationInputRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        address:
+          type: string
+          description: Building / area.
+          maxLength: 255
+        capacity:
+          type: integer
+          minimum: 1
+          nullable: true
+        is_saved:
+          type: boolean
+          default: true
+          description: False = a one-off custom venue, left out of the picker.
+      required:
+      - name
+    LocationRef:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        address:
+          type: string
+      required:
+      - address
+      - id
+      - name
     LoginRequest:
       type: object
       properties:
@@ -10113,6 +13471,107 @@ components:
           nullable: true
       required:
       - data
+    Media:
+      type: object
+      description: A gallery photo or video. ``url`` is valid for 5 minutes.
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        kind:
+          $ref: '#/components/schemas/MediaKindEnum'
+        content_type:
+          type: string
+          readOnly: true
+        size_bytes:
+          type: integer
+          readOnly: true
+        caption:
+          type: string
+          readOnly: true
+        sort_order:
+          type: integer
+          readOnly: true
+        url:
+          type: string
+          format: uri
+          readOnly: true
+        uploaded_by:
+          allOf:
+          - $ref: '#/components/schemas/MemberRef'
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        archived_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - archived_at
+      - caption
+      - content_type
+      - created_at
+      - id
+      - kind
+      - size_bytes
+      - sort_order
+      - uploaded_by
+      - url
+    MediaConfirmRequest:
+      type: object
+      properties:
+        file_key:
+          type: string
+          minLength: 1
+          maxLength: 512
+        caption:
+          type: string
+          maxLength: 300
+      required:
+      - file_key
+    MediaEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/Media'
+        error:
+          nullable: true
+        meta:
+          nullable: true
+      required:
+      - data
+    MediaKindEnum:
+      enum:
+      - image
+      - video
+      type: string
+      description: |-
+        * `image` - image
+        * `video` - video
+    MediaUploadRequestRequest:
+      type: object
+      properties:
+        file_name:
+          type: string
+          minLength: 1
+          maxLength: 255
+        content_type:
+          type: string
+          minLength: 1
+          description: image/jpeg, image/png, image/webp (10 MB); video/mp4, video/quicktime
+            (200 MB).
+          maxLength: 100
+        size_bytes:
+          type: integer
+          minimum: 1
+      required:
+      - content_type
+      - file_name
+      - size_bytes
     Member:
       type: object
       description: A user as seen from the current school. `id` is the user id.
@@ -10502,6 +13961,11 @@ components:
           minLength: 1
       required:
       - challenge
+    MyRsvpEnum:
+      enum:
+      - going
+      - waitlisted
+      type: string
     NullEnum:
       enum:
       - null
@@ -10610,6 +14074,9 @@ components:
               description: Rows per status tab (status-filtered lists).
               additionalProperties:
                 type: integer
+            total:
+              type: integer
+              description: Rows matching the filters (lists that report it).
     PaginatedActivityEntryList:
       type: object
       required:
@@ -10640,6 +14107,9 @@ components:
               description: Rows per status tab (status-filtered lists).
               additionalProperties:
                 type: integer
+            total:
+              type: integer
+              description: Rows matching the filters (lists that report it).
     PaginatedAssignmentList:
       type: object
       required:
@@ -10670,6 +14140,9 @@ components:
               description: Rows per status tab (status-filtered lists).
               additionalProperties:
                 type: integer
+            total:
+              type: integer
+              description: Rows matching the filters (lists that report it).
     PaginatedClassList:
       type: object
       required:
@@ -10700,6 +14173,42 @@ components:
               description: Rows per status tab (status-filtered lists).
               additionalProperties:
                 type: integer
+            total:
+              type: integer
+              description: Rows matching the filters (lists that report it).
+    PaginatedCommentList:
+      type: object
+      required:
+      - data
+      - error
+      - meta
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Comment'
+        error:
+          type: object
+          nullable: true
+        meta:
+          type: object
+          properties:
+            next:
+              type: string
+              nullable: true
+              format: uri
+            previous:
+              type: string
+              nullable: true
+              format: uri
+            counts:
+              type: object
+              description: Rows per status tab (status-filtered lists).
+              additionalProperties:
+                type: integer
+            total:
+              type: integer
+              description: Rows matching the filters (lists that report it).
     PaginatedConnectionList:
       type: object
       required:
@@ -10730,6 +14239,9 @@ components:
               description: Rows per status tab (status-filtered lists).
               additionalProperties:
                 type: integer
+            total:
+              type: integer
+              description: Rows matching the filters (lists that report it).
     PaginatedDepartmentList:
       type: object
       required:
@@ -10760,6 +14272,9 @@ components:
               description: Rows per status tab (status-filtered lists).
               additionalProperties:
                 type: integer
+            total:
+              type: integer
+              description: Rows matching the filters (lists that report it).
     PaginatedDocumentList:
       type: object
       required:
@@ -10790,6 +14305,9 @@ components:
               description: Rows per status tab (status-filtered lists).
               additionalProperties:
                 type: integer
+            total:
+              type: integer
+              description: Rows matching the filters (lists that report it).
     PaginatedEventCategoryList:
       type: object
       required:
@@ -10820,6 +14338,42 @@ components:
               description: Rows per status tab (status-filtered lists).
               additionalProperties:
                 type: integer
+            total:
+              type: integer
+              description: Rows matching the filters (lists that report it).
+    PaginatedEventList:
+      type: object
+      required:
+      - data
+      - error
+      - meta
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Event'
+        error:
+          type: object
+          nullable: true
+        meta:
+          type: object
+          properties:
+            next:
+              type: string
+              nullable: true
+              format: uri
+            previous:
+              type: string
+              nullable: true
+              format: uri
+            counts:
+              type: object
+              description: Rows per status tab (status-filtered lists).
+              additionalProperties:
+                type: integer
+            total:
+              type: integer
+              description: Rows matching the filters (lists that report it).
     PaginatedGradeList:
       type: object
       required:
@@ -10850,6 +14404,9 @@ components:
               description: Rows per status tab (status-filtered lists).
               additionalProperties:
                 type: integer
+            total:
+              type: integer
+              description: Rows matching the filters (lists that report it).
     PaginatedGroupList:
       type: object
       required:
@@ -10880,6 +14437,9 @@ components:
               description: Rows per status tab (status-filtered lists).
               additionalProperties:
                 type: integer
+            total:
+              type: integer
+              description: Rows matching the filters (lists that report it).
     PaginatedGroupMemberList:
       type: object
       required:
@@ -10910,6 +14470,9 @@ components:
               description: Rows per status tab (status-filtered lists).
               additionalProperties:
                 type: integer
+            total:
+              type: integer
+              description: Rows matching the filters (lists that report it).
     PaginatedGuardianList:
       type: object
       required:
@@ -10940,6 +14503,9 @@ components:
               description: Rows per status tab (status-filtered lists).
               additionalProperties:
                 type: integer
+            total:
+              type: integer
+              description: Rows matching the filters (lists that report it).
     PaginatedHouseList:
       type: object
       required:
@@ -10970,6 +14536,9 @@ components:
               description: Rows per status tab (status-filtered lists).
               additionalProperties:
                 type: integer
+            total:
+              type: integer
+              description: Rows matching the filters (lists that report it).
     PaginatedHousePointList:
       type: object
       required:
@@ -11000,6 +14569,9 @@ components:
               description: Rows per status tab (status-filtered lists).
               additionalProperties:
                 type: integer
+            total:
+              type: integer
+              description: Rows matching the filters (lists that report it).
     PaginatedInvitationList:
       type: object
       required:
@@ -11030,6 +14602,9 @@ components:
               description: Rows per status tab (status-filtered lists).
               additionalProperties:
                 type: integer
+            total:
+              type: integer
+              description: Rows matching the filters (lists that report it).
     PaginatedLinkedStudentList:
       type: object
       required:
@@ -11060,6 +14635,75 @@ components:
               description: Rows per status tab (status-filtered lists).
               additionalProperties:
                 type: integer
+            total:
+              type: integer
+              description: Rows matching the filters (lists that report it).
+    PaginatedLocationList:
+      type: object
+      required:
+      - data
+      - error
+      - meta
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Location'
+        error:
+          type: object
+          nullable: true
+        meta:
+          type: object
+          properties:
+            next:
+              type: string
+              nullable: true
+              format: uri
+            previous:
+              type: string
+              nullable: true
+              format: uri
+            counts:
+              type: object
+              description: Rows per status tab (status-filtered lists).
+              additionalProperties:
+                type: integer
+            total:
+              type: integer
+              description: Rows matching the filters (lists that report it).
+    PaginatedMediaList:
+      type: object
+      required:
+      - data
+      - error
+      - meta
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Media'
+        error:
+          type: object
+          nullable: true
+        meta:
+          type: object
+          properties:
+            next:
+              type: string
+              nullable: true
+              format: uri
+            previous:
+              type: string
+              nullable: true
+              format: uri
+            counts:
+              type: object
+              description: Rows per status tab (status-filtered lists).
+              additionalProperties:
+                type: integer
+            total:
+              type: integer
+              description: Rows matching the filters (lists that report it).
     PaginatedMemberGroupList:
       type: object
       required:
@@ -11090,6 +14734,9 @@ components:
               description: Rows per status tab (status-filtered lists).
               additionalProperties:
                 type: integer
+            total:
+              type: integer
+              description: Rows matching the filters (lists that report it).
     PaginatedMemberList:
       type: object
       required:
@@ -11120,6 +14767,42 @@ components:
               description: Rows per status tab (status-filtered lists).
               additionalProperties:
                 type: integer
+            total:
+              type: integer
+              description: Rows matching the filters (lists that report it).
+    PaginatedParticipantList:
+      type: object
+      required:
+      - data
+      - error
+      - meta
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Participant'
+        error:
+          type: object
+          nullable: true
+        meta:
+          type: object
+          properties:
+            next:
+              type: string
+              nullable: true
+              format: uri
+            previous:
+              type: string
+              nullable: true
+              format: uri
+            counts:
+              type: object
+              description: Rows per status tab (status-filtered lists).
+              additionalProperties:
+                type: integer
+            total:
+              type: integer
+              description: Rows matching the filters (lists that report it).
     PaginatedPermissionList:
       type: object
       required:
@@ -11150,6 +14833,9 @@ components:
               description: Rows per status tab (status-filtered lists).
               additionalProperties:
                 type: integer
+            total:
+              type: integer
+              description: Rows matching the filters (lists that report it).
     PaginatedRoleList:
       type: object
       required:
@@ -11180,6 +14866,42 @@ components:
               description: Rows per status tab (status-filtered lists).
               additionalProperties:
                 type: integer
+            total:
+              type: integer
+              description: Rows matching the filters (lists that report it).
+    PaginatedSpeakerList:
+      type: object
+      required:
+      - data
+      - error
+      - meta
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Speaker'
+        error:
+          type: object
+          nullable: true
+        meta:
+          type: object
+          properties:
+            next:
+              type: string
+              nullable: true
+              format: uri
+            previous:
+              type: string
+              nullable: true
+              format: uri
+            counts:
+              type: object
+              description: Rows per status tab (status-filtered lists).
+              additionalProperties:
+                type: integer
+            total:
+              type: integer
+              description: Rows matching the filters (lists that report it).
     PaginatedStaffClassList:
       type: object
       required:
@@ -11210,6 +14932,9 @@ components:
               description: Rows per status tab (status-filtered lists).
               additionalProperties:
                 type: integer
+            total:
+              type: integer
+              description: Rows matching the filters (lists that report it).
     PaginatedStatusEventList:
       type: object
       required:
@@ -11240,6 +14965,9 @@ components:
               description: Rows per status tab (status-filtered lists).
               additionalProperties:
                 type: integer
+            total:
+              type: integer
+              description: Rows matching the filters (lists that report it).
     PaginatedSubjectList:
       type: object
       required:
@@ -11270,6 +14998,42 @@ components:
               description: Rows per status tab (status-filtered lists).
               additionalProperties:
                 type: integer
+            total:
+              type: integer
+              description: Rows matching the filters (lists that report it).
+    PaginatedSupporterList:
+      type: object
+      required:
+      - data
+      - error
+      - meta
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Supporter'
+        error:
+          type: object
+          nullable: true
+        meta:
+          type: object
+          properties:
+            next:
+              type: string
+              nullable: true
+              format: uri
+            previous:
+              type: string
+              nullable: true
+              format: uri
+            counts:
+              type: object
+              description: Rows per status tab (status-filtered lists).
+              additionalProperties:
+                type: integer
+            total:
+              type: integer
+              description: Rows matching the filters (lists that report it).
     PaginatedTrackList:
       type: object
       required:
@@ -11300,6 +15064,62 @@ components:
               description: Rows per status tab (status-filtered lists).
               additionalProperties:
                 type: integer
+            total:
+              type: integer
+              description: Rows matching the filters (lists that report it).
+    Participant:
+      type: object
+      description: A member going to an event (``id`` is their user id, for chat/profile).
+      properties:
+        id:
+          type: string
+          format: uuid
+        first_name:
+          type: string
+        last_name:
+          type: string
+        member_type:
+          type: string
+        avatar_url:
+          type: string
+          format: uri
+          nullable: true
+          readOnly: true
+        responded_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - avatar_url
+      - first_name
+      - id
+      - last_name
+      - member_type
+      - responded_at
+    ParticipantPerson:
+      type: object
+      description: A member with their avatar (``needs select_related(user)``).
+      properties:
+        id:
+          type: string
+          format: uuid
+        first_name:
+          type: string
+        last_name:
+          type: string
+        member_type:
+          type: string
+        avatar_url:
+          type: string
+          format: uri
+          nullable: true
+          readOnly: true
+      required:
+      - avatar_url
+      - first_name
+      - id
+      - last_name
+      - member_type
     PatchedAcademicYearInputRequest:
       type: object
       properties:
@@ -11315,7 +15135,7 @@ components:
           format: date
         term_count:
           type: integer
-          maximum: 6
+          maximum: 12
           minimum: 1
     PatchedClassInputRequest:
       type: object
@@ -11370,6 +15190,67 @@ components:
         is_active:
           type: boolean
           default: true
+    PatchedEventInputRequest:
+      type: object
+      description: |-
+        Create needs the wizard's step 1 (title, category, date/time, venue,
+        organizer); everything else is optional and can follow with PATCH.
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 150
+        category_id:
+          type: string
+          format: uuid
+        location_id:
+          type: string
+          format: uuid
+        organizer_department_id:
+          type: string
+          format: uuid
+          nullable: true
+          description: Set this or `organizer_member_id`, not both.
+        organizer_member_id:
+          type: string
+          format: uuid
+          nullable: true
+        starts_at:
+          type: string
+          format: date-time
+        ends_at:
+          type: string
+          format: date-time
+        description:
+          type: string
+        cover_image_key:
+          type: string
+          description: '`file_key` from `POST /events/cover/upload-url`; blank removes
+            the cover.'
+          maxLength: 512
+        rsvp_enabled:
+          type: boolean
+        waitlist_enabled:
+          type: boolean
+        capacity:
+          type: integer
+          minimum: 1
+          nullable: true
+        is_donation_funded:
+          type: boolean
+        funding_goal_minor:
+          type: integer
+          minimum: 1
+          nullable: true
+          description: In cents.
+        funding_description:
+          type: string
+        audience_scope:
+          $ref: '#/components/schemas/AudienceScopeEnum'
+        audience:
+          allOf:
+          - $ref: '#/components/schemas/AudienceInputRequest'
+          description: Target groups when `audience_scope` is `specific`.
     PatchedGradeInputRequest:
       type: object
       properties:
@@ -11433,6 +15314,34 @@ components:
           type: string
           format: uuid
           nullable: true
+    PatchedLocationInputRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        address:
+          type: string
+          description: Building / area.
+          maxLength: 255
+        capacity:
+          type: integer
+          minimum: 1
+          nullable: true
+        is_saved:
+          type: boolean
+          default: true
+          description: False = a one-off custom venue, left out of the picker.
+    PatchedMediaUpdateRequest:
+      type: object
+      properties:
+        caption:
+          type: string
+          maxLength: 300
+        sort_order:
+          type: integer
+          description: Position in the gallery (lower first).
     PatchedMemberUpdateRequest:
       type: object
       description: Send the one matching the member's type (the others are refused).
@@ -11486,6 +15395,30 @@ components:
         description:
           type: string
           maxLength: 255
+    PatchedSpeakerInputRequest:
+      type: object
+      properties:
+        full_name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        title:
+          type: string
+          description: Role / title.
+          maxLength: 120
+        organisation:
+          type: string
+          maxLength: 120
+        email:
+          oneOf:
+          - type: string
+            format: email
+          - type: string
+            maxLength: 0
+        is_saved:
+          type: boolean
+          default: true
+          description: '"Save to speaker list for future events".'
     PatchedSubjectInputRequest:
       type: object
       properties:
@@ -11511,6 +15444,12 @@ components:
         is_active:
           type: boolean
           default: true
+        grade_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+          description: At least one. On PATCH it replaces the whole set.
     Permission:
       type: object
       properties:
@@ -11552,6 +15491,73 @@ components:
       required:
       - fields
       - url
+    PublishRequest:
+      type: object
+      properties:
+        notify:
+          type: boolean
+          default: true
+          description: Notify the audience when it goes live.
+        publish_at:
+          type: string
+          format: date-time
+          nullable: true
+          description: '"Schedule for later": a future time before the event starts.
+            Left out = publish now.'
+    Reach:
+      type: object
+      properties:
+        member_count:
+          type: integer
+          description: '"Reaches about N members".'
+      required:
+      - member_count
+    ReachEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/Reach'
+        error:
+          nullable: true
+        meta:
+          nullable: true
+      required:
+      - data
+    ReactionCounts:
+      type: object
+      properties:
+        like:
+          type: integer
+        heart:
+          type: integer
+        celebrate:
+          type: integer
+        clap:
+          type: integer
+      required:
+      - celebrate
+      - clap
+      - heart
+      - like
+    ReactionInputRequest:
+      type: object
+      properties:
+        kind:
+          $ref: '#/components/schemas/ReactionKindEnum'
+      required:
+      - kind
+    ReactionKindEnum:
+      enum:
+      - like
+      - heart
+      - celebrate
+      - clap
+      type: string
+      description: |-
+        * `like` - Like
+        * `heart` - Heart
+        * `celebrate` - Celebrate
+        * `clap` - Clap
     RecoveryCodes:
       type: object
       properties:
@@ -11767,16 +15773,133 @@ components:
       required:
       - email_domain
       - name
+    Session:
+      type: object
+      description: One of ``speaker`` (a guest) and ``speaker_member`` (staff) may
+        be set.
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        title:
+          type: string
+          readOnly: true
+        description:
+          type: string
+          readOnly: true
+        starts_at:
+          type: string
+          format: date-time
+          readOnly: true
+        ends_at:
+          type: string
+          format: date-time
+          readOnly: true
+        location:
+          allOf:
+          - $ref: '#/components/schemas/LocationRef'
+          nullable: true
+        speaker:
+          allOf:
+          - $ref: '#/components/schemas/SpeakerRef'
+          nullable: true
+        speaker_member:
+          allOf:
+          - $ref: '#/components/schemas/MemberRef'
+          nullable: true
+        sort_order:
+          type: integer
+          readOnly: true
+      required:
+      - description
+      - ends_at
+      - id
+      - location
+      - sort_order
+      - speaker
+      - speaker_member
+      - starts_at
+      - title
+    SessionInputRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 150
+        description:
+          type: string
+        starts_at:
+          type: string
+          format: date-time
+        ends_at:
+          type: string
+          format: date-time
+        location_id:
+          type: string
+          format: uuid
+          nullable: true
+        speaker_id:
+          type: string
+          format: uuid
+          nullable: true
+          description: A guest speaker; or `speaker_member_id` for staff, not both.
+        speaker_member_id:
+          type: string
+          format: uuid
+          nullable: true
+      required:
+      - ends_at
+      - starts_at
+      - title
+    SessionsInputRequest:
+      type: object
+      properties:
+        sessions:
+          type: array
+          items:
+            $ref: '#/components/schemas/SessionInputRequest'
+          maxItems: 50
+      required:
+      - sessions
+    SetupCounts:
+      type: object
+      properties:
+        academic_years:
+          type: integer
+        grades:
+          type: integer
+        academic_tracks:
+          type: integer
+        classes:
+          type: integer
+        houses:
+          type: integer
+        event_categories:
+          type: integer
+      required:
+      - academic_tracks
+      - academic_years
+      - classes
+      - event_categories
+      - grades
+      - houses
     SetupProgress:
       type: object
       properties:
         steps:
           $ref: '#/components/schemas/SetupSteps'
+        counts:
+          allOf:
+          - $ref: '#/components/schemas/SetupCounts'
+          description: Rows that are not archived, per section.
         done:
           type: integer
         total:
           type: integer
       required:
+      - counts
       - done
       - steps
       - total
@@ -11911,6 +16034,94 @@ components:
           nullable: true
       required:
       - data
+    Speaker:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        full_name:
+          type: string
+          readOnly: true
+        title:
+          type: string
+          readOnly: true
+        organisation:
+          type: string
+          readOnly: true
+        email:
+          type: string
+          format: email
+          readOnly: true
+        is_saved:
+          type: boolean
+          readOnly: true
+        event_count:
+          type: integer
+          description: Events spoken at ("Spoke at 2 events").
+      required:
+      - email
+      - event_count
+      - full_name
+      - id
+      - is_saved
+      - organisation
+      - title
+    SpeakerEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/Speaker'
+        error:
+          nullable: true
+        meta:
+          nullable: true
+      required:
+      - data
+    SpeakerInputRequest:
+      type: object
+      properties:
+        full_name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        title:
+          type: string
+          description: Role / title.
+          maxLength: 120
+        organisation:
+          type: string
+          maxLength: 120
+        email:
+          oneOf:
+          - type: string
+            format: email
+          - type: string
+            maxLength: 0
+        is_saved:
+          type: boolean
+          default: true
+          description: '"Save to speaker list for future events".'
+      required:
+      - full_name
+    SpeakerRef:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        full_name:
+          type: string
+        title:
+          type: string
+        organisation:
+          type: string
+      required:
+      - full_name
+      - id
+      - organisation
+      - title
     StaffClass:
       type: object
       properties:
@@ -12062,6 +16273,54 @@ components:
           - $ref: '#/components/schemas/BlankEnum'
       required:
       - staff_number
+    StartDonationRequest:
+      type: object
+      properties:
+        amount_minor:
+          type: integer
+          minimum: 1
+          description: Cents of the school's currency (JMD 50.00 = 5000).
+        message:
+          type: string
+          maxLength: 300
+        is_anonymous:
+          type: boolean
+          default: false
+          description: Hide the name from the public roll (organisers still see it).
+        idempotency_key:
+          type: string
+          minLength: 8
+          description: New per attempt (a UUID); retries of the same attempt reuse
+            it.
+          maxLength: 100
+      required:
+      - amount_minor
+      - idempotency_key
+    StartedDonation:
+      type: object
+      properties:
+        donation:
+          $ref: '#/components/schemas/Donation'
+        client_secret:
+          type: string
+          description: For Stripe's PaymentSheet.
+        publishable_key:
+          type: string
+      required:
+      - client_secret
+      - donation
+      - publishable_key
+    StartedDonationEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/StartedDonation'
+        error:
+          nullable: true
+        meta:
+          nullable: true
+      required:
+      - data
     StatusChangeRequest:
       type: object
       properties:
@@ -12222,6 +16481,43 @@ components:
           maxLength: 15
       required:
       - name
+    Supporter:
+      type: object
+      description: |-
+        A row of the supporter roll. ``donor`` is null when anonymous and
+        ``amount_minor`` null, unless the caller organises events.
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        donor:
+          allOf:
+          - $ref: '#/components/schemas/MemberRef'
+          nullable: true
+          readOnly: true
+        is_anonymous:
+          type: boolean
+          readOnly: true
+        message:
+          type: string
+          readOnly: true
+        amount_minor:
+          type: integer
+          nullable: true
+          readOnly: true
+        donated_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - amount_minor
+      - donated_at
+      - donor
+      - id
+      - is_anonymous
+      - message
     SystemChecks:
       type: object
       properties:
@@ -12368,6 +16664,14 @@ components:
         is_active:
           type: boolean
           readOnly: true
+        grades:
+          type: array
+          items:
+            $ref: '#/components/schemas/Ref'
+          description: Grades the track applies to.
+        student_count:
+          type: integer
+          description: Students enrolled (not left) in the current academic year.
         archived_at:
           type: string
           format: date-time
@@ -12377,9 +16681,11 @@ components:
       - archived_at
       - code
       - description
+      - grades
       - id
       - is_active
       - name
+      - student_count
     TrackEnvelope:
       type: object
       properties:
@@ -12406,7 +16712,14 @@ components:
         is_active:
           type: boolean
           default: true
+        grade_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+          description: At least one. On PATCH it replaces the whole set.
       required:
+      - grade_ids
       - name
   securitySchemes:
     bearerAuth:

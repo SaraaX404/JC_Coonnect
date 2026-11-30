@@ -9,11 +9,12 @@ part of 'paginated_status_event_list_meta.dart';
 PaginatedStatusEventListMeta _$PaginatedStatusEventListMetaFromJson(
   Map<String, dynamic> json,
 ) {
-  $checkKeys(json, disallowNullValues: const ['counts']);
+  $checkKeys(json, disallowNullValues: const ['counts', 'total']);
   return PaginatedStatusEventListMeta(
     next: json['next'] as String?,
     previous: json['previous'] as String?,
     counts: PaginatedStatusEventListMeta._read_counts(json['counts']),
+    total: PaginatedStatusEventListMeta._read_total(json['total']),
     additionalProperties:
         PaginatedStatusEventListMeta._extras(json, 'additionalProperties') ==
             null
@@ -30,4 +31,5 @@ Map<String, dynamic> _$PaginatedStatusEventListMetaToJson(
   'next': ?instance.next,
   'previous': ?instance.previous,
   'counts': ?PaginatedStatusEventListMeta._write_counts(instance.counts),
+  'total': ?PaginatedStatusEventListMeta._write_total(instance.total),
 };

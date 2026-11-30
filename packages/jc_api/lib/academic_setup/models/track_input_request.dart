@@ -28,6 +28,10 @@ class const TrackInputRequest({
   )
   final bool isActive = true,
 
+  /// At least one. On PATCH it replaces the whole set.
+  @JsonKey(name: "grade_ids", required: true, disallowNullValue: true)
+  required final List<String> gradeIds,
+
   @JsonKey(
     readValue: TrackInputRequest._extras,
     fromJson: TrackInputRequest._readExtras,
@@ -40,6 +44,7 @@ class const TrackInputRequest({
     "code",
     "description",
     "is_active",
+    "grade_ids",
   };
 
   factory TrackInputRequest.fromJson(Map<String, Object?> json) =>
