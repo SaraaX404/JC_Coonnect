@@ -988,6 +988,96 @@ abstract class AppLocalizations {
   /// **'Guardian'**
   String get guardianTitle;
 
+  /// Home screen: link from upcoming events to My calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get homeCalendarLink;
+
+  /// Home screen: tooltip of the calendar button in the header.
+  ///
+  /// In en, this message translates to:
+  /// **'My calendar'**
+  String get homeCalendarTooltip;
+
+  /// Home screen: year the school was founded, next to its name.
+  ///
+  /// In en, this message translates to:
+  /// **'Est. 1789'**
+  String get homeEstablished;
+
+  /// Home screen: section heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest news'**
+  String get homeLatestNews;
+
+  /// Home screen: tooltip of the bell button in the header.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get homeNotificationsTooltip;
+
+  /// Home screen: school name above the greeting.
+  ///
+  /// In en, this message translates to:
+  /// **'JAMAICA COLLEGE'**
+  String get homeSchoolName;
+
+  /// Home screen: link to every news item.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get homeSeeAll;
+
+  /// Home screen: tile for the alumni network.
+  ///
+  /// In en, this message translates to:
+  /// **'Alumni Connect'**
+  String get homeTileAlumni;
+
+  /// Home screen: tile for donations.
+  ///
+  /// In en, this message translates to:
+  /// **'Donations'**
+  String get homeTileDonations;
+
+  /// Home screen: tile that opens education.
+  ///
+  /// In en, this message translates to:
+  /// **'Education'**
+  String get homeTileEducation;
+
+  /// Home screen: tile that opens events.
+  ///
+  /// In en, this message translates to:
+  /// **'Events'**
+  String get homeTileEvents;
+
+  /// Home screen: tile for the school shop.
+  ///
+  /// In en, this message translates to:
+  /// **'Merchandise'**
+  String get homeTileMerchandise;
+
+  /// Home screen: tile for school payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get homeTilePayments;
+
+  /// Home screen: section heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming events'**
+  String get homeUpcomingEvents;
+
+  /// Home screen: greeting with the member’s first name.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back, {name}'**
+  String homeWelcome(String name);
+
   /// Lesson overview screen: about.
   ///
   /// In en, this message translates to:

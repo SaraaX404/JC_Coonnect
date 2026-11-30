@@ -4,6 +4,7 @@ import 'package:jc_connect_app/l10n/l10n.dart';
 import 'package:jc_connect_app/src/core/routing/routes.dart';
 import 'package:jc_connect_app/src/core/theme/jc_colors.dart';
 import 'package:jc_connect_app/src/core/theme/jc_text_styles.dart';
+import 'package:jc_connect_app/src/core/widgets/jc_bottom_nav.dart';
 import 'package:jc_connect_app/src/core/widgets/jc_scaffold.dart';
 import 'package:jc_connect_app/src/features/calendar/data/mock_calendar.dart';
 import 'package:jc_connect_app/src/features/calendar/domain/calendar_item.dart';
@@ -86,70 +87,81 @@ class _MyCalendarScreenState extends State<MyCalendarScreen> {
           ];
     return JcScaffold(
       title: l10n.calendarTitle,
-      child: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+      background: const ColoredBox(color: JcColors.canvas),
+      child: Column(
         children: [
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
+          Expanded(
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
               children: [
-                for (final kind in [null, ...CalendarKind.values])
-                  Padding(
-                    padding: const EdgeInsets.only(right: 8),
-                    child: _FilterChip(
-                      label: _kindLabel(l10n, kind),
-                      selected: filter == kind,
-                      onTap: () => setState(() => filter = kind),
-                    ),
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: [
+                      for (final kind in [null, ...CalendarKind.values])
+                        Padding(
+                          padding: const EdgeInsets.only(right: 8),
+                          child: _FilterChip(
+                            label: _kindLabel(l10n, kind),
+                            selected: filter == kind,
+                            onTap: () => setState(() => filter = kind),
+                          ),
+                        ),
+                    ],
                   ),
+                ),
+                const SizedBox(height: 16),
+                CalendarGrid(
+                  days: days,
+                  month: monthView
+                      ? DateTime(selected.year, selected.month)
+                      : null,
+                  today: today,
+                  selected: selected,
+                  kindsOn: (day) =>
+                      {for (final item in _on(day)) item.kind}.toList(),
+                  onSelect: (day) => setState(() => selected = day),
+                  onPrevious: () => _move(-1),
+                  onNext: () => _move(1),
+                  onToggleMonth: () => setState(() => monthView = !monthView),
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    for (final kind in CalendarKind.values) ...[
+                      Container(
+                        width: 6,
+                        height: 6,
+                        decoration: BoxDecoration(
+                          color: kind.color,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                      Text(_kindLabel(l10n, kind), style: JcTextStyles.small),
+                      const SizedBox(width: 12),
+                    ],
+                  ],
+                ),
+                const SizedBox(height: 20),
+                if (agendaDays.isEmpty || _on(agendaDays.first).isEmpty) ...[
+                  _DayHeader(day: selected, count: 0),
+                  const SizedBox(height: 12),
+                  const _EmptyDay(),
+                ] else
+                  for (final day in agendaDays) ...[
+                    _DayHeader(day: day, count: _on(day).length),
+                    const SizedBox(height: 12),
+                    for (final item in _on(day)) ...[
+                      CalendarItemCard(item: item),
+                      const SizedBox(height: 12),
+                    ],
+                    const SizedBox(height: 8),
+                  ],
               ],
             ),
           ),
-          const SizedBox(height: 16),
-          CalendarGrid(
-            days: days,
-            month: monthView ? DateTime(selected.year, selected.month) : null,
-            today: today,
-            selected: selected,
-            kindsOn: (day) => {for (final item in _on(day)) item.kind}.toList(),
-            onSelect: (day) => setState(() => selected = day),
-            onPrevious: () => _move(-1),
-            onNext: () => _move(1),
-            onToggleMonth: () => setState(() => monthView = !monthView),
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              for (final kind in CalendarKind.values) ...[
-                Container(
-                  width: 6,
-                  height: 6,
-                  decoration: BoxDecoration(
-                    color: kind.color,
-                    shape: BoxShape.circle,
-                  ),
-                ),
-                const SizedBox(width: 4),
-                Text(_kindLabel(l10n, kind), style: JcTextStyles.small),
-                const SizedBox(width: 12),
-              ],
-            ],
-          ),
-          const SizedBox(height: 20),
-          if (agendaDays.isEmpty || _on(agendaDays.first).isEmpty) ...[
-            _DayHeader(day: selected, count: 0),
-            const SizedBox(height: 12),
-            const _EmptyDay(),
-          ] else
-            for (final day in agendaDays) ...[
-              _DayHeader(day: day, count: _on(day).length),
-              const SizedBox(height: 12),
-              for (final item in _on(day)) ...[
-                CalendarItemCard(item: item),
-                const SizedBox(height: 12),
-              ],
-              const SizedBox(height: 8),
-            ],
+          const JcBottomNav(),
         ],
       ),
     );

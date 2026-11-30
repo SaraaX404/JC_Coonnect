@@ -11,8 +11,7 @@ const mockEvents = [
     date: 'Nov 18, 2026',
     time: '10:00 AM – 1:00 PM',
     location: 'Ashenheim Annex STEM Lab',
-    description:
-        'See the Jamaica College robotics team demonstrate their autonomous build and meet the students behind it.',
+    description: 'See the Jamaica College robotics team demonstrate their autonomous build and meet the students behind it.',
     going: '+62 going',
     isSport: false,
   ),
@@ -26,8 +25,7 @@ const mockEvents = [
     date: 'Nov 19, 2026',
     time: '8:00 AM – 10:30 AM',
     location: 'Karl Hendrickson Auditorium',
-    description:
-        'Connect with JC Old Boys working across technology, medicine, business, and the creative industries.',
+    description: 'Connect with JC Old Boys working across technology, medicine, business, and the creative industries.',
     going: '+95 going',
   ),
   EventRecord(
@@ -40,8 +38,7 @@ const mockEvents = [
     date: 'Nov 20, 2026',
     time: '5:00 PM – 7:30 PM',
     location: 'Ashenheim Hall & Main Campus',
-    description:
-        'A dedicated afternoon for parents and teachers to meet, share updates, and plan student support.',
+    description: 'A dedicated afternoon for parents and teachers to meet, share updates, and plan student support.',
     going: '+140 going',
   ),
   EventRecord(
@@ -54,8 +51,7 @@ const mockEvents = [
     date: 'Nov 21, 2026',
     time: '10:00 AM – 3:00 PM',
     location: 'JC Science Block',
-    description:
-        'Interactive exhibits, student experiments, and hands-on activities for the whole JC community.',
+    description: 'Interactive exhibits, student experiments, and hands-on activities for the whole JC community.',
     going: '+205 going',
   ),
   EventRecord(
@@ -68,8 +64,7 @@ const mockEvents = [
     date: 'Nov 22, 2026',
     time: '6:00 PM – 8:00 PM',
     location: 'Manning Theatre',
-    description:
-        'An evening of reflection, music, and community conversations before the Christmas break.',
+    description: 'An evening of reflection, music, and community conversations before the Christmas break.',
     going: '+74 going',
   ),
   EventRecord(
@@ -82,8 +77,7 @@ const mockEvents = [
     date: 'Nov 23, 2026',
     time: '2:00 PM – 5:00 PM',
     location: 'JC Playing Field',
-    description:
-        'Support the team from the stands as Jamaica College hosts the annual True Blue football fixture.',
+    description: 'Support the team from the stands as Jamaica College hosts the annual True Blue football fixture.',
     going: '+312 going',
     isSport: true,
   ),

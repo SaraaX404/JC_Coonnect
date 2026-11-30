@@ -10,6 +10,9 @@ abstract final class JcColors {
   static const softYellow = Color(0xFFFFF8DF);
   static const green = Color(0xFF028902);
   static const purple = Color(0xFF7C3AED);
+
+  /// Warm off-white behind Home and the tab screens.
+  static const canvas = Color(0xFFFCF8F6);
   static const navy = Color(0xFF0033A0);
   static const navyDark = Color(0xFF002273);
   static const tintBlue = Color(0xFFEAF1FF);

@@ -19,6 +19,8 @@ abstract final class Routes {
   static const signUpReview = '/sign-up/review';
   static const signUpSubmitted = '/sign-up/submitted';
 
+  static const home = '/home';
+
   static const events = '/events';
   static String event(String id) => '/events/$id';
   static String eventDonate(String id) => '/events/$id/donate';

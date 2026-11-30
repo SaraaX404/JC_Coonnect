@@ -4,7 +4,7 @@ import 'package:jc_connect_app/l10n/l10n.dart';
 import 'package:jc_connect_app/src/features/education/data/mock_education.dart';
 import 'package:jc_connect_app/src/core/theme/jc_colors.dart';
 import 'package:jc_connect_app/src/core/theme/jc_text_styles.dart';
-import 'package:jc_connect_app/src/core/widgets/jc_nav_item.dart';
+import 'package:jc_connect_app/src/core/widgets/jc_bottom_nav.dart';
 import 'package:jc_connect_app/src/core/widgets/jc_panel.dart';
 import 'package:jc_connect_app/src/core/widgets/jc_scaffold.dart';
 import 'package:jc_connect_app/src/features/education/presentation/widgets/education_section_header.dart';
@@ -226,7 +226,7 @@ class _EducationScreenState extends State<EducationScreen> {
             ],
           ),
         ),
-        const _EducationBottomNav(),
+        const JcBottomNav(),
       ],
     ),
   );
@@ -417,34 +417,5 @@ class _EducationSettingRow extends StatelessWidget {
       ),
       OutlinedButton(onPressed: () {}, child: Text(action)),
     ],
-  );
-}
-
-class _EducationBottomNav extends StatelessWidget {
-  const _EducationBottomNav();
-  @override
-  Widget build(BuildContext context) => Container(
-    height: 64,
-    decoration: const BoxDecoration(
-      color: Colors.white,
-      border: Border(top: BorderSide(color: JcColors.border)),
-    ),
-    child: Row(
-      mainAxisAlignment: MainAxisAlignment.spaceAround,
-      children: [
-        JcNavItem(icon: Icons.rss_feed_outlined, label: context.l10n.navFeed),
-        JcNavItem(icon: Icons.chat_bubble_outline, label: context.l10n.navChat),
-        JcNavItem(
-          icon: Icons.home_filled,
-          label: context.l10n.navHome,
-          selected: true,
-        ),
-        JcNavItem(
-          icon: Icons.emoji_events_outlined,
-          label: context.l10n.navSport,
-        ),
-        JcNavItem(icon: Icons.person_outline, label: context.l10n.navProfile),
-      ],
-    ),
   );
 }

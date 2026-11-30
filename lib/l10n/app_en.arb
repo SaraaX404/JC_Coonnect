@@ -718,6 +718,71 @@
   "@guardianTitle": {
     "description": "Guardian details screen (student sign-up): progress bar label."
   },
+  "homeCalendarLink": "Calendar",
+  "@homeCalendarLink": {
+    "description": "Home screen: link from upcoming events to My calendar."
+  },
+  "homeCalendarTooltip": "My calendar",
+  "@homeCalendarTooltip": {
+    "description": "Home screen: tooltip of the calendar button in the header."
+  },
+  "homeEstablished": "Est. 1789",
+  "@homeEstablished": {
+    "description": "Home screen: year the school was founded, next to its name."
+  },
+  "homeLatestNews": "Latest news",
+  "@homeLatestNews": {
+    "description": "Home screen: section heading."
+  },
+  "homeNotificationsTooltip": "Notifications",
+  "@homeNotificationsTooltip": {
+    "description": "Home screen: tooltip of the bell button in the header."
+  },
+  "homeSchoolName": "JAMAICA COLLEGE",
+  "@homeSchoolName": {
+    "description": "Home screen: school name above the greeting."
+  },
+  "homeSeeAll": "See all",
+  "@homeSeeAll": {
+    "description": "Home screen: link to every news item."
+  },
+  "homeTileAlumni": "Alumni Connect",
+  "@homeTileAlumni": {
+    "description": "Home screen: tile for the alumni network."
+  },
+  "homeTileDonations": "Donations",
+  "@homeTileDonations": {
+    "description": "Home screen: tile for donations."
+  },
+  "homeTileEducation": "Education",
+  "@homeTileEducation": {
+    "description": "Home screen: tile that opens education."
+  },
+  "homeTileEvents": "Events",
+  "@homeTileEvents": {
+    "description": "Home screen: tile that opens events."
+  },
+  "homeTileMerchandise": "Merchandise",
+  "@homeTileMerchandise": {
+    "description": "Home screen: tile for the school shop."
+  },
+  "homeTilePayments": "Payments",
+  "@homeTilePayments": {
+    "description": "Home screen: tile for school payments."
+  },
+  "homeUpcomingEvents": "Upcoming events",
+  "@homeUpcomingEvents": {
+    "description": "Home screen: section heading."
+  },
+  "homeWelcome": "Welcome back, {name}",
+  "@homeWelcome": {
+    "description": "Home screen: greeting with the member’s first name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "lessonAbout": "About this lesson",
   "@lessonAbout": {
     "description": "Lesson overview screen: about."

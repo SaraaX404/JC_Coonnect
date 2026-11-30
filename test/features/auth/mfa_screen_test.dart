@@ -122,7 +122,7 @@ void main() {
     expect(find.text('Enter the 6-digit code.'), findsNothing);
   });
 
-  testWidgets('verify with the right code signs in and opens events', (
+  testWidgets('verify with the right code signs in and opens home', (
     tester,
   ) async {
     String? sent;
@@ -135,7 +135,7 @@ void main() {
     await _enterAndVerify(tester, '123456');
 
     expect(sent, '123456');
-    expect(router.state.uri.path, Routes.events);
+    expect(router.state.uri.path, Routes.home);
   });
 
   testWidgets('verify with a wrong code shows the incorrect code error', (

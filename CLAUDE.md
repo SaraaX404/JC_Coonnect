@@ -51,7 +51,7 @@ api/                            openapi.yaml (copy of the backend's), swagger_pa
 packages/jc_api/                GENERATED API client (never edit)
 ```
 
-Features today: `auth` (welcome, login, reset password), `onboarding` (sign-up flow: role → account → verify → role details (students then add guardians) → terms → review → submitted), `events` (list, calendar, detail, donation), `education` (subjects, lesson overview), `calendar` (my calendar: week/month, filters).
+Features today: `auth` (welcome, login, reset password), `onboarding` (sign-up flow: role → account → verify → role details (students then add guardians) → terms → review → submitted), `events` (list, calendar, detail, donation), `education` (subjects, lesson overview), `calendar` (my calendar: week/month, filters), `home` (the hub after login: area tiles, upcoming events, news). The bottom bar is `core/widgets/jc_bottom_nav.dart`.
 
 ## Rules
 
@@ -66,6 +66,7 @@ Features today: `auth` (welcome, login, reset password), `onboarding` (sign-up f
 - **Calls are rationed**: the account is a View seat with a small Figma MCP call limit. Per screen: `create_session` once per task, read the `figma-design-to-code` skill (MCP resource `skill://figma/figma-design-to-code/SKILL.md`), then one `get_design_context` on the richest frame (it carries the screenshot and asset downloads). Other states of the same screen: build from that call plus the frame names in the index; call again only when a state looks structurally different.
 - **When Figma answers "tool call limit"**: stop calling it. Build from the screenshots the user pasted, reuse existing widgets, and list in the final report what was not checked against Figma. Illustrations can't be invented: ask the user to export them (SVG or PNG) into `assets/`.
 - Match spacing, copy, states and field order; don't redesign. Copy goes into the ARB file exactly as in Figma.
+- `assets/illustrations/home_*.png` and `assets/demo/*` are cut from a screenshot while Figma was locked: replace them with Figma exports at the same paths when possible.
 - Assets: download through `get_design_context` into `assets/` (icons `assets/icons/*.svg` via `flutter_svg`, illustrations `assets/illustrations/`); never reference Figma asset URLs. The `skills/figma-onboarding-validation` workflow applies to onboarding UI.
 - A pasted screenshot with no text means: build those screens.
 

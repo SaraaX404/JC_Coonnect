@@ -38,6 +38,8 @@ flutter:
     - assets/jc_logo.png
     - assets/icons/
     - assets/backgrounds/
+    - assets/illustrations/
+    - assets/demo/
   fonts:
     - family: Inter
       fonts:

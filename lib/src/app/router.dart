@@ -7,6 +7,7 @@ import 'package:jc_connect_app/src/features/auth/presentation/mfa_screen.dart';
 import 'package:jc_connect_app/src/features/auth/presentation/reset_password_screen.dart';
 import 'package:jc_connect_app/src/features/auth/presentation/welcome_screen.dart';
 import 'package:jc_connect_app/src/features/calendar/presentation/my_calendar_screen.dart';
+import 'package:jc_connect_app/src/features/home/presentation/home_screen.dart';
 import 'package:jc_connect_app/src/features/education/presentation/education_screen.dart';
 import 'package:jc_connect_app/src/features/education/presentation/lesson_overview_screen.dart';
 import 'package:jc_connect_app/src/features/events/data/mock_events.dart';
@@ -98,6 +99,7 @@ GoRouter createRouter() => GoRouter(
         submittedAt: _signUpData(state).submittedAt ?? DateTime.now(),
       ),
     ),
+    GoRoute(path: Routes.home, builder: (_, _) => const HomeScreen()),
     GoRoute(path: Routes.events, builder: (_, _) => const EventsScreen()),
     GoRoute(
       path: '${Routes.events}/:id',

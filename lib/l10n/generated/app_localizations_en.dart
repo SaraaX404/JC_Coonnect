@@ -538,6 +538,53 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guardianTitle => 'Guardian';
 
   @override
+  String get homeCalendarLink => 'Calendar';
+
+  @override
+  String get homeCalendarTooltip => 'My calendar';
+
+  @override
+  String get homeEstablished => 'Est. 1789';
+
+  @override
+  String get homeLatestNews => 'Latest news';
+
+  @override
+  String get homeNotificationsTooltip => 'Notifications';
+
+  @override
+  String get homeSchoolName => 'JAMAICA COLLEGE';
+
+  @override
+  String get homeSeeAll => 'See all';
+
+  @override
+  String get homeTileAlumni => 'Alumni Connect';
+
+  @override
+  String get homeTileDonations => 'Donations';
+
+  @override
+  String get homeTileEducation => 'Education';
+
+  @override
+  String get homeTileEvents => 'Events';
+
+  @override
+  String get homeTileMerchandise => 'Merchandise';
+
+  @override
+  String get homeTilePayments => 'Payments';
+
+  @override
+  String get homeUpcomingEvents => 'Upcoming events';
+
+  @override
+  String homeWelcome(String name) {
+    return 'Welcome back, $name';
+  }
+
+  @override
   String get lessonAbout => 'About this lesson';
 
   @override

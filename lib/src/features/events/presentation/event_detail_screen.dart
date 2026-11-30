@@ -250,8 +250,11 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                       const SizedBox(height: 12),
                       Row(
                         children: [
-                          Text(context.l10n.eventDetailRaised(mockRaised)),
-                          const Spacer(),
+                          Expanded(
+                            child: Text(
+                              context.l10n.eventDetailRaised(mockRaised),
+                            ),
+                          ),
                           Text(
                             context.l10n.eventDetailGoal(mockGoal),
                             style: JcTextStyles.small,

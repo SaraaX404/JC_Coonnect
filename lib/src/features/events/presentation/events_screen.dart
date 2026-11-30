@@ -1,7 +1,7 @@
 import 'package:jc_connect_app/l10n/l10n.dart';
 import 'package:jc_connect_app/src/core/theme/jc_colors.dart';
 import 'package:jc_connect_app/src/core/theme/jc_text_styles.dart';
-import 'package:jc_connect_app/src/core/widgets/jc_nav_item.dart';
+import 'package:jc_connect_app/src/core/widgets/jc_bottom_nav.dart';
 import 'package:jc_connect_app/src/core/widgets/jc_scaffold.dart';
 import 'package:jc_connect_app/src/features/events/data/mock_events.dart';
 import 'package:jc_connect_app/src/features/events/domain/event_record.dart';
@@ -219,7 +219,7 @@ class _EventsScreenState extends State<EventsScreen> {
               ? EventCalendar(events: visibleEvents)
               : _EventList(events: visibleEvents),
         ),
-        const _EventsBottomNav(),
+        const JcBottomNav(),
       ],
     ),
   );
@@ -300,36 +300,6 @@ class _EventCategoryChip extends StatelessWidget {
           ),
         ],
       ),
-    ),
-  );
-}
-
-class _EventsBottomNav extends StatelessWidget {
-  const _EventsBottomNav();
-
-  @override
-  Widget build(BuildContext context) => Container(
-    height: 66,
-    decoration: const BoxDecoration(
-      color: Colors.white,
-      border: Border(top: BorderSide(color: JcColors.border)),
-    ),
-    child: Row(
-      mainAxisAlignment: MainAxisAlignment.spaceAround,
-      children: [
-        JcNavItem(icon: Icons.rss_feed_outlined, label: context.l10n.navFeed),
-        JcNavItem(icon: Icons.chat_bubble_outline, label: context.l10n.navChat),
-        JcNavItem(
-          icon: Icons.home_outlined,
-          label: context.l10n.navHome,
-          selected: true,
-        ),
-        JcNavItem(
-          icon: Icons.emoji_events_outlined,
-          label: context.l10n.navSport,
-        ),
-        JcNavItem(icon: Icons.person_outline, label: context.l10n.navProfile),
-      ],
     ),
   );
 }
