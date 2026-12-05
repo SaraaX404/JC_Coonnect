@@ -429,7 +429,7 @@
   "@educationTitle": {
     "description": "Education screen: title."
   },
-  "educationViewTimetable": "View timetable ›",
+  "educationViewTimetable": "View timetable",
   "@educationViewTimetable": {
     "description": "Education screen: view timetable."
   },
@@ -2254,5 +2254,1546 @@
         "type": "String"
       }
     }
+  },
+  "educationKind": "{kind, select, video{Video} audio{Audio} images{Images} article{Article} document{Document} other{Lesson}}",
+  "@educationKind": {
+    "description": "A lesson part's content type.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "educationLength": "{kind, select, article{{count} min read} images{{count} images} document{{count} pages} other{{count} min}}",
+  "@educationLength": {
+    "description": "How long a lesson part is: minutes, or images or pages.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "educationMeta": "{kind} · {length}",
+  "@educationMeta": {
+    "description": "Lesson row meta: type and length (\"Video · 11 min\").",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "educationExamWhen": "{day} · {times} · {place}",
+  "@educationExamWhen": {
+    "description": "When and where an exam is (\"Wed, Dec 9 · 9:00 – 11:00 AM · Ashenheim Hall\").",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "times": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "educationExamToday": "Today",
+  "@educationExamToday": {
+    "description": "Exam countdown for an exam today."
+  },
+  "educationExamInDays": "{count, plural, =1{Tomorrow} other{In {count} days}}",
+  "@educationExamInDays": {
+    "description": "Exam countdown in days.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "educationExamInWeeks": "{count, plural, =1{In 1 week} other{In {count} weeks}}",
+  "@educationExamInWeeks": {
+    "description": "Exam countdown in weeks.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "educationMinutes": "{hours, plural, =0{{minutes}m} other{{hours}h {minutes}m}}",
+  "@educationMinutes": {
+    "description": "Time spent learning (\"4h 20m\").",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "educationSubjectMeta": "{category, select, core{Core} other{Elective}} · {count, plural, =1{1 lesson} other{{count} lessons}}",
+  "@educationSubjectMeta": {
+    "description": "Subject card meta (\"Core · 12 lessons\").",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "educationDoneOf": "{done} of {total} done",
+  "@educationDoneOf": {
+    "description": "Lessons done in a subject (\"8 of 12 done\").",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "educationTermExam": "Term {term} exam",
+  "@educationTermExam": {
+    "description": "Exam badge.",
+    "placeholders": {
+      "term": {
+        "type": "int"
+      }
+    }
+  },
+  "educationParentTitle": "Whose progress do you want to see?",
+  "@educationParentTitle": {
+    "description": "Parent Education heading."
+  },
+  "educationParentMessage": "Select a child to view their learning progress, usage and exam timetable.",
+  "@educationParentMessage": {
+    "description": "Parent Education intro."
+  },
+  "educationParentMissingChild": "Don’t see your child? Contact the school office.",
+  "@educationParentMissingChild": {
+    "description": "Footnote under the parent's children."
+  },
+  "educationGradeSheetTitle": "Grade & subjects",
+  "@educationGradeSheetTitle": {
+    "description": "Grade sheet title."
+  },
+  "educationGradeAutoNotice": "We picked {grade} from your school profile and added the subjects you chose. You can look at another grade any time.",
+  "@educationGradeAutoNotice": {
+    "description": "Grade sheet notice when the profile grade is shown.",
+    "placeholders": {
+      "grade": {
+        "type": "String"
+      }
+    }
+  },
+  "educationGradeCustomNotice": "You’re choosing a different grade from your profile ({grade}). Your progress is saved separately for each grade.",
+  "@educationGradeCustomNotice": {
+    "description": "Grade sheet warning when another grade is picked.",
+    "placeholders": {
+      "grade": {
+        "type": "String"
+      }
+    }
+  },
+  "educationSubjectsInGrade": "{level, select, sixth{Subjects in {grade} (Sixth form)} other{Subjects in {grade}}}",
+  "@educationSubjectsInGrade": {
+    "description": "Grade sheet subjects heading.",
+    "placeholders": {
+      "grade": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "educationCoreMandatory": "Core · mandatory",
+  "@educationCoreMandatory": {
+    "description": "Grade sheet row for core subjects."
+  },
+  "educationYourSubjectsCount": "Your subjects · {count}",
+  "@educationYourSubjectsCount": {
+    "description": "Grade sheet row for the student's chosen subjects.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "educationYourSubjectsSelected": "Your subjects · selected by you",
+  "@educationYourSubjectsSelected": {
+    "description": "Grade sheet row when looking at another grade."
+  },
+  "educationYourSubjectsSelectedMessage": "The subjects you selected when you first opened Education.",
+  "@educationYourSubjectsSelectedMessage": {
+    "description": "Grade sheet row detail when looking at another grade."
+  },
+  "educationFilters": "Filters",
+  "@educationFilters": {
+    "description": "Filter button tooltip and filter sheet title."
+  },
+  "educationChooseTitle": "Choose your subjects",
+  "@educationChooseTitle": {
+    "description": "First visit card title."
+  },
+  "educationChooseMessage": "Tell us which subjects you’re learning this year and we’ll show you the right lessons.",
+  "@educationChooseMessage": {
+    "description": "First visit card message."
+  },
+  "educationSelectSubjects": "Select subjects",
+  "@educationSelectSubjects": {
+    "description": "First visit card button and subject picker title."
+  },
+  "educationTermNotStarted": "Term {term} hasn’t started yet",
+  "@educationTermNotStarted": {
+    "description": "Locked future term title.",
+    "placeholders": {
+      "term": {
+        "type": "int"
+      }
+    }
+  },
+  "educationTermNotStartedMessage": "{term, plural, =1{Lessons open on {date}.} =2{Lessons open on {date}. In the meantime you can revise Term 1.} other{Lessons open on {date}. In the meantime you can revise Term 1 and Term 2.}}",
+  "@educationTermNotStartedMessage": {
+    "description": "Locked future term message.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "term": {
+        "type": "int"
+      }
+    }
+  },
+  "educationGoToTerm": "Go to Term {term}",
+  "@educationGoToTerm": {
+    "description": "Button to the previous term.",
+    "placeholders": {
+      "term": {
+        "type": "int"
+      }
+    }
+  },
+  "educationLoadErrorTitle": "Can’t load lessons",
+  "@educationLoadErrorTitle": {
+    "description": "Education load error title."
+  },
+  "educationLoadErrorMessage": "Check your connection and try again. Lessons you opened before are still available offline.",
+  "@educationLoadErrorMessage": {
+    "description": "Education load error message."
+  },
+  "educationBackToGrade": "Back to {grade}. Showing lessons from your profile.",
+  "@educationBackToGrade": {
+    "description": "Toast after resetting the grade to the profile's.",
+    "placeholders": {
+      "grade": {
+        "type": "String"
+      }
+    }
+  },
+  "educationUndo": "Undo",
+  "@educationUndo": {
+    "description": "Undo action on toasts."
+  },
+  "educationSubjectsUpdated": "Subjects updated. Your lessons now match your {count} subjects.",
+  "@educationSubjectsUpdated": {
+    "description": "Toast after saving subjects.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "educationContinueMeta": "{subject} · {kind} · {length}",
+  "@educationContinueMeta": {
+    "description": "Continue learning row meta.",
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      },
+      "kind": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "educationSubjectCount": "{count, plural, =1{1 subject} other{{count} subjects}}",
+  "@educationSubjectCount": {
+    "description": "My subjects section action.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "educationSubjectCountPlain": "{count, plural, =1{1 subject} other{{count} subjects}}",
+  "@educationSubjectCountPlain": {
+    "description": "Settings row: how many subjects.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "educationSharedWithMe": "Shared with me",
+  "@educationSharedWithMe": {
+    "description": "Section title for lessons schoolmates shared."
+  },
+  "educationSharedMeta": "{subject} · {kind} · Shared by {name}",
+  "@educationSharedMeta": {
+    "description": "Shared lesson row meta.",
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      },
+      "kind": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "educationNoGrade": "Not enrolled in a grade yet",
+  "@educationNoGrade": {
+    "description": "Settings grade row when the student has no class."
+  },
+  "educationGradeDetail": "{source, select, profile{{grade} · from your profile} other{{grade} · your choice}}",
+  "@educationGradeDetail": {
+    "description": "Settings grade row detail.",
+    "placeholders": {
+      "grade": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "educationSaveSubjectsError": "Couldn’t save subjects. Check your connection and try again.",
+  "@educationSaveSubjectsError": {
+    "description": "Toast when saving subjects fails."
+  },
+  "educationRetry": "Retry",
+  "@educationRetry": {
+    "description": "Retry action on toasts."
+  },
+  "educationGradeFromProfile": "{grade} · from your profile",
+  "@educationGradeFromProfile": {
+    "description": "Subject picker banner with the student's grade.",
+    "placeholders": {
+      "grade": {
+        "type": "String"
+      }
+    }
+  },
+  "educationPickerTitle": "Which subjects are you learning now?",
+  "@educationPickerTitle": {
+    "description": "Subject picker heading."
+  },
+  "educationPickerMessage": "Select your current subjects. You’ll see lessons for these only.",
+  "@educationPickerMessage": {
+    "description": "Subject picker intro."
+  },
+  "educationPickerRemoveWarning": "Removing a subject hides its lessons. Your progress is kept if you add it back.",
+  "@educationPickerRemoveWarning": {
+    "description": "My subjects notice before any change."
+  },
+  "educationPickerChanges": "{kind, select, both{You added {added} and removed {removed}. {removed} lessons will be hidden; your progress is kept.} added{You added {added}.} other{You removed {removed}. {removed} lessons will be hidden; your progress is kept.}}",
+  "@educationPickerChanges": {
+    "description": "My subjects notice summarising unsaved changes.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "added": {
+        "type": "String"
+      },
+      "removed": {
+        "type": "String"
+      }
+    }
+  },
+  "educationSearchSubjects": "Search subjects",
+  "@educationSearchSubjects": {
+    "description": "Subject picker search hint."
+  },
+  "educationClearSearch": "Clear search",
+  "@educationClearSearch": {
+    "description": "Clears a search field."
+  },
+  "educationSubjectsHeading": "Subjects",
+  "@educationSubjectsHeading": {
+    "description": "Subject list heading."
+  },
+  "educationSelectedCount": "{count, plural, =0{None selected} other{{count} selected}}",
+  "@educationSelectedCount": {
+    "description": "Subject picker counter.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "educationSelectedChanges": "{count} selected · {changes, plural, =1{1 change} other{{changes} changes}}",
+  "@educationSelectedChanges": {
+    "description": "My subjects counter with unsaved changes.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "changes": {
+        "type": "int"
+      }
+    }
+  },
+  "educationPickerFootnote": "{count, plural, =0{Select at least 1 subject} =1{1 subject selected} other{{count} subjects selected}}",
+  "@educationPickerFootnote": {
+    "description": "Subject picker footnote (first time).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "educationPickerChangesFootnote": "{count, plural, =0{No changes yet} =1{1 change not saved} other{{count} changes not saved}}",
+  "@educationPickerChangesFootnote": {
+    "description": "My subjects footnote.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "educationCategory": "{category, select, core{Core subject} other{Elective}}",
+  "@educationCategory": {
+    "description": "Subject category under its name.",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "educationSavedTitle": "You’re all set!",
+  "@educationSavedTitle": {
+    "description": "Subjects saved title."
+  },
+  "educationSavedMessage": "Your {count} subjects are saved. You can now open their lessons.",
+  "@educationSavedMessage": {
+    "description": "Subjects saved message.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "educationGoToLessons": "Go to my lessons",
+  "@educationGoToLessons": {
+    "description": "Subjects saved button."
+  },
+  "educationConfirmTitle": "Confirm your subjects",
+  "@educationConfirmTitle": {
+    "description": "Confirm subjects sheet title."
+  },
+  "educationConfirmMessage": "You’re learning these {count} subjects in {grade}.",
+  "@educationConfirmMessage": {
+    "description": "Confirm subjects sheet message.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "grade": {
+        "type": "String"
+      }
+    }
+  },
+  "educationConfirmNote": "You can change your subjects later from Education.",
+  "@educationConfirmNote": {
+    "description": "Confirm subjects sheet note."
+  },
+  "educationConfirm": "Confirm subjects",
+  "@educationConfirm": {
+    "description": "Confirm subjects button."
+  },
+  "educationSaving": "Saving…",
+  "@educationSaving": {
+    "description": "Button label while saving."
+  },
+  "educationGoBack": "Go back",
+  "@educationGoBack": {
+    "description": "Closes a confirm sheet."
+  },
+  "educationSubjectTab": "{tab, select, about{About} exams{Exams} other{Lessons}}",
+  "@educationSubjectTab": {
+    "description": "Subject page tabs.",
+    "placeholders": {
+      "tab": {
+        "type": "String"
+      }
+    }
+  },
+  "educationSubjectHeaderMeta": "{teacher} · {grade} · {category, select, core{Core} other{Elective}}",
+  "@educationSubjectHeaderMeta": {
+    "description": "Subject header meta (\"Mr. Williams · Grade 10 · Core\").",
+    "placeholders": {
+      "teacher": {
+        "type": "String"
+      },
+      "grade": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "educationLessonsCompleted": "{done} of {total} lessons completed",
+  "@educationLessonsCompleted": {
+    "description": "Lessons completed in a subject or term.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "educationAll": "All",
+  "@educationAll": {
+    "description": "Filter chip showing everything."
+  },
+  "educationKindPlural": "{kind, select, video{Videos} audio{Audio} images{Images} article{Articles} document{Docs} other{Lessons}}",
+  "@educationKindPlural": {
+    "description": "Lesson type filter chip.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "educationTermKindCount": "Term {term} · {count} {kind}",
+  "@educationTermKindCount": {
+    "description": "Term heading while filtered by type (\"Term 1 · 4 Video\").",
+    "placeholders": {
+      "term": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      },
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "educationTermOpens": "{count, plural, =1{1 lesson} other{{count} lessons}} · opens {date}",
+  "@educationTermOpens": {
+    "description": "Future term heading detail.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "educationTermLocked": "Term {term} starts on {date}. Lessons will unlock automatically.",
+  "@educationTermLocked": {
+    "description": "Locked term notice on the subject page.",
+    "placeholders": {
+      "term": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "educationMinutesLeft": "{count} min left",
+  "@educationMinutesLeft": {
+    "description": "Time left in a started lesson.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "educationCategoryTag": "{category, select, core{Core · mandatory} other{Elective}}",
+  "@educationCategoryTag": {
+    "description": "Subject About tab category tag.",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "educationGradeRange": "{first}–{last}",
+  "@educationGradeRange": {
+    "description": "Grades a subject is taught in (\"Grade 7–Grade 11\").",
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "educationAboutSubject": "About this subject",
+  "@educationAboutSubject": {
+    "description": "Subject About tab heading."
+  },
+  "educationNoDescription": "The school hasn’t added a description yet.",
+  "@educationNoDescription": {
+    "description": "Subject About tab without a description."
+  },
+  "educationNoExams": "No exams scheduled yet.",
+  "@educationNoExams": {
+    "description": "Subject exams list when empty."
+  },
+  "educationExamDateTime": "{date} · {time}",
+  "@educationExamDateTime": {
+    "description": "Subject exam row (\"Dec 9 · 9:00 AM\").",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "educationExamUnconfirmed": "{date} · dates to be confirmed",
+  "@educationExamUnconfirmed": {
+    "description": "Subject exam row before the time is set.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "educationSubjectMissing": "Subject not found",
+  "@educationSubjectMissing": {
+    "description": "Subject page when the subject isn't offered."
+  },
+  "educationSubjectMissingMessage": "It may have been removed from your grade.",
+  "@educationSubjectMissingMessage": {
+    "description": "Subject page when the subject isn't offered."
+  },
+  "educationNoLessonsTitle": "No lessons yet",
+  "@educationNoLessonsTitle": {
+    "description": "Subject without lessons."
+  },
+  "educationNoLessonsMessage": "{teacher} hasn’t added Term {term} lessons. We’ll notify you when they’re ready.",
+  "@educationNoLessonsMessage": {
+    "description": "Subject without lessons message.",
+    "placeholders": {
+      "teacher": {
+        "type": "String"
+      },
+      "term": {
+        "type": "int"
+      }
+    }
+  },
+  "educationNotifyMe": "Notify me",
+  "@educationNotifyMe": {
+    "description": "Ask to be told when lessons are added."
+  },
+  "educationNotifyMeDone": "We’ll let you know when lessons are added.",
+  "@educationNotifyMeDone": {
+    "description": "Toast after Notify me."
+  },
+  "educationReportMessage": "Tell us what’s wrong. The school reviews every report.",
+  "@educationReportMessage": {
+    "description": "Report sheet intro."
+  },
+  "educationReportReason": "{reason, select, spam{Spam} offensive{Inappropriate or offensive} bullying{Bullying or harassment} playback{Video or audio won’t play} wrong{Wrong or outdated content} other{Something else}}",
+  "@educationReportReason": {
+    "description": "Report reasons.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "educationReportSend": "Send report",
+  "@educationReportSend": {
+    "description": "Report sheet button."
+  },
+  "educationReportProblem": "Report a problem",
+  "@educationReportProblem": {
+    "description": "Lesson option to report it."
+  },
+  "educationReported": "Thanks. The school will look into it.",
+  "@educationReported": {
+    "description": "Toast after reporting."
+  },
+  "educationShareTitle": "Share with schoolmates",
+  "@educationShareTitle": {
+    "description": "Share sheet title and option."
+  },
+  "educationShareSearch": "Search students at Jamaica College",
+  "@educationShareSearch": {
+    "description": "Share sheet search hint."
+  },
+  "educationGradeClass": "{grade} · {className}",
+  "@educationGradeClass": {
+    "description": "A student's grade and class (\"Grade 10 · 10B\").",
+    "placeholders": {
+      "grade": {
+        "type": "String"
+      },
+      "className": {
+        "type": "String"
+      }
+    }
+  },
+  "educationShareNote": "Add a note (optional)",
+  "@educationShareNote": {
+    "description": "Share sheet note field."
+  },
+  "educationShareButton": "{count, plural, =0{Share} =1{Share with 1 student} other{Share with {count} students}}",
+  "@educationShareButton": {
+    "description": "Share sheet button.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "educationShared": "{count, plural, =1{Shared with 1 schoolmate.} other{Shared with {count} schoolmates.}}",
+  "@educationShared": {
+    "description": "Toast after sharing.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "educationSavedToggle": "{saved, select, true{Saved for later.} other{Removed from saved.}}",
+  "@educationSavedToggle": {
+    "description": "Toast after saving or unsaving a lesson.",
+    "placeholders": {
+      "saved": {
+        "type": "String"
+      }
+    }
+  },
+  "educationSaveForLater": "{saved, select, true{Remove from saved} other{Save for later}}",
+  "@educationSaveForLater": {
+    "description": "Lesson option to save it.",
+    "placeholders": {
+      "saved": {
+        "type": "String"
+      }
+    }
+  },
+  "educationMarkNotCompleted": "Mark as not completed",
+  "@educationMarkNotCompleted": {
+    "description": "Lesson option to revisit it."
+  },
+  "educationYou": "You",
+  "@educationYou": {
+    "description": "The current user's name on their own comment."
+  },
+  "educationPosting": "Posting…",
+  "@educationPosting": {
+    "description": "Comment being posted."
+  },
+  "educationMoreOptions": "More options",
+  "@educationMoreOptions": {
+    "description": "Comment options button."
+  },
+  "educationAnsweredByTeacher": "Answered by teacher",
+  "@educationAnsweredByTeacher": {
+    "description": "Tag on an answered question."
+  },
+  "educationQuestion": "Question",
+  "@educationQuestion": {
+    "description": "Tag on a question."
+  },
+  "educationTeacher": "Teacher",
+  "@educationTeacher": {
+    "description": "Badge next to a teacher's name."
+  },
+  "educationPostFailed": "Couldn’t post. Check your connection.",
+  "@educationPostFailed": {
+    "description": "Comment failed to post."
+  },
+  "educationLike": "Like",
+  "@educationLike": {
+    "description": "Like button label for screen readers."
+  },
+  "educationReply": "Reply",
+  "@educationReply": {
+    "description": "Reply to a comment."
+  },
+  "educationAnswerCount": "{count, plural, =0{0 answers} =1{1 answer} other{{count} answers}}",
+  "@educationAnswerCount": {
+    "description": "Answers to a question.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "educationReplyCount": "{count, plural, =1{1 reply} other{{count} replies}}",
+  "@educationReplyCount": {
+    "description": "Replies to a comment.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "educationLessonMissing": "Lesson not found",
+  "@educationLessonMissing": {
+    "description": "Lesson page when the lesson can't be loaded."
+  },
+  "educationContinuePart": "Continue · Part {part} of {total}",
+  "@educationContinuePart": {
+    "description": "Lesson continue button.",
+    "placeholders": {
+      "part": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "educationPartCount": "{count, plural, =1{1 part} other{{count} parts}}",
+  "@educationPartCount": {
+    "description": "Lesson badge with its part count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "educationCompleted": "Completed",
+  "@educationCompleted": {
+    "description": "Lesson or part completed badge."
+  },
+  "educationLessonByline": "{teacher} · Updated {date}",
+  "@educationLessonByline": {
+    "description": "Lesson author and update date.",
+    "placeholders": {
+      "teacher": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "educationPartsDone": "{done} of {total} parts",
+  "@educationPartsDone": {
+    "description": "Lesson progress.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "educationCompletedOn": "Completed automatically · {date}",
+  "@educationCompletedOn": {
+    "description": "Completed lesson progress note.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "educationImagesViewed": "Images · {viewed} of {total} viewed",
+  "@educationImagesViewed": {
+    "description": "Images part meta while started.",
+    "placeholders": {
+      "viewed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "educationSaved": "Saved",
+  "@educationSaved": {
+    "description": "Save button once the lesson is saved."
+  },
+  "educationQuestionsTitle": "Questions & comments",
+  "@educationQuestionsTitle": {
+    "description": "Lesson questions section and comments screen title."
+  },
+  "educationSeeAllCount": "See all {count}",
+  "@educationSeeAllCount": {
+    "description": "See all comments.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "educationCommentsOff": "Comments are turned off for this lesson.",
+  "@educationCommentsOff": {
+    "description": "Notice when a teacher turned comments off."
+  },
+  "educationAskHint": "Ask a question or add a comment…",
+  "@educationAskHint": {
+    "description": "Lesson comment composer hint."
+  },
+  "educationCantPlay": "Can’t play this video",
+  "@educationCantPlay": {
+    "description": "Video part error."
+  },
+  "educationPlay": "Play",
+  "@educationPlay": {
+    "description": "Play button."
+  },
+  "educationPause": "Pause",
+  "@educationPause": {
+    "description": "Pause button."
+  },
+  "educationSpeed": "{speed}x",
+  "@educationSpeed": {
+    "description": "Playback speed button (\"1.0x\").",
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "educationBack15": "Back 15 seconds",
+  "@educationBack15": {
+    "description": "Audio skip back."
+  },
+  "educationForward15": "Forward 15 seconds",
+  "@educationForward15": {
+    "description": "Audio skip forward."
+  },
+  "educationPreviousPage": "Previous page",
+  "@educationPreviousPage": {
+    "description": "Document previous page."
+  },
+  "educationNextPage": "Next page",
+  "@educationNextPage": {
+    "description": "Document next page."
+  },
+  "educationPageOf": "Page {page} of {total}",
+  "@educationPageOf": {
+    "description": "Document page counter.",
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "educationResumeTitle": "Pick up where you left off?",
+  "@educationResumeTitle": {
+    "description": "Resume sheet title."
+  },
+  "educationStoppedAt": "You stopped at {at} of {length}",
+  "@educationStoppedAt": {
+    "description": "Resume sheet detail.",
+    "placeholders": {
+      "at": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "educationResumeFrom": "Resume from {at}",
+  "@educationResumeFrom": {
+    "description": "Resume button.",
+    "placeholders": {
+      "at": {
+        "type": "String"
+      }
+    }
+  },
+  "educationStartOver": "Start over",
+  "@educationStartOver": {
+    "description": "Restart a part from the beginning."
+  },
+  "educationPartCompleted": "Part completed. {kind, select, video{Video watched} audio{Audio listened to} images{Images viewed} article{Article read} other{Document read}} — {done} of {total} parts done.",
+  "@educationPartCompleted": {
+    "description": "Toast when a part completes automatically.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "educationPartOf": "Part {part} of {total}",
+  "@educationPartOf": {
+    "description": "Lesson part screen title.",
+    "placeholders": {
+      "part": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "educationByline": "{teacher} · {length}",
+  "@educationByline": {
+    "description": "Part author and length (\"Mr. Williams · 11 min\").",
+    "placeholders": {
+      "teacher": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "educationReadPercent": "{length} · {percent}% read",
+  "@educationReadPercent": {
+    "description": "Article reading progress.",
+    "placeholders": {
+      "length": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "educationOfflineNotice": "You’re offline. Parts you opened before are still available; new media needs a connection.",
+  "@educationOfflineNotice": {
+    "description": "Notice when a part's media can't load."
+  },
+  "educationAutoCompletes": "{kind, select, video{Auto-completes at 90% · {percent}% watched} audio{Auto-completes at 90% · {percent}% listened} images{Auto-completes after all {total} images · {seen} of {total} viewed} other{Auto-completes on the last page · {seen} of {total} viewed}}",
+  "@educationAutoCompletes": {
+    "description": "How a part completes and how far the student is.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      },
+      "seen": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "educationTranscript": "Transcript",
+  "@educationTranscript": {
+    "description": "Transcript heading."
+  },
+  "educationContinueToPart": "Continue to Part {part}",
+  "@educationContinueToPart": {
+    "description": "Button to the next part after one completes.",
+    "placeholders": {
+      "part": {
+        "type": "int"
+      }
+    }
+  },
+  "educationUpNext": "Up next",
+  "@educationUpNext": {
+    "description": "Heading above the next part."
+  },
+  "educationPartMeta": "Part {part} · {meta}",
+  "@educationPartMeta": {
+    "description": "Next part meta (\"Part 2 · Article · 5 min read\").",
+    "placeholders": {
+      "part": {
+        "type": "int"
+      },
+      "meta": {
+        "type": "String"
+      }
+    }
+  },
+  "educationTextSize": "Text size",
+  "@educationTextSize": {
+    "description": "Article text size button."
+  },
+  "educationKeyIdea": "Key idea",
+  "@educationKeyIdea": {
+    "description": "Article callout heading."
+  },
+  "educationStepByStep": "Step by step",
+  "@educationStepByStep": {
+    "description": "Article steps heading."
+  },
+  "educationStep": "{number}. {text}",
+  "@educationStep": {
+    "description": "A numbered article step.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "educationLessonCompletedTitle": "Lesson completed",
+  "@educationLessonCompletedTitle": {
+    "description": "Lesson completed screen title."
+  },
+  "educationLessonCompleted": "Lesson completed!",
+  "@educationLessonCompleted": {
+    "description": "Lesson completed heading."
+  },
+  "educationLessonCompletedMessage": "You finished all {count} parts of “{title}”.",
+  "@educationLessonCompletedMessage": {
+    "description": "Lesson completed message.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "educationOutOf": "{done} / {total}",
+  "@educationOutOf": {
+    "description": "A done/total stat (\"5 / 5\").",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "educationPartsDoneLabel": "Parts done",
+  "@educationPartsDoneLabel": {
+    "description": "Lesson completed stat caption."
+  },
+  "educationMinutesShort": "{count} min",
+  "@educationMinutesShort": {
+    "description": "Minutes stat (\"34 min\").",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "educationTimeSpent": "Time spent",
+  "@educationTimeSpent": {
+    "description": "Lesson completed stat caption."
+  },
+  "educationSubjectTerm": "{subject} · Term {term}",
+  "@educationSubjectTerm": {
+    "description": "Subject and term (\"Mathematics · Term 1\").",
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      },
+      "term": {
+        "type": "int"
+      }
+    }
+  },
+  "educationTermProgress": "{done} of {total} · {percent}%",
+  "@educationTermProgress": {
+    "description": "Lessons done in a term (\"9 of 12 · 75%\").",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "educationNextLesson": "Next: {title}",
+  "@educationNextLesson": {
+    "description": "Button to the subject's next lesson.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "educationShareLesson": "Share this lesson",
+  "@educationShareLesson": {
+    "description": "Share button on lesson completed."
+  },
+  "educationUndoCompletion": "Undo completion",
+  "@educationUndoCompletion": {
+    "description": "Undo a lesson completion."
+  },
+  "educationActiveDays": "Active days",
+  "@educationActiveDays": {
+    "description": "Parent overview stat label."
+  },
+  "educationAllCount": "All ({count})",
+  "@educationAllCount": {
+    "description": "Search type chip for every result.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "educationAskAsQuestion": "Ask as a question",
+  "@educationAskAsQuestion": {
+    "description": "Comment composer toggle that marks a comment as a question for the teacher."
+  },
+  "educationBlocked": "Your comment contains words that aren’t allowed. Edit it and try again.",
+  "@educationBlocked": {
+    "description": "Shown when a comment is blocked by the language filter."
+  },
+  "educationChildNoSubjectsTitle": "No subjects yet",
+  "@educationChildNoSubjectsTitle": {
+    "description": "Parent overview title when the child has not chosen subjects."
+  },
+  "educationChildNoSubjects": "{name} hasn’t chosen subjects yet. Progress shows here once they do.",
+  "@educationChildNoSubjects": {
+    "description": "Parent overview message when the child has no subjects.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "educationClearAll": "Clear all",
+  "@educationClearAll": {
+    "description": "Clears every search filter."
+  },
+  "educationCommentFilter": "{filter, select, questions{Questions ({count})} answered{Answered ({count})} mine{Mine ({count})} other{All ({count})}}",
+  "@educationCommentFilter": {
+    "description": "Comment list filter chips with counts.",
+    "placeholders": {
+      "filter": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "educationCommentGone": "Comment not found",
+  "@educationCommentGone": {
+    "description": "Replies screen title when the comment was deleted."
+  },
+  "educationCommentGoneMessage": "This comment may have been deleted.",
+  "@educationCommentGoneMessage": {
+    "description": "Replies screen message when the comment was deleted."
+  },
+  "educationCommentOptions": "Comment options",
+  "@educationCommentOptions": {
+    "description": "Comment options sheet title."
+  },
+  "educationCommentsEmptyTitle": "No questions yet",
+  "@educationCommentsEmptyTitle": {
+    "description": "Lesson comments empty state title."
+  },
+  "educationCommentsEmptyMessage": "Be the first to ask or share a thought.",
+  "@educationCommentsEmptyMessage": {
+    "description": "Comments or replies empty state message."
+  },
+  "educationCommentsOffTitle": "Comments are off",
+  "@educationCommentsOffTitle": {
+    "description": "Shown when the teacher turned comments off for a lesson."
+  },
+  "educationDeleteComment": "Delete comment",
+  "@educationDeleteComment": {
+    "description": "Deletes the caller's own comment."
+  },
+  "educationDeleteCommentTitle": "Delete this comment?",
+  "@educationDeleteCommentTitle": {
+    "description": "Delete comment confirmation title."
+  },
+  "educationDeleteCommentMessage": "It will be removed for everyone. This can’t be undone.",
+  "@educationDeleteCommentMessage": {
+    "description": "Delete comment confirmation message."
+  },
+  "educationKeepComment": "Keep comment",
+  "@educationKeepComment": {
+    "description": "Cancels deleting a comment."
+  },
+  "educationExamTimePlace": "{time} · {place}",
+  "@educationExamTimePlace": {
+    "description": "Exam row: times and room.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "educationExamTimetable": "Exam timetable",
+  "@educationExamTimetable": {
+    "description": "Exam timetable screen title."
+  },
+  "educationExamsTbc": "Some times are still to be confirmed by the school.",
+  "@educationExamsTbc": {
+    "description": "Exam timetable notice when sittings are unconfirmed."
+  },
+  "educationTimeTbc": "Time to be confirmed",
+  "@educationTimeTbc": {
+    "description": "Exam row when only the date is known."
+  },
+  "educationFilterSubject": "Subject",
+  "@educationFilterSubject": {
+    "description": "Filter sheet group."
+  },
+  "educationFilterSubjectType": "Subject type",
+  "@educationFilterSubjectType": {
+    "description": "Filter sheet group."
+  },
+  "educationFilterTerm": "Term",
+  "@educationFilterTerm": {
+    "description": "Filter sheet group."
+  },
+  "educationFilterContentType": "Content type",
+  "@educationFilterContentType": {
+    "description": "Filter sheet group."
+  },
+  "educationFilterStatus": "Status",
+  "@educationFilterStatus": {
+    "description": "Filter sheet group."
+  },
+  "educationFiltersApplied": "{count, plural, =1{1 filter applied} other{{count} filters applied}}",
+  "@educationFiltersApplied": {
+    "description": "Search results row when filters are on.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "educationKindCount": "{kind, select, video{Videos ({count})} audio{Audio ({count})} images{Images ({count})} article{Articles ({count})} document{Docs ({count})} other{Lessons ({count})}}",
+  "@educationKindCount": {
+    "description": "Search type chip with its result count.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "educationLastActive": "{grade} · Active {when}",
+  "@educationLastActive": {
+    "description": "Parent overview child row meta.",
+    "placeholders": {
+      "grade": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "educationLessonStatus": "{status, select, notStarted{Not started} inProgress{In progress} completed{Completed} other{Any}}",
+  "@educationLessonStatus": {
+    "description": "Lesson status filter.",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "educationLessonsOf": "{done} of {total} lessons",
+  "@educationLessonsOf": {
+    "description": "Subject progress row.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "educationNextExam": "Next exam",
+  "@educationNextExam": {
+    "description": "Exam timetable section."
+  },
+  "educationNoExamsTitle": "Nothing scheduled",
+  "@educationNoExamsTitle": {
+    "description": "Exam timetable empty title."
+  },
+  "educationNoExamsMessage": "No Term {term} exams are scheduled yet.",
+  "@educationNoExamsMessage": {
+    "description": "Exam timetable empty message.",
+    "placeholders": {
+      "term": {
+        "type": "int"
+      }
+    }
+  },
+  "educationNoResultsTitle": "No lessons found",
+  "@educationNoResultsTitle": {
+    "description": "Search empty state title."
+  },
+  "educationNoResultsMessage": "Nothing matches “{query}”. Try another word or clear the filters.",
+  "@educationNoResultsMessage": {
+    "description": "Search empty state message.",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "educationOverallProgress": "Overall progress",
+  "@educationOverallProgress": {
+    "description": "Parent overview stat label."
+  },
+  "educationReadOnly": "You’re viewing your child’s progress. Only they can open lessons.",
+  "@educationReadOnly": {
+    "description": "Parent overview read-only notice."
+  },
+  "educationRecentSearches": "Recent searches",
+  "@educationRecentSearches": {
+    "description": "Search screen section."
+  },
+  "educationRemoveSearch": "Remove from recent searches",
+  "@educationRemoveSearch": {
+    "description": "Removes a recent search."
+  },
+  "educationRepliesTitle": "Replies",
+  "@educationRepliesTitle": {
+    "description": "Replies screen title."
+  },
+  "educationRepliesEmptyTitle": "No replies yet",
+  "@educationRepliesEmptyTitle": {
+    "description": "Replies empty state title."
+  },
+  "educationReplyHint": "Write a reply…",
+  "@educationReplyHint": {
+    "description": "Reply composer hint."
+  },
+  "educationReportComment": "Report comment",
+  "@educationReportComment": {
+    "description": "Reports someone else's comment."
+  },
+  "educationReset": "Reset",
+  "@educationReset": {
+    "description": "Clears the filter sheet."
+  },
+  "educationSearchScope": "{all, select, true{Search my grade} other{Search all grades}}",
+  "@educationSearchScope": {
+    "description": "Switches between searching the student's grade and all grades.",
+    "placeholders": {
+      "all": {
+        "type": "String"
+      }
+    }
+  },
+  "educationSearchTitle": "Search",
+  "@educationSearchTitle": {
+    "description": "Search screen title."
+  },
+  "educationSearchingAll": "Searching all grades",
+  "@educationSearchingAll": {
+    "description": "Search scope line."
+  },
+  "educationSearchingGrade": "Searching {grade} subjects",
+  "@educationSearchingGrade": {
+    "description": "Search scope line.",
+    "placeholders": {
+      "grade": {
+        "type": "String"
+      }
+    }
+  },
+  "educationShowLessons": "{count, plural, =0{No lessons} =1{Show 1 lesson} other{Show {count} lessons}}",
+  "@educationShowLessons": {
+    "description": "Filter sheet apply button.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "educationSubjectProgress": "Subject progress",
+  "@educationSubjectProgress": {
+    "description": "Parent overview section."
+  },
+  "educationSubjectType": "{core, select, true{Core} other{Elective}}",
+  "@educationSubjectType": {
+    "description": "Subject type filter chip.",
+    "placeholders": {
+      "core": {
+        "type": "String"
+      }
+    }
+  },
+  "educationSuggestedSearches": "Suggested",
+  "@educationSuggestedSearches": {
+    "description": "Search screen section of suggested searches."
+  },
+  "educationSwitch": "Switch",
+  "@educationSwitch": {
+    "description": "Switches to another child."
+  },
+  "educationSwitchChild": "Switch child",
+  "@educationSwitchChild": {
+    "description": "Switch child sheet title."
+  },
+  "educationTermExams": "Term {term} exams",
+  "@educationTermExams": {
+    "description": "Exam timetable term chip.",
+    "placeholders": {
+      "term": {
+        "type": "int"
+      }
+    }
+  },
+  "educationTimeThisWeek": "Time this week",
+  "@educationTimeThisWeek": {
+    "description": "Parent overview stat label."
+  },
+  "educationVsLastWeek": "{minutes, plural, =0{Same as last week} other{{minutes}m vs last week}}",
+  "@educationVsLastWeek": {
+    "description": "Parent overview: change in minutes vs last week.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "educationLessonsDoneLabel": "Lessons completed",
+  "@educationLessonsDoneLabel": {
+    "description": "Parent overview stat label."
   }
 }

@@ -4,7 +4,7 @@ import 'package:jc_connect_app/src/core/network/api.dart';
 import 'package:jc_connect_app/src/core/utils/show_toast.dart';
 import 'package:jc_connect_app/src/features/events/data/events_repository.dart';
 import 'package:jc_connect_app/src/features/events/presentation/event_format.dart';
-import 'package:jc_connect_app/src/features/events/presentation/widgets/event_sheet.dart';
+import 'package:jc_connect_app/src/core/widgets/jc_confirm_sheet.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Likes or unlikes [comment]: [apply] gets the optimistic row, then the
@@ -41,9 +41,9 @@ Future<bool> deleteComment(
   required api.Comment comment,
 }) async {
   final l10n = context.l10n;
-  final keep = await EventSheet.show(
+  final keep = await JcConfirmSheet.show(
     context,
-    EventSheet(
+    JcConfirmSheet(
       title: l10n.eventCommentDeleteTitle,
       primary: l10n.commonCancel,
       secondary: l10n.eventCommentDelete,

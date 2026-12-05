@@ -2,8 +2,8 @@ import 'package:jc_connect_app/src/core/theme/jc_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A member's photo, or their initials on a tint picked from their name.
-class PersonAvatar extends StatelessWidget {
-  const PersonAvatar({
+class JcAvatar extends StatelessWidget {
+  const JcAvatar({
     super.key,
     required this.first,
     required this.last,

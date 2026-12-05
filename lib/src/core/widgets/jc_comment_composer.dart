@@ -2,16 +2,17 @@ import 'package:jc_connect_app/l10n/l10n.dart';
 import 'package:jc_connect_app/src/core/theme/jc_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// "Add a comment…" with a send button (2.5): 1–500 characters, Send
+/// "Add a comment…" with a send button (events 2.5, lesson comments 6.x): 1–500 characters, Send
 /// disabled while empty or [sending]. [replyingTo] shows above the field
 /// with a way to drop it ([onCancelReply]).
-class CommentComposer extends StatefulWidget {
-  const CommentComposer({
+class JcCommentComposer extends StatefulWidget {
+  const JcCommentComposer({
     super.key,
     required this.onSend,
     this.sending = false,
     this.replyingTo,
     this.onCancelReply,
+    this.hint,
   });
 
   /// Returns whether the comment was posted (the field clears then).
@@ -20,13 +21,16 @@ class CommentComposer extends StatefulWidget {
   final String? replyingTo;
   final VoidCallback? onCancelReply;
 
+  /// Defaults to "Add a comment…".
+  final String? hint;
+
   static const maxLength = 500;
 
   @override
-  State<CommentComposer> createState() => _CommentComposerState();
+  State<JcCommentComposer> createState() => _JcCommentComposerState();
 }
 
-class _CommentComposerState extends State<CommentComposer> {
+class _JcCommentComposerState extends State<JcCommentComposer> {
   final _field = TextEditingController();
 
   @override
@@ -82,10 +86,10 @@ class _CommentComposerState extends State<CommentComposer> {
                 controller: _field,
                 minLines: 1,
                 maxLines: 4,
-                maxLength: CommentComposer.maxLength,
+                maxLength: JcCommentComposer.maxLength,
                 textCapitalization: TextCapitalization.sentences,
                 decoration: InputDecoration(
-                  hintText: l10n.eventDetailAddComment,
+                  hintText: widget.hint ?? l10n.eventDetailAddComment,
                   counterText: '',
                   isDense: true,
                   filled: true,

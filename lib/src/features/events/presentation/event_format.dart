@@ -54,17 +54,6 @@ String eventOrganizer(api.Ref? department, api.MemberRef? member) =>
 
 String personName(String first, String last) => '$first $last'.trim();
 
-/// "Just now", "5m ago", "2h ago", "3d ago", then the date.
-String timeAgo(BuildContext context, DateTime at, {DateTime? now}) {
-  final l10n = context.l10n;
-  final age = (now ?? DateTime.now()).difference(at);
-  if (age.inMinutes < 1) return l10n.eventDetailJustNow;
-  if (age.inHours < 1) return l10n.eventTimeAgoMinutes(age.inMinutes);
-  if (age.inDays < 1) return l10n.eventTimeAgoHours(age.inHours);
-  if (age.inDays < 7) return l10n.eventTimeAgoDays(age.inDays);
-  return eventShortDate(context, at);
-}
-
 /// Copy for an RSVP, reaction or comment call that failed (`error.code`).
 String eventErrorMessage(BuildContext context, ApiException error) {
   final l10n = context.l10n;

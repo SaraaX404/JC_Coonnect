@@ -2,6 +2,9 @@
 
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../../education/models/category_enum.dart';
+import 'ref.dart';
+
 part 'subject.freezed.dart';
 part 'subject.g.dart';
 
@@ -18,6 +21,26 @@ class const Subject({
 
   @JsonKey(required: true, disallowNullValue: true) required final String code,
 
+  /// * `core` - Core
+  /// * `elective` - Elective
+  @JsonKey(
+    required: true,
+    disallowNullValue: true,
+    fromJson: Subject._read_category,
+    toJson: Subject._write_category,
+  )
+  required final CategoryEnum category,
+
+  @JsonKey(required: true, disallowNullValue: true)
+  required final String description,
+
+  @JsonKey(name: "exam_board", required: true, disallowNullValue: true)
+  required final String examBoard,
+
+  /// Grades that offer the subject.
+  @JsonKey(required: true, disallowNullValue: true)
+  required final List<Ref> grades,
+
   @JsonKey(
     name: "archived_at",
     required: true,
@@ -33,11 +56,23 @@ class const Subject({
   )
   final Map<String, Object?> additionalProperties = const {},
 }) with _$Subject {
-  static const _knownKeys = <String>{"id", "name", "code", "archived_at"};
+  static const _knownKeys = <String>{
+    "id",
+    "name",
+    "code",
+    "category",
+    "description",
+    "exam_board",
+    "grades",
+    "archived_at",
+  };
 
   factory Subject.fromJson(Map<String, Object?> json) =>
       _$SubjectFromJson(json);
 
+  static CategoryEnum _read_category(Object? value) =>
+      CategoryEnum.fromJson(value);
+  static Object? _write_category(CategoryEnum value) => value.toJson();
   static DateTime? _read_archivedAt(Object? value) =>
       value == null ? null : DateTime.parse(value as String).toUtc();
   static Object? _write_archivedAt(DateTime? value) =>

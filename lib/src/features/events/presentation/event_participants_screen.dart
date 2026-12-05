@@ -11,10 +11,10 @@ import 'package:jc_connect_app/src/core/widgets/jc_scaffold.dart';
 import 'package:jc_connect_app/src/features/events/data/events_repository.dart';
 import 'package:jc_connect_app/src/features/events/presentation/event_format.dart';
 import 'package:jc_connect_app/src/features/events/presentation/rsvp_flow.dart';
-import 'package:jc_connect_app/src/features/events/presentation/widgets/event_chip.dart';
+import 'package:jc_connect_app/src/core/widgets/jc_chip.dart';
 import 'package:jc_connect_app/src/features/events/presentation/widgets/event_skeleton.dart';
-import 'package:jc_connect_app/src/features/events/presentation/widgets/event_state_message.dart';
-import 'package:jc_connect_app/src/features/events/presentation/widgets/person_avatar.dart';
+import 'package:jc_connect_app/src/core/widgets/jc_state_message.dart';
+import 'package:jc_connect_app/src/core/widgets/jc_avatar.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Figma "4 · Participants": who's going, searchable and filtered by member
@@ -177,7 +177,7 @@ class _EventParticipantsScreenState
               padding: const EdgeInsets.symmetric(horizontal: 12),
               children: [
                 for (final type in [null, ..._types]) ...[
-                  EventChip(
+                  JcChip(
                     label: _chipLabel(l10n, type, total),
                     selected: _type == type,
                     onTap: () => _filter(type),
@@ -207,7 +207,7 @@ class _EventParticipantsScreenState
 
   Widget _body(AppLocalizations l10n, api.Participant? me, int total) {
     if (_list.error != null && _list.items.isEmpty) {
-      return EventStateMessage(
+      return JcStateMessage(
         icon: Icons.wifi_off_rounded,
         title: l10n.systemServerErrorTitle,
         message: _list.error!.message(l10n),
@@ -220,12 +220,12 @@ class _EventParticipantsScreenState
     if (_list.items.isEmpty && me == null) {
       return SingleChildScrollView(
         child: filtered
-            ? EventStateMessage(
+            ? JcStateMessage(
                 icon: Icons.person_search_outlined,
                 title: l10n.eventParticipantsNoResults,
                 message: '',
               )
-            : EventStateMessage(
+            : JcStateMessage(
                 icon: Icons.group_outlined,
                 title: l10n.eventParticipantsEmptyTitle,
                 message: l10n.eventParticipantsEmptyMessage,
@@ -349,7 +349,7 @@ class _ParticipantRow extends StatelessWidget {
     ),
     child: Row(
       children: [
-        PersonAvatar(
+        JcAvatar(
           first: person.firstName,
           last: person.lastName,
           url: person.avatarUrl,

@@ -9,10 +9,26 @@ part of 'patched_subject_input_request.dart';
 PatchedSubjectInputRequest _$PatchedSubjectInputRequestFromJson(
   Map<String, dynamic> json,
 ) {
-  $checkKeys(json, disallowNullValues: const ['name', 'code']);
+  $checkKeys(
+    json,
+    disallowNullValues: const [
+      'name',
+      'code',
+      'category',
+      'description',
+      'exam_board',
+      'grade_ids',
+    ],
+  );
   return PatchedSubjectInputRequest(
     name: json['name'] as String?,
     code: json['code'] as String?,
+    category: PatchedSubjectInputRequest._read_category(json['category']),
+    description: json['description'] as String?,
+    examBoard: json['exam_board'] as String?,
+    gradeIds: (json['grade_ids'] as List<dynamic>?)
+        ?.map((e) => e as String)
+        .toList(),
     additionalProperties:
         PatchedSubjectInputRequest._extras(json, 'additionalProperties') == null
         ? const {}
@@ -24,4 +40,11 @@ PatchedSubjectInputRequest _$PatchedSubjectInputRequestFromJson(
 
 Map<String, dynamic> _$PatchedSubjectInputRequestToJson(
   PatchedSubjectInputRequest instance,
-) => <String, dynamic>{'name': ?instance.name, 'code': ?instance.code};
+) => <String, dynamic>{
+  'name': ?instance.name,
+  'code': ?instance.code,
+  'category': ?PatchedSubjectInputRequest._write_category(instance.category),
+  'description': ?instance.description,
+  'exam_board': ?instance.examBoard,
+  'grade_ids': ?instance.gradeIds,
+};

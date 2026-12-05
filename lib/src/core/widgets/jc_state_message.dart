@@ -3,8 +3,8 @@ import 'package:material_ui/material_ui.dart';
 
 /// The centred empty / no results / error states (1.4, 1.9, 2.7, 4.4): an
 /// icon in a soft circle, a title, a message and an optional action.
-class EventStateMessage extends StatelessWidget {
-  const EventStateMessage({
+class JcStateMessage extends StatelessWidget {
+  const JcStateMessage({
     super.key,
     required this.icon,
     required this.title,
