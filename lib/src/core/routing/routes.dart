@@ -28,7 +28,25 @@ abstract final class Routes {
   static String eventComments(String id) => '/events/$id/comments';
 
   static const education = '/education';
-  static const lesson = '/education/lesson';
+  static const educationChooseSubjects = '/education/choose-subjects';
+  static const educationMySubjects = '/education/my-subjects';
+  static const educationSearch = '/education/search';
+  static const educationSearchFilters = '/education/search?filters=1';
+  static String educationExams([String? studentId]) => studentId == null
+      ? '/education/exams'
+      : '/education/exams?student=$studentId';
+  static String educationSubject(String id, {int? term}) => term == null
+      ? '/education/subjects/$id'
+      : '/education/subjects/$id?term=$term';
+  static String educationChild(String id) => '/education/children/$id';
+  static String lesson(String id) => '/education/lessons/$id';
+  static String lessonPart(String id, int index) =>
+      '/education/lessons/$id/parts/$index';
+  static String lessonCompleted(String id) =>
+      '/education/lessons/$id/completed';
+  static String lessonComments(String id) => '/education/lessons/$id/comments';
+  static String lessonReplies(String id, String commentId) =>
+      '/education/lessons/$id/comments/$commentId';
 
   static const calendar = '/calendar';
 }

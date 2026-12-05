@@ -619,7 +619,7 @@ abstract class AppLocalizations {
   /// Education screen: view timetable.
   ///
   /// In en, this message translates to:
-  /// **'View timetable ›'**
+  /// **'View timetable'**
   String get educationViewTimetable;
 
   /// Event list card: rsvp.
@@ -2967,6 +2967,1354 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{date} · {venue}'**
   String donationEventLine(String date, String venue);
+
+  /// A lesson part's content type.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, video{Video} audio{Audio} images{Images} article{Article} document{Document} other{Lesson}}'**
+  String educationKind(String kind);
+
+  /// How long a lesson part is: minutes, or images or pages.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, article{{count} min read} images{{count} images} document{{count} pages} other{{count} min}}'**
+  String educationLength(String kind, int count);
+
+  /// Lesson row meta: type and length ("Video · 11 min").
+  ///
+  /// In en, this message translates to:
+  /// **'{kind} · {length}'**
+  String educationMeta(String kind, String length);
+
+  /// When and where an exam is ("Wed, Dec 9 · 9:00 – 11:00 AM · Ashenheim Hall").
+  ///
+  /// In en, this message translates to:
+  /// **'{day} · {times} · {place}'**
+  String educationExamWhen(String day, String times, String place);
+
+  /// Exam countdown for an exam today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get educationExamToday;
+
+  /// Exam countdown in days.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Tomorrow} other{In {count} days}}'**
+  String educationExamInDays(int count);
+
+  /// Exam countdown in weeks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{In 1 week} other{In {count} weeks}}'**
+  String educationExamInWeeks(int count);
+
+  /// Time spent learning ("4h 20m").
+  ///
+  /// In en, this message translates to:
+  /// **'{hours, plural, =0{{minutes}m} other{{hours}h {minutes}m}}'**
+  String educationMinutes(int hours, int minutes);
+
+  /// Subject card meta ("Core · 12 lessons").
+  ///
+  /// In en, this message translates to:
+  /// **'{category, select, core{Core} other{Elective}} · {count, plural, =1{1 lesson} other{{count} lessons}}'**
+  String educationSubjectMeta(String category, int count);
+
+  /// Lessons done in a subject ("8 of 12 done").
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done'**
+  String educationDoneOf(int done, int total);
+
+  /// Exam badge.
+  ///
+  /// In en, this message translates to:
+  /// **'Term {term} exam'**
+  String educationTermExam(int term);
+
+  /// Parent Education heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Whose progress do you want to see?'**
+  String get educationParentTitle;
+
+  /// Parent Education intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a child to view their learning progress, usage and exam timetable.'**
+  String get educationParentMessage;
+
+  /// Footnote under the parent's children.
+  ///
+  /// In en, this message translates to:
+  /// **'Don’t see your child? Contact the school office.'**
+  String get educationParentMissingChild;
+
+  /// Grade sheet title.
+  ///
+  /// In en, this message translates to:
+  /// **'Grade & subjects'**
+  String get educationGradeSheetTitle;
+
+  /// Grade sheet notice when the profile grade is shown.
+  ///
+  /// In en, this message translates to:
+  /// **'We picked {grade} from your school profile and added the subjects you chose. You can look at another grade any time.'**
+  String educationGradeAutoNotice(String grade);
+
+  /// Grade sheet warning when another grade is picked.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re choosing a different grade from your profile ({grade}). Your progress is saved separately for each grade.'**
+  String educationGradeCustomNotice(String grade);
+
+  /// Grade sheet subjects heading.
+  ///
+  /// In en, this message translates to:
+  /// **'{level, select, sixth{Subjects in {grade} (Sixth form)} other{Subjects in {grade}}}'**
+  String educationSubjectsInGrade(String grade, String level);
+
+  /// Grade sheet row for core subjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Core · mandatory'**
+  String get educationCoreMandatory;
+
+  /// Grade sheet row for the student's chosen subjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Your subjects · {count}'**
+  String educationYourSubjectsCount(int count);
+
+  /// Grade sheet row when looking at another grade.
+  ///
+  /// In en, this message translates to:
+  /// **'Your subjects · selected by you'**
+  String get educationYourSubjectsSelected;
+
+  /// Grade sheet row detail when looking at another grade.
+  ///
+  /// In en, this message translates to:
+  /// **'The subjects you selected when you first opened Education.'**
+  String get educationYourSubjectsSelectedMessage;
+
+  /// Filter button tooltip and filter sheet title.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get educationFilters;
+
+  /// First visit card title.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your subjects'**
+  String get educationChooseTitle;
+
+  /// First visit card message.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us which subjects you’re learning this year and we’ll show you the right lessons.'**
+  String get educationChooseMessage;
+
+  /// First visit card button and subject picker title.
+  ///
+  /// In en, this message translates to:
+  /// **'Select subjects'**
+  String get educationSelectSubjects;
+
+  /// Locked future term title.
+  ///
+  /// In en, this message translates to:
+  /// **'Term {term} hasn’t started yet'**
+  String educationTermNotStarted(int term);
+
+  /// Locked future term message.
+  ///
+  /// In en, this message translates to:
+  /// **'{term, plural, =1{Lessons open on {date}.} =2{Lessons open on {date}. In the meantime you can revise Term 1.} other{Lessons open on {date}. In the meantime you can revise Term 1 and Term 2.}}'**
+  String educationTermNotStartedMessage(String date, int term);
+
+  /// Button to the previous term.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Term {term}'**
+  String educationGoToTerm(int term);
+
+  /// Education load error title.
+  ///
+  /// In en, this message translates to:
+  /// **'Can’t load lessons'**
+  String get educationLoadErrorTitle;
+
+  /// Education load error message.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again. Lessons you opened before are still available offline.'**
+  String get educationLoadErrorMessage;
+
+  /// Toast after resetting the grade to the profile's.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to {grade}. Showing lessons from your profile.'**
+  String educationBackToGrade(String grade);
+
+  /// Undo action on toasts.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get educationUndo;
+
+  /// Toast after saving subjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Subjects updated. Your lessons now match your {count} subjects.'**
+  String educationSubjectsUpdated(int count);
+
+  /// Continue learning row meta.
+  ///
+  /// In en, this message translates to:
+  /// **'{subject} · {kind} · {length}'**
+  String educationContinueMeta(String subject, String kind, String length);
+
+  /// My subjects section action.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 subject} other{{count} subjects}}'**
+  String educationSubjectCount(int count);
+
+  /// Settings row: how many subjects.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 subject} other{{count} subjects}}'**
+  String educationSubjectCountPlain(int count);
+
+  /// Section title for lessons schoolmates shared.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared with me'**
+  String get educationSharedWithMe;
+
+  /// Shared lesson row meta.
+  ///
+  /// In en, this message translates to:
+  /// **'{subject} · {kind} · Shared by {name}'**
+  String educationSharedMeta(String subject, String kind, String name);
+
+  /// Settings grade row when the student has no class.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enrolled in a grade yet'**
+  String get educationNoGrade;
+
+  /// Settings grade row detail.
+  ///
+  /// In en, this message translates to:
+  /// **'{source, select, profile{{grade} · from your profile} other{{grade} · your choice}}'**
+  String educationGradeDetail(String grade, String source);
+
+  /// Toast when saving subjects fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save subjects. Check your connection and try again.'**
+  String get educationSaveSubjectsError;
+
+  /// Retry action on toasts.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get educationRetry;
+
+  /// Subject picker banner with the student's grade.
+  ///
+  /// In en, this message translates to:
+  /// **'{grade} · from your profile'**
+  String educationGradeFromProfile(String grade);
+
+  /// Subject picker heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Which subjects are you learning now?'**
+  String get educationPickerTitle;
+
+  /// Subject picker intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Select your current subjects. You’ll see lessons for these only.'**
+  String get educationPickerMessage;
+
+  /// My subjects notice before any change.
+  ///
+  /// In en, this message translates to:
+  /// **'Removing a subject hides its lessons. Your progress is kept if you add it back.'**
+  String get educationPickerRemoveWarning;
+
+  /// My subjects notice summarising unsaved changes.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, both{You added {added} and removed {removed}. {removed} lessons will be hidden; your progress is kept.} added{You added {added}.} other{You removed {removed}. {removed} lessons will be hidden; your progress is kept.}}'**
+  String educationPickerChanges(String kind, String added, String removed);
+
+  /// Subject picker search hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search subjects'**
+  String get educationSearchSubjects;
+
+  /// Clears a search field.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get educationClearSearch;
+
+  /// Subject list heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Subjects'**
+  String get educationSubjectsHeading;
+
+  /// Subject picker counter.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{None selected} other{{count} selected}}'**
+  String educationSelectedCount(int count);
+
+  /// My subjects counter with unsaved changes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} selected · {changes, plural, =1{1 change} other{{changes} changes}}'**
+  String educationSelectedChanges(int count, int changes);
+
+  /// Subject picker footnote (first time).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Select at least 1 subject} =1{1 subject selected} other{{count} subjects selected}}'**
+  String educationPickerFootnote(int count);
+
+  /// My subjects footnote.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No changes yet} =1{1 change not saved} other{{count} changes not saved}}'**
+  String educationPickerChangesFootnote(int count);
+
+  /// Subject category under its name.
+  ///
+  /// In en, this message translates to:
+  /// **'{category, select, core{Core subject} other{Elective}}'**
+  String educationCategory(String category);
+
+  /// Subjects saved title.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re all set!'**
+  String get educationSavedTitle;
+
+  /// Subjects saved message.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {count} subjects are saved. You can now open their lessons.'**
+  String educationSavedMessage(int count);
+
+  /// Subjects saved button.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to my lessons'**
+  String get educationGoToLessons;
+
+  /// Confirm subjects sheet title.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your subjects'**
+  String get educationConfirmTitle;
+
+  /// Confirm subjects sheet message.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re learning these {count} subjects in {grade}.'**
+  String educationConfirmMessage(int count, String grade);
+
+  /// Confirm subjects sheet note.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change your subjects later from Education.'**
+  String get educationConfirmNote;
+
+  /// Confirm subjects button.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm subjects'**
+  String get educationConfirm;
+
+  /// Button label while saving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get educationSaving;
+
+  /// Closes a confirm sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back'**
+  String get educationGoBack;
+
+  /// Subject page tabs.
+  ///
+  /// In en, this message translates to:
+  /// **'{tab, select, about{About} exams{Exams} other{Lessons}}'**
+  String educationSubjectTab(String tab);
+
+  /// Subject header meta ("Mr. Williams · Grade 10 · Core").
+  ///
+  /// In en, this message translates to:
+  /// **'{teacher} · {grade} · {category, select, core{Core} other{Elective}}'**
+  String educationSubjectHeaderMeta(
+    String teacher,
+    String grade,
+    String category,
+  );
+
+  /// Lessons completed in a subject or term.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} lessons completed'**
+  String educationLessonsCompleted(int done, int total);
+
+  /// Filter chip showing everything.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get educationAll;
+
+  /// Lesson type filter chip.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, video{Videos} audio{Audio} images{Images} article{Articles} document{Docs} other{Lessons}}'**
+  String educationKindPlural(String kind);
+
+  /// Term heading while filtered by type ("Term 1 · 4 Video").
+  ///
+  /// In en, this message translates to:
+  /// **'Term {term} · {count} {kind}'**
+  String educationTermKindCount(int term, int count, String kind);
+
+  /// Future term heading detail.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 lesson} other{{count} lessons}} · opens {date}'**
+  String educationTermOpens(int count, String date);
+
+  /// Locked term notice on the subject page.
+  ///
+  /// In en, this message translates to:
+  /// **'Term {term} starts on {date}. Lessons will unlock automatically.'**
+  String educationTermLocked(int term, String date);
+
+  /// Time left in a started lesson.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} min left'**
+  String educationMinutesLeft(int count);
+
+  /// Subject About tab category tag.
+  ///
+  /// In en, this message translates to:
+  /// **'{category, select, core{Core · mandatory} other{Elective}}'**
+  String educationCategoryTag(String category);
+
+  /// Grades a subject is taught in ("Grade 7–Grade 11").
+  ///
+  /// In en, this message translates to:
+  /// **'{first}–{last}'**
+  String educationGradeRange(String first, String last);
+
+  /// Subject About tab heading.
+  ///
+  /// In en, this message translates to:
+  /// **'About this subject'**
+  String get educationAboutSubject;
+
+  /// Subject About tab without a description.
+  ///
+  /// In en, this message translates to:
+  /// **'The school hasn’t added a description yet.'**
+  String get educationNoDescription;
+
+  /// Subject exams list when empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No exams scheduled yet.'**
+  String get educationNoExams;
+
+  /// Subject exam row ("Dec 9 · 9:00 AM").
+  ///
+  /// In en, this message translates to:
+  /// **'{date} · {time}'**
+  String educationExamDateTime(String date, String time);
+
+  /// Subject exam row before the time is set.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} · dates to be confirmed'**
+  String educationExamUnconfirmed(String date);
+
+  /// Subject page when the subject isn't offered.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject not found'**
+  String get educationSubjectMissing;
+
+  /// Subject page when the subject isn't offered.
+  ///
+  /// In en, this message translates to:
+  /// **'It may have been removed from your grade.'**
+  String get educationSubjectMissingMessage;
+
+  /// Subject without lessons.
+  ///
+  /// In en, this message translates to:
+  /// **'No lessons yet'**
+  String get educationNoLessonsTitle;
+
+  /// Subject without lessons message.
+  ///
+  /// In en, this message translates to:
+  /// **'{teacher} hasn’t added Term {term} lessons. We’ll notify you when they’re ready.'**
+  String educationNoLessonsMessage(String teacher, int term);
+
+  /// Ask to be told when lessons are added.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify me'**
+  String get educationNotifyMe;
+
+  /// Toast after Notify me.
+  ///
+  /// In en, this message translates to:
+  /// **'We’ll let you know when lessons are added.'**
+  String get educationNotifyMeDone;
+
+  /// Report sheet intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what’s wrong. The school reviews every report.'**
+  String get educationReportMessage;
+
+  /// Report reasons.
+  ///
+  /// In en, this message translates to:
+  /// **'{reason, select, spam{Spam} offensive{Inappropriate or offensive} bullying{Bullying or harassment} playback{Video or audio won’t play} wrong{Wrong or outdated content} other{Something else}}'**
+  String educationReportReason(String reason);
+
+  /// Report sheet button.
+  ///
+  /// In en, this message translates to:
+  /// **'Send report'**
+  String get educationReportSend;
+
+  /// Lesson option to report it.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a problem'**
+  String get educationReportProblem;
+
+  /// Toast after reporting.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks. The school will look into it.'**
+  String get educationReported;
+
+  /// Share sheet title and option.
+  ///
+  /// In en, this message translates to:
+  /// **'Share with schoolmates'**
+  String get educationShareTitle;
+
+  /// Share sheet search hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search students at Jamaica College'**
+  String get educationShareSearch;
+
+  /// A student's grade and class ("Grade 10 · 10B").
+  ///
+  /// In en, this message translates to:
+  /// **'{grade} · {className}'**
+  String educationGradeClass(String grade, String className);
+
+  /// Share sheet note field.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a note (optional)'**
+  String get educationShareNote;
+
+  /// Share sheet button.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Share} =1{Share with 1 student} other{Share with {count} students}}'**
+  String educationShareButton(int count);
+
+  /// Toast after sharing.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Shared with 1 schoolmate.} other{Shared with {count} schoolmates.}}'**
+  String educationShared(int count);
+
+  /// Toast after saving or unsaving a lesson.
+  ///
+  /// In en, this message translates to:
+  /// **'{saved, select, true{Saved for later.} other{Removed from saved.}}'**
+  String educationSavedToggle(String saved);
+
+  /// Lesson option to save it.
+  ///
+  /// In en, this message translates to:
+  /// **'{saved, select, true{Remove from saved} other{Save for later}}'**
+  String educationSaveForLater(String saved);
+
+  /// Lesson option to revisit it.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as not completed'**
+  String get educationMarkNotCompleted;
+
+  /// The current user's name on their own comment.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get educationYou;
+
+  /// Comment being posted.
+  ///
+  /// In en, this message translates to:
+  /// **'Posting…'**
+  String get educationPosting;
+
+  /// Comment options button.
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get educationMoreOptions;
+
+  /// Tag on an answered question.
+  ///
+  /// In en, this message translates to:
+  /// **'Answered by teacher'**
+  String get educationAnsweredByTeacher;
+
+  /// Tag on a question.
+  ///
+  /// In en, this message translates to:
+  /// **'Question'**
+  String get educationQuestion;
+
+  /// Badge next to a teacher's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher'**
+  String get educationTeacher;
+
+  /// Comment failed to post.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t post. Check your connection.'**
+  String get educationPostFailed;
+
+  /// Like button label for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'Like'**
+  String get educationLike;
+
+  /// Reply to a comment.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get educationReply;
+
+  /// Answers to a question.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{0 answers} =1{1 answer} other{{count} answers}}'**
+  String educationAnswerCount(int count);
+
+  /// Replies to a comment.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 reply} other{{count} replies}}'**
+  String educationReplyCount(int count);
+
+  /// Lesson page when the lesson can't be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson not found'**
+  String get educationLessonMissing;
+
+  /// Lesson continue button.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue · Part {part} of {total}'**
+  String educationContinuePart(int part, int total);
+
+  /// Lesson badge with its part count.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 part} other{{count} parts}}'**
+  String educationPartCount(int count);
+
+  /// Lesson or part completed badge.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get educationCompleted;
+
+  /// Lesson author and update date.
+  ///
+  /// In en, this message translates to:
+  /// **'{teacher} · Updated {date}'**
+  String educationLessonByline(String teacher, String date);
+
+  /// Lesson progress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} parts'**
+  String educationPartsDone(int done, int total);
+
+  /// Completed lesson progress note.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed automatically · {date}'**
+  String educationCompletedOn(String date);
+
+  /// Images part meta while started.
+  ///
+  /// In en, this message translates to:
+  /// **'Images · {viewed} of {total} viewed'**
+  String educationImagesViewed(int viewed, int total);
+
+  /// Save button once the lesson is saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get educationSaved;
+
+  /// Lesson questions section and comments screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions & comments'**
+  String get educationQuestionsTitle;
+
+  /// See all comments.
+  ///
+  /// In en, this message translates to:
+  /// **'See all {count}'**
+  String educationSeeAllCount(int count);
+
+  /// Notice when a teacher turned comments off.
+  ///
+  /// In en, this message translates to:
+  /// **'Comments are turned off for this lesson.'**
+  String get educationCommentsOff;
+
+  /// Lesson comment composer hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a question or add a comment…'**
+  String get educationAskHint;
+
+  /// Video part error.
+  ///
+  /// In en, this message translates to:
+  /// **'Can’t play this video'**
+  String get educationCantPlay;
+
+  /// Play button.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get educationPlay;
+
+  /// Pause button.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get educationPause;
+
+  /// Playback speed button ("1.0x").
+  ///
+  /// In en, this message translates to:
+  /// **'{speed}x'**
+  String educationSpeed(String speed);
+
+  /// Audio skip back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back 15 seconds'**
+  String get educationBack15;
+
+  /// Audio skip forward.
+  ///
+  /// In en, this message translates to:
+  /// **'Forward 15 seconds'**
+  String get educationForward15;
+
+  /// Document previous page.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous page'**
+  String get educationPreviousPage;
+
+  /// Document next page.
+  ///
+  /// In en, this message translates to:
+  /// **'Next page'**
+  String get educationNextPage;
+
+  /// Document page counter.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {total}'**
+  String educationPageOf(int page, int total);
+
+  /// Resume sheet title.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up where you left off?'**
+  String get educationResumeTitle;
+
+  /// Resume sheet detail.
+  ///
+  /// In en, this message translates to:
+  /// **'You stopped at {at} of {length}'**
+  String educationStoppedAt(String at, String length);
+
+  /// Resume button.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume from {at}'**
+  String educationResumeFrom(String at);
+
+  /// Restart a part from the beginning.
+  ///
+  /// In en, this message translates to:
+  /// **'Start over'**
+  String get educationStartOver;
+
+  /// Toast when a part completes automatically.
+  ///
+  /// In en, this message translates to:
+  /// **'Part completed. {kind, select, video{Video watched} audio{Audio listened to} images{Images viewed} article{Article read} other{Document read}} — {done} of {total} parts done.'**
+  String educationPartCompleted(String kind, int done, int total);
+
+  /// Lesson part screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'Part {part} of {total}'**
+  String educationPartOf(int part, int total);
+
+  /// Part author and length ("Mr. Williams · 11 min").
+  ///
+  /// In en, this message translates to:
+  /// **'{teacher} · {length}'**
+  String educationByline(String teacher, String length);
+
+  /// Article reading progress.
+  ///
+  /// In en, this message translates to:
+  /// **'{length} · {percent}% read'**
+  String educationReadPercent(String length, int percent);
+
+  /// Notice when a part's media can't load.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re offline. Parts you opened before are still available; new media needs a connection.'**
+  String get educationOfflineNotice;
+
+  /// How a part completes and how far the student is.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, video{Auto-completes at 90% · {percent}% watched} audio{Auto-completes at 90% · {percent}% listened} images{Auto-completes after all {total} images · {seen} of {total} viewed} other{Auto-completes on the last page · {seen} of {total} viewed}}'**
+  String educationAutoCompletes(String kind, int percent, int seen, int total);
+
+  /// Transcript heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Transcript'**
+  String get educationTranscript;
+
+  /// Button to the next part after one completes.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue to Part {part}'**
+  String educationContinueToPart(int part);
+
+  /// Heading above the next part.
+  ///
+  /// In en, this message translates to:
+  /// **'Up next'**
+  String get educationUpNext;
+
+  /// Next part meta ("Part 2 · Article · 5 min read").
+  ///
+  /// In en, this message translates to:
+  /// **'Part {part} · {meta}'**
+  String educationPartMeta(int part, String meta);
+
+  /// Article text size button.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get educationTextSize;
+
+  /// Article callout heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Key idea'**
+  String get educationKeyIdea;
+
+  /// Article steps heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Step by step'**
+  String get educationStepByStep;
+
+  /// A numbered article step.
+  ///
+  /// In en, this message translates to:
+  /// **'{number}. {text}'**
+  String educationStep(int number, String text);
+
+  /// Lesson completed screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson completed'**
+  String get educationLessonCompletedTitle;
+
+  /// Lesson completed heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson completed!'**
+  String get educationLessonCompleted;
+
+  /// Lesson completed message.
+  ///
+  /// In en, this message translates to:
+  /// **'You finished all {count} parts of “{title}”.'**
+  String educationLessonCompletedMessage(int count, String title);
+
+  /// A done/total stat ("5 / 5").
+  ///
+  /// In en, this message translates to:
+  /// **'{done} / {total}'**
+  String educationOutOf(int done, int total);
+
+  /// Lesson completed stat caption.
+  ///
+  /// In en, this message translates to:
+  /// **'Parts done'**
+  String get educationPartsDoneLabel;
+
+  /// Minutes stat ("34 min").
+  ///
+  /// In en, this message translates to:
+  /// **'{count} min'**
+  String educationMinutesShort(int count);
+
+  /// Lesson completed stat caption.
+  ///
+  /// In en, this message translates to:
+  /// **'Time spent'**
+  String get educationTimeSpent;
+
+  /// Subject and term ("Mathematics · Term 1").
+  ///
+  /// In en, this message translates to:
+  /// **'{subject} · Term {term}'**
+  String educationSubjectTerm(String subject, int term);
+
+  /// Lessons done in a term ("9 of 12 · 75%").
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} · {percent}%'**
+  String educationTermProgress(int done, int total, int percent);
+
+  /// Button to the subject's next lesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {title}'**
+  String educationNextLesson(String title);
+
+  /// Share button on lesson completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Share this lesson'**
+  String get educationShareLesson;
+
+  /// Undo a lesson completion.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo completion'**
+  String get educationUndoCompletion;
+
+  /// Parent overview stat label.
+  ///
+  /// In en, this message translates to:
+  /// **'Active days'**
+  String get educationActiveDays;
+
+  /// Search type chip for every result.
+  ///
+  /// In en, this message translates to:
+  /// **'All ({count})'**
+  String educationAllCount(int count);
+
+  /// Comment composer toggle that marks a comment as a question for the teacher.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask as a question'**
+  String get educationAskAsQuestion;
+
+  /// Shown when a comment is blocked by the language filter.
+  ///
+  /// In en, this message translates to:
+  /// **'Your comment contains words that aren’t allowed. Edit it and try again.'**
+  String get educationBlocked;
+
+  /// Parent overview title when the child has not chosen subjects.
+  ///
+  /// In en, this message translates to:
+  /// **'No subjects yet'**
+  String get educationChildNoSubjectsTitle;
+
+  /// Parent overview message when the child has no subjects.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} hasn’t chosen subjects yet. Progress shows here once they do.'**
+  String educationChildNoSubjects(String name);
+
+  /// Clears every search filter.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all'**
+  String get educationClearAll;
+
+  /// Comment list filter chips with counts.
+  ///
+  /// In en, this message translates to:
+  /// **'{filter, select, questions{Questions ({count})} answered{Answered ({count})} mine{Mine ({count})} other{All ({count})}}'**
+  String educationCommentFilter(String filter, int count);
+
+  /// Replies screen title when the comment was deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment not found'**
+  String get educationCommentGone;
+
+  /// Replies screen message when the comment was deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'This comment may have been deleted.'**
+  String get educationCommentGoneMessage;
+
+  /// Comment options sheet title.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment options'**
+  String get educationCommentOptions;
+
+  /// Lesson comments empty state title.
+  ///
+  /// In en, this message translates to:
+  /// **'No questions yet'**
+  String get educationCommentsEmptyTitle;
+
+  /// Comments or replies empty state message.
+  ///
+  /// In en, this message translates to:
+  /// **'Be the first to ask or share a thought.'**
+  String get educationCommentsEmptyMessage;
+
+  /// Shown when the teacher turned comments off for a lesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Comments are off'**
+  String get educationCommentsOffTitle;
+
+  /// Deletes the caller's own comment.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete comment'**
+  String get educationDeleteComment;
+
+  /// Delete comment confirmation title.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this comment?'**
+  String get educationDeleteCommentTitle;
+
+  /// Delete comment confirmation message.
+  ///
+  /// In en, this message translates to:
+  /// **'It will be removed for everyone. This can’t be undone.'**
+  String get educationDeleteCommentMessage;
+
+  /// Cancels deleting a comment.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep comment'**
+  String get educationKeepComment;
+
+  /// Exam row: times and room.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} · {place}'**
+  String educationExamTimePlace(String time, String place);
+
+  /// Exam timetable screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam timetable'**
+  String get educationExamTimetable;
+
+  /// Exam timetable notice when sittings are unconfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Some times are still to be confirmed by the school.'**
+  String get educationExamsTbc;
+
+  /// Exam row when only the date is known.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to be confirmed'**
+  String get educationTimeTbc;
+
+  /// Filter sheet group.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject'**
+  String get educationFilterSubject;
+
+  /// Filter sheet group.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject type'**
+  String get educationFilterSubjectType;
+
+  /// Filter sheet group.
+  ///
+  /// In en, this message translates to:
+  /// **'Term'**
+  String get educationFilterTerm;
+
+  /// Filter sheet group.
+  ///
+  /// In en, this message translates to:
+  /// **'Content type'**
+  String get educationFilterContentType;
+
+  /// Filter sheet group.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get educationFilterStatus;
+
+  /// Search results row when filters are on.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 filter applied} other{{count} filters applied}}'**
+  String educationFiltersApplied(int count);
+
+  /// Search type chip with its result count.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, video{Videos ({count})} audio{Audio ({count})} images{Images ({count})} article{Articles ({count})} document{Docs ({count})} other{Lessons ({count})}}'**
+  String educationKindCount(String kind, int count);
+
+  /// Parent overview child row meta.
+  ///
+  /// In en, this message translates to:
+  /// **'{grade} · Active {when}'**
+  String educationLastActive(String grade, String when);
+
+  /// Lesson status filter.
+  ///
+  /// In en, this message translates to:
+  /// **'{status, select, notStarted{Not started} inProgress{In progress} completed{Completed} other{Any}}'**
+  String educationLessonStatus(String status);
+
+  /// Subject progress row.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} lessons'**
+  String educationLessonsOf(int done, int total);
+
+  /// Exam timetable section.
+  ///
+  /// In en, this message translates to:
+  /// **'Next exam'**
+  String get educationNextExam;
+
+  /// Exam timetable empty title.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing scheduled'**
+  String get educationNoExamsTitle;
+
+  /// Exam timetable empty message.
+  ///
+  /// In en, this message translates to:
+  /// **'No Term {term} exams are scheduled yet.'**
+  String educationNoExamsMessage(int term);
+
+  /// Search empty state title.
+  ///
+  /// In en, this message translates to:
+  /// **'No lessons found'**
+  String get educationNoResultsTitle;
+
+  /// Search empty state message.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches “{query}”. Try another word or clear the filters.'**
+  String educationNoResultsMessage(String query);
+
+  /// Parent overview stat label.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall progress'**
+  String get educationOverallProgress;
+
+  /// Parent overview read-only notice.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re viewing your child’s progress. Only they can open lessons.'**
+  String get educationReadOnly;
+
+  /// Search screen section.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent searches'**
+  String get educationRecentSearches;
+
+  /// Removes a recent search.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from recent searches'**
+  String get educationRemoveSearch;
+
+  /// Replies screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'Replies'**
+  String get educationRepliesTitle;
+
+  /// Replies empty state title.
+  ///
+  /// In en, this message translates to:
+  /// **'No replies yet'**
+  String get educationRepliesEmptyTitle;
+
+  /// Reply composer hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a reply…'**
+  String get educationReplyHint;
+
+  /// Reports someone else's comment.
+  ///
+  /// In en, this message translates to:
+  /// **'Report comment'**
+  String get educationReportComment;
+
+  /// Clears the filter sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get educationReset;
+
+  /// Switches between searching the student's grade and all grades.
+  ///
+  /// In en, this message translates to:
+  /// **'{all, select, true{Search my grade} other{Search all grades}}'**
+  String educationSearchScope(String all);
+
+  /// Search screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get educationSearchTitle;
+
+  /// Search scope line.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching all grades'**
+  String get educationSearchingAll;
+
+  /// Search scope line.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching {grade} subjects'**
+  String educationSearchingGrade(String grade);
+
+  /// Filter sheet apply button.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No lessons} =1{Show 1 lesson} other{Show {count} lessons}}'**
+  String educationShowLessons(int count);
+
+  /// Parent overview section.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject progress'**
+  String get educationSubjectProgress;
+
+  /// Subject type filter chip.
+  ///
+  /// In en, this message translates to:
+  /// **'{core, select, true{Core} other{Elective}}'**
+  String educationSubjectType(String core);
+
+  /// Search screen section of suggested searches.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested'**
+  String get educationSuggestedSearches;
+
+  /// Switches to another child.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch'**
+  String get educationSwitch;
+
+  /// Switch child sheet title.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch child'**
+  String get educationSwitchChild;
+
+  /// Exam timetable term chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Term {term} exams'**
+  String educationTermExams(int term);
+
+  /// Parent overview stat label.
+  ///
+  /// In en, this message translates to:
+  /// **'Time this week'**
+  String get educationTimeThisWeek;
+
+  /// Parent overview: change in minutes vs last week.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, =0{Same as last week} other{{minutes}m vs last week}}'**
+  String educationVsLastWeek(int minutes);
+
+  /// Parent overview stat label.
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons completed'**
+  String get educationLessonsDoneLabel;
 }
 
 class _AppLocalizationsDelegate

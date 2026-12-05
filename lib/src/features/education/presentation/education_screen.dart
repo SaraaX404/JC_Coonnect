@@ -1,421 +1,396 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:jc_connect_app/src/core/routing/routes.dart';
+import 'package:jc_api/jc_api.dart' as api;
 import 'package:jc_connect_app/l10n/l10n.dart';
-import 'package:jc_connect_app/src/features/education/data/mock_education.dart';
+import 'package:jc_connect_app/src/core/network/api.dart';
+import 'package:jc_connect_app/src/core/routing/routes.dart';
 import 'package:jc_connect_app/src/core/theme/jc_colors.dart';
-import 'package:jc_connect_app/src/core/theme/jc_text_styles.dart';
+import 'package:jc_connect_app/src/core/utils/show_toast.dart';
 import 'package:jc_connect_app/src/core/widgets/jc_bottom_nav.dart';
-import 'package:jc_connect_app/src/core/widgets/jc_panel.dart';
+import 'package:jc_connect_app/src/core/widgets/jc_chip.dart';
 import 'package:jc_connect_app/src/core/widgets/jc_scaffold.dart';
+import 'package:jc_connect_app/src/core/widgets/jc_skeleton_box.dart';
+import 'package:jc_connect_app/src/core/widgets/jc_state_message.dart';
+import 'package:jc_connect_app/src/features/education/data/education_repository.dart';
+import 'package:jc_connect_app/src/features/education/domain/exam.dart';
+import 'package:jc_connect_app/src/features/education/domain/lesson.dart';
+import 'package:jc_connect_app/src/features/education/domain/shared_lesson.dart';
+import 'package:jc_connect_app/src/features/education/presentation/education_format.dart';
+import 'package:jc_connect_app/src/features/education/presentation/widgets/choose_child_view.dart';
+import 'package:jc_connect_app/src/features/education/presentation/widgets/education_search_bar.dart';
 import 'package:jc_connect_app/src/features/education/presentation/widgets/education_section_header.dart';
+import 'package:jc_connect_app/src/features/education/presentation/widgets/exam_card.dart';
+import 'package:jc_connect_app/src/features/education/presentation/widgets/first_visit_card.dart';
+import 'package:jc_connect_app/src/features/education/presentation/widgets/grade_sheet.dart';
+import 'package:jc_connect_app/src/features/education/presentation/widgets/lesson_row.dart';
+import 'package:jc_connect_app/src/features/education/presentation/widgets/settings_card.dart';
+import 'package:jc_connect_app/src/features/education/presentation/widgets/subject_card.dart';
+import 'package:jc_connect_app/src/features/education/presentation/widgets/term_closed_card.dart';
 import 'package:material_ui/material_ui.dart';
 
-class EducationScreen extends StatefulWidget {
+/// Education home (1.x, 2.3, 8.1, 8.7, 10.3). A guardian sees their
+/// children instead (parent 1.1).
+class EducationScreen extends ConsumerStatefulWidget {
   const EducationScreen({super.key});
 
   @override
-  State<EducationScreen> createState() => _EducationScreenState();
+  ConsumerState<EducationScreen> createState() => _EducationScreenState();
 }
 
-class _EducationScreenState extends State<EducationScreen> {
-  int term = 1;
-  String query = '';
+class _EducationScreenState extends ConsumerState<EducationScreen> {
+  List<api.Child> _children = const [];
+  api.MyEducation? _data;
+  List<Lesson> _lessons = const [];
+  List<Exam> _exams = const [];
+  List<SharedLesson> _shared = const [];
+  ApiException? _error;
+  bool _loading = true;
+  int? _term;
+
+  /// The grade the student chose to look at; null shows their own.
+  String? _viewGradeId;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_load());
+  }
+
+  Future<void> _load() async {
+    final repo = ref.read(educationRepositoryProvider);
+    try {
+      final children = await repo.children();
+      if (children.isNotEmpty) {
+        if (mounted) {
+          setState(() {
+            _children = children;
+            _loading = false;
+          });
+        }
+        return;
+      }
+      final data = await repo.education();
+      final lessons = await repo.lessons();
+      final exams = await repo.exams();
+      final shared = await repo.sharedWithMe();
+      if (!mounted) return;
+      setState(() {
+        _data = data;
+        _lessons = lessons;
+        _exams = exams;
+        _shared = shared;
+        _term ??= currentTerm(data.terms, DateTime.now());
+        _error = null;
+        _loading = false;
+      });
+    } on ApiException catch (e) {
+      if (mounted) {
+        setState(() {
+          _error = e;
+          _loading = false;
+        });
+      }
+    }
+  }
+
+  Future<void> _retry() async {
+    setState(() => _loading = true);
+    await _load();
+  }
+
+  /// Opens [location] and refreshes on return (progress may have moved).
+  Future<void> _open(String location) async {
+    await context.push(location);
+    if (mounted) await _load();
+  }
+
+  Future<void> _changeGrade() async {
+    final data = _data!;
+    final own = data.grade?.id;
+    final before = _viewGradeId;
+    final picked = await GradeSheet.show(context, data, before ?? own!);
+    if (picked == null || !mounted) return;
+    setState(() => _viewGradeId = picked == own ? null : picked);
+    if (picked == own && before != null) {
+      showToast(
+        context,
+        context.l10n.educationBackToGrade(data.grade!.name),
+        kind: ToastKind.info,
+        action: context.l10n.educationUndo,
+        onAction: () => setState(() => _viewGradeId = before),
+      );
+    }
+  }
+
+  Future<void> _editSubjects() async {
+    final previous = _data!.selectedSubjectIds;
+    final changed = await context.push<bool>(Routes.educationMySubjects);
+    if (!mounted) return;
+    await _load();
+    if (changed != true || !mounted) return;
+    showToast(
+      context,
+      context.l10n.educationSubjectsUpdated(_data!.selectedSubjectIds.length),
+      action: context.l10n.educationUndo,
+      onAction: () async {
+        await ref.read(educationRepositoryProvider).saveSubjects(previous);
+        await _load();
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) => JcScaffold(
     title: context.l10n.educationTitle,
+    background: const ColoredBox(color: JcColors.canvas),
     child: Column(
       children: [
-        Expanded(
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(12, 0, 12, 20),
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: TextField(
-                      onChanged: (value) => setState(() => query = value),
-                      decoration: InputDecoration(
-                        hintText: context.l10n.educationSearchHint,
-                        prefixIcon: const Icon(Icons.search, size: 18),
-                        contentPadding: EdgeInsets.zero,
-                        filled: true,
-                        fillColor: Colors.white,
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: JcColors.border),
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  IconButton(
-                    onPressed: () {},
-                    icon: const Icon(Icons.tune),
-                    style: IconButton.styleFrom(
-                      backgroundColor: Colors.white,
-                      side: const BorderSide(color: JcColors.border),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              Row(
-                children: List.generate(
-                  3,
-                  (i) => Padding(
-                    padding: const EdgeInsets.only(right: 8),
-                    child: _EducationChip(
-                      label: context.l10n.educationTerm(i + 1),
-                      selected: term == i + 1,
-                      onTap: () => setState(() => term = i + 1),
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 14),
-              EducationSectionHeader(context.l10n.educationContinueLearning),
-              const SizedBox(height: 8),
-              _EducationLessonCard(
-                title: mockLessonTitle,
-                meta: mockContinueLessonMeta,
-                percent: '45%',
-                onTap: () => context.push(Routes.lesson),
-              ),
-              const SizedBox(height: 14),
-              EducationSectionHeader(
-                context.l10n.educationMySubjectsTerm(term),
-                action: mockSubjectsLink,
-              ),
-              const SizedBox(height: 8),
-              GridView.count(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                crossAxisCount: 2,
-                mainAxisSpacing: 10,
-                crossAxisSpacing: 10,
-                childAspectRatio: 1.08,
-                children: const [
-                  _EducationSubjectCard(
-                    title: mockSubjectMathematics,
-                    type: mockSubjectMathematicsMeta,
-                    completion: mockSubjectMathematicsProgress,
-                    percent: 70,
-                    icon: Icons.calculate_outlined,
-                    tint: JcColors.tintBlue,
-                  ),
-                  _EducationSubjectCard(
-                    title: mockSubjectEnglish,
-                    type: mockSubjectEnglishMeta,
-                    completion: mockSubjectEnglishProgress,
-                    percent: 40,
-                    icon: Icons.menu_book_outlined,
-                    tint: JcColors.softYellow,
-                  ),
-                  _EducationSubjectCard(
-                    title: mockSubjectIt,
-                    type: mockSubjectItMeta,
-                    completion: mockSubjectItProgress,
-                    percent: 0,
-                    icon: Icons.desktop_windows_outlined,
-                    tint: Color(0xFFE8FBEA),
-                  ),
-                  _EducationSubjectCard(
-                    title: mockSubjectChemistry,
-                    type: mockSubjectChemistryMeta,
-                    completion: mockSubjectChemistryProgress,
-                    percent: 100,
-                    icon: Icons.science_outlined,
-                    tint: Color(0xFFFFEEF0),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 14),
-              EducationSectionHeader(
-                context.l10n.educationExams,
-                action: context.l10n.educationViewTimetable,
-              ),
-              const SizedBox(height: 8),
-              JcPanel(
-                child: Row(
-                  children: [
-                    Container(
-                      width: 46,
-                      height: 54,
-                      decoration: BoxDecoration(
-                        color: JcColors.tintBlue,
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: const Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            mockExamMonth,
-                            style: TextStyle(
-                              fontSize: 10,
-                              color: JcColors.primary,
-                            ),
-                          ),
-                          Text(
-                            '9',
-                            style: TextStyle(
-                              fontSize: 21,
-                              color: JcColors.titleBlue,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    const Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            mockExamTitle,
-                            style: TextStyle(
-                              fontSize: 11,
-                              color: Color(0xFF87540C),
-                            ),
-                          ),
-                          SizedBox(height: 4),
-                          Text(
-                            mockSubjectMathematics,
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                          Text(
-                            mockExamWhen,
-                            style: TextStyle(
-                              fontSize: 11,
-                              color: JcColors.muted,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const Icon(Icons.chevron_right, color: JcColors.muted),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 14),
-              EducationSectionHeader(context.l10n.educationSettings),
-              const SizedBox(height: 8),
-              JcPanel(
-                child: Column(
-                  children: [
-                    _EducationSettingRow(
-                      icon: Icons.school_outlined,
-                      title: context.l10n.educationGradeSetting,
-                      detail: mockGradeSettingValue,
-                      action: context.l10n.educationChange,
-                    ),
-                    const Divider(height: 16),
-                    _EducationSettingRow(
-                      icon: Icons.menu_book_outlined,
-                      title: context.l10n.educationMySubjects,
-                      detail: mockMySubjectsCount,
-                      action: context.l10n.commonEdit,
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
+        Expanded(child: _body()),
         const JcBottomNav(),
       ],
     ),
   );
-}
 
-class _EducationChip extends StatelessWidget {
-  const _EducationChip({
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-  @override
-  Widget build(BuildContext context) => InkWell(
-    onTap: onTap,
-    borderRadius: BorderRadius.circular(24),
-    child: Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-      decoration: BoxDecoration(
-        color: selected ? JcColors.softBlue : Colors.white,
-        border: Border.all(
-          color: selected ? JcColors.primary : JcColors.border,
-        ),
-        borderRadius: BorderRadius.circular(24),
-      ),
-      child: Text(
-        selected ? '✓  $label' : label,
-        style: TextStyle(
-          fontSize: 12,
-          color: selected ? JcColors.primary : JcColors.text,
-        ),
-      ),
-    ),
-  );
-}
+  Widget _body() {
+    final l10n = context.l10n;
+    if (_loading) return const _Skeleton();
+    if (_error != null) {
+      return JcStateMessage(
+        icon: Icons.wifi_off,
+        title: l10n.educationLoadErrorTitle,
+        message: l10n.educationLoadErrorMessage,
+        action: l10n.systemTryAgain,
+        actionIcon: Icons.refresh,
+        onAction: _retry,
+      );
+    }
+    if (_children.isNotEmpty) return ChooseChildView(children: _children);
+    final data = _data!;
+    if (data.selectedSubjectIds.isEmpty) {
+      return FirstVisitCard(
+        onSelect: () => _open(Routes.educationChooseSubjects),
+      );
+    }
+    return _home(data);
+  }
 
-class _EducationLessonCard extends StatelessWidget {
-  const _EducationLessonCard({
-    required this.title,
-    required this.meta,
-    required this.percent,
-    required this.onTap,
-  });
-  final String title, meta, percent;
-  final VoidCallback onTap;
-  @override
-  Widget build(BuildContext context) => InkWell(
-    onTap: onTap,
-    borderRadius: BorderRadius.circular(12),
-    child: JcPanel(
-      child: Row(
-        children: [
-          Container(
-            width: 36,
-            height: 36,
-            decoration: BoxDecoration(
-              color: JcColors.tintBlue,
-              borderRadius: BorderRadius.circular(8),
+  Widget _home(api.MyEducation data) {
+    final l10n = context.l10n;
+    final now = DateTime.now();
+    final term = _term!;
+    final termInfo = data.terms.where((t) => t.termNumber == term).firstOrNull;
+    final ownGradeId = data.grade?.id;
+    final gradeId = _viewGradeId ?? ownGradeId;
+    final grade = data.grades.where((g) => g.id == gradeId).firstOrNull;
+    final selected = data.selectedSubjectIds.toSet();
+    final subjects = data.subjects
+        .where(
+          (s) =>
+              gradeId == null ||
+              s.gradeIds.contains(gradeId) &&
+                  (selected.contains(s.id) ||
+                      _viewGradeId != null &&
+                          s.category == api.CategoryEnum.core),
+        )
+        .toList();
+    final codes = {for (final s in subjects) s.code};
+    final termLessons = _lessons
+        .where((l) => l.term == term && codes.contains(l.subjectCode))
+        .toList();
+    final continuing = termLessons.where((l) => l.started).firstOrNull;
+    final nextExam = _exams
+        .where((e) => codes.contains(e.subjectCode) && e.endsAt.isAfter(now))
+        .firstOrNull;
+    final shared = [
+      for (final s in _shared)
+        if (_lessons.where((l) => l.id == s.lessonId).firstOrNull
+            case final lesson?)
+          (s, lesson),
+    ];
+    final open = termInfo == null || termOpen(termInfo, now);
+
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(12, 8, 12, 24),
+      children: [
+        EducationSearchBar(
+          onSearch: () => _open(Routes.educationSearch),
+          onFilter: () => _open(Routes.educationSearchFilters),
+        ),
+        const SizedBox(height: 12),
+        Wrap(
+          spacing: 8,
+          children: [
+            for (final t
+                in data.terms.isEmpty
+                    ? [1, 2, 3]
+                    : data.terms.map((t) => t.termNumber))
+              JcChip(
+                label: l10n.educationTerm(t),
+                selected: t == term,
+                onTap: () => setState(() => _term = t),
+              ),
+          ],
+        ),
+        const SizedBox(height: 16),
+        if (!open)
+          TermClosedCard(
+            term: term,
+            opens: termStart(termInfo)!,
+            onPrevious: term > 1
+                ? () => setState(() => _term = term - 1)
+                : null,
+          )
+        else ...[
+          if (continuing != null) ...[
+            EducationSectionHeader(l10n.educationContinueLearning),
+            const SizedBox(height: 8),
+            LessonRow(
+              kind: continuing.kind,
+              title: continuing.title,
+              meta: l10n.educationContinueMeta(
+                continuing.subject,
+                lessonKindLabel(context, continuing.kind),
+                lessonLength(context, continuing.kind, continuing.length),
+              ),
+              progress: continuing.progress,
+              onTap: () => _open(Routes.lesson(continuing.id)),
             ),
-            child: const Icon(
-              Icons.videocam_outlined,
-              color: JcColors.primary,
-              size: 20,
-            ),
+            const SizedBox(height: 16),
+          ],
+          EducationSectionHeader(
+            l10n.educationMySubjectsTerm(term),
+            action: l10n.educationSubjectCount(subjects.length),
+            onAction: _editSubjects,
           ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w500,
-                  ),
+          const SizedBox(height: 8),
+          GridView.count(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            crossAxisCount: 2,
+            mainAxisSpacing: 10,
+            crossAxisSpacing: 10,
+            childAspectRatio: .98,
+            children: [
+              for (final (i, s) in subjects.indexed)
+                _subjectCard(s, i, termLessons),
+            ],
+          ),
+          if (nextExam != null) ...[
+            const SizedBox(height: 16),
+            EducationSectionHeader(
+              l10n.educationExams,
+              action: l10n.educationViewTimetable,
+              onAction: () => _open(Routes.educationExams()),
+            ),
+            const SizedBox(height: 8),
+            ExamCard(
+              exam: nextExam,
+              onTap: () => _open(Routes.educationExams()),
+            ),
+          ],
+          if (shared.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            EducationSectionHeader(
+              l10n.educationSharedWithMe,
+              accent: JcColors.gold,
+            ),
+            const SizedBox(height: 8),
+            for (final (share, lesson) in shared) ...[
+              LessonRow(
+                kind: lesson.kind,
+                title: lesson.title,
+                meta: l10n.educationSharedMeta(
+                  lesson.subject,
+                  lessonKindLabel(context, lesson.kind),
+                  share.sharedBy,
                 ),
-                Text(meta, style: JcTextStyles.small),
-                const SizedBox(height: 4),
-                const LinearProgressIndicator(value: .45, minHeight: 4),
-              ],
-            ),
-          ),
-          const SizedBox(width: 8),
-          Text(
-            percent,
-            style: const TextStyle(fontSize: 10, color: JcColors.primary),
-          ),
+                progress: lesson.progress,
+                onTap: () => _open(Routes.lesson(lesson.id)),
+              ),
+              const SizedBox(height: 8),
+            ],
+          ],
         ],
-      ),
-    ),
-  );
+        const SizedBox(height: 16),
+        EducationSectionHeader(l10n.educationSettings),
+        const SizedBox(height: 8),
+        SettingsCard(
+          gradeDetail: grade == null
+              ? l10n.educationNoGrade
+              : l10n.educationGradeDetail(
+                  grade.name,
+                  _viewGradeId == null ? 'profile' : 'custom',
+                ),
+          subjectsDetail: l10n.educationSubjectCountPlain(selected.length),
+          onGrade: data.grades.isEmpty || ownGradeId == null
+              ? null
+              : _changeGrade,
+          onSubjects: _editSubjects,
+        ),
+      ],
+    );
+  }
+
+  Widget _subjectCard(api.EducationSubject s, int i, List<Lesson> lessons) {
+    final own = lessons.where((l) => l.subjectCode == s.code).toList();
+    final done = own.where((l) => l.done).length;
+    return SubjectCard(
+      icon: subjectIcon(s.code),
+      colors: subjectColors(i),
+      name: s.name,
+      core: s.category == api.CategoryEnum.core,
+      lessons: own.length,
+      done: done,
+      progress: own.isEmpty
+          ? 0
+          : own.fold<double>(0, (sum, l) => sum + l.progress) / own.length,
+      onTap: () => _open(Routes.educationSubject(s.id, term: _term)),
+    );
+  }
 }
 
-class _EducationSubjectCard extends StatelessWidget {
-  const _EducationSubjectCard({
-    required this.title,
-    required this.type,
-    required this.completion,
-    required this.percent,
-    required this.icon,
-    required this.tint,
-  });
-  final String title, type, completion;
-  final int percent;
-  final IconData icon;
-  final Color tint;
+/// 1.3: grey blocks for search, chips and subject cards.
+class _Skeleton extends StatelessWidget {
+  const _Skeleton();
+
   @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.all(10),
-    decoration: BoxDecoration(
-      color: Colors.white,
-      border: Border.all(color: JcColors.border),
-      borderRadius: BorderRadius.circular(12),
-    ),
+  Widget build(BuildContext context) => const Padding(
+    padding: EdgeInsets.fromLTRB(12, 8, 12, 0),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Container(
-          width: 32,
-          height: 32,
-          decoration: BoxDecoration(
-            color: tint,
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: Icon(icon, size: 18, color: JcColors.primary),
-        ),
-        const SizedBox(height: 7),
-        Text(
-          title,
-          maxLines: 2,
-          style: const TextStyle(
-            fontSize: 12,
-            height: 1.15,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-        Text(type, style: const TextStyle(fontSize: 10, color: JcColors.muted)),
-        const Spacer(),
-        LinearProgressIndicator(value: percent / 100, minHeight: 4),
-        const SizedBox(height: 5),
+        JcSkeletonBox(width: double.infinity, height: 44, radius: 12),
+        SizedBox(height: 12),
+        JcSkeletonBox(width: double.infinity, height: 32, radius: 12),
+        SizedBox(height: 12),
         Row(
           children: [
-            Expanded(
-              child: Text(
-                completion,
-                style: const TextStyle(fontSize: 9, color: JcColors.muted),
-              ),
-            ),
-            Text(
-              '$percent%',
-              style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w600),
-            ),
+            JcSkeletonBox(width: 64, height: 36, radius: 18),
+            SizedBox(width: 8),
+            JcSkeletonBox(width: 64, height: 36, radius: 18),
+            SizedBox(width: 8),
+            JcSkeletonBox(width: 64, height: 36, radius: 18),
+          ],
+        ),
+        SizedBox(height: 16),
+        Row(
+          children: [
+            Expanded(child: JcSkeletonBox(width: 0, height: 130, radius: 12)),
+            SizedBox(width: 10),
+            Expanded(child: JcSkeletonBox(width: 0, height: 130, radius: 12)),
+          ],
+        ),
+        SizedBox(height: 10),
+        Row(
+          children: [
+            Expanded(child: JcSkeletonBox(width: 0, height: 130, radius: 12)),
+            SizedBox(width: 10),
+            Expanded(child: JcSkeletonBox(width: 0, height: 130, radius: 12)),
           ],
         ),
       ],
     ),
-  );
-}
-
-class _EducationSettingRow extends StatelessWidget {
-  const _EducationSettingRow({
-    required this.icon,
-    required this.title,
-    required this.detail,
-    required this.action,
-  });
-  final IconData icon;
-  final String title, detail, action;
-  @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      Icon(icon, color: JcColors.primary, size: 20),
-      const SizedBox(width: 10),
-      Expanded(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              title,
-              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
-            ),
-            Text(detail, style: JcTextStyles.small),
-          ],
-        ),
-      ),
-      OutlinedButton(onPressed: () {}, child: Text(action)),
-    ],
   );
 }

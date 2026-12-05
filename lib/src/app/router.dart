@@ -9,7 +9,15 @@ import 'package:jc_connect_app/src/features/auth/presentation/welcome_screen.dar
 import 'package:jc_connect_app/src/features/calendar/presentation/my_calendar_screen.dart';
 import 'package:jc_connect_app/src/features/home/presentation/home_screen.dart';
 import 'package:jc_connect_app/src/features/education/presentation/education_screen.dart';
-import 'package:jc_connect_app/src/features/education/presentation/lesson_overview_screen.dart';
+import 'package:jc_connect_app/src/features/education/presentation/child_overview_screen.dart';
+import 'package:jc_connect_app/src/features/education/presentation/education_search_screen.dart';
+import 'package:jc_connect_app/src/features/education/presentation/exam_timetable_screen.dart';
+import 'package:jc_connect_app/src/features/education/presentation/lesson_comments_screen.dart';
+import 'package:jc_connect_app/src/features/education/presentation/lesson_completed_screen.dart';
+import 'package:jc_connect_app/src/features/education/presentation/lesson_part_screen.dart';
+import 'package:jc_connect_app/src/features/education/presentation/lesson_screen.dart';
+import 'package:jc_connect_app/src/features/education/presentation/subject_picker_screen.dart';
+import 'package:jc_connect_app/src/features/education/presentation/subject_screen.dart';
 import 'package:jc_connect_app/src/features/events/presentation/event_comments_screen.dart';
 import 'package:jc_connect_app/src/features/events/presentation/event_detail_screen.dart';
 import 'package:jc_connect_app/src/features/events/presentation/event_donation_screen.dart';
@@ -134,8 +142,60 @@ GoRouter createRouter({ValueNotifier<bool>? sessionExpired}) => GoRouter(
       builder: (_, _) => const EducationScreen(),
     ),
     GoRoute(
-      path: Routes.lesson,
-      builder: (_, _) => const LessonOverviewScreen(),
+      path: Routes.educationChooseSubjects,
+      builder: (_, _) => const SubjectPickerScreen(firstTime: true),
+    ),
+    GoRoute(
+      path: Routes.educationMySubjects,
+      builder: (_, _) => const SubjectPickerScreen(),
+    ),
+    GoRoute(
+      path: '/education/search',
+      builder: (_, state) => EducationSearchScreen(
+        openFilters: state.uri.queryParameters['filters'] == '1',
+      ),
+    ),
+    GoRoute(
+      path: '/education/exams',
+      builder: (_, state) =>
+          ExamTimetableScreen(studentId: state.uri.queryParameters['student']),
+    ),
+    GoRoute(
+      path: '/education/subjects/:id',
+      builder: (_, state) => SubjectScreen(
+        id: _id(state),
+        term: int.tryParse(state.uri.queryParameters['term'] ?? ''),
+      ),
+    ),
+    GoRoute(
+      path: '/education/children/:id',
+      builder: (_, state) => ChildOverviewScreen(id: _id(state)),
+    ),
+    GoRoute(
+      path: '/education/lessons/:id',
+      builder: (_, state) => LessonScreen(id: _id(state)),
+    ),
+    GoRoute(
+      path: '/education/lessons/:id/parts/:index',
+      builder: (_, state) => LessonPartScreen(
+        id: _id(state),
+        index: int.parse(state.pathParameters['index']!),
+      ),
+    ),
+    GoRoute(
+      path: '/education/lessons/:id/completed',
+      builder: (_, state) => LessonCompletedScreen(id: _id(state)),
+    ),
+    GoRoute(
+      path: '/education/lessons/:id/comments',
+      builder: (_, state) => LessonCommentsScreen(id: _id(state)),
+    ),
+    GoRoute(
+      path: '/education/lessons/:id/comments/:commentId',
+      builder: (_, state) => LessonCommentsScreen(
+        id: _id(state),
+        parentId: state.pathParameters['commentId'],
+      ),
     ),
     GoRoute(
       path: Routes.calendar,

@@ -327,7 +327,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get educationTitle => 'Education';
 
   @override
-  String get educationViewTimetable => 'View timetable ›';
+  String get educationViewTimetable => 'View timetable';
 
   @override
   String get eventCardRsvp => 'RSVP';
@@ -1760,4 +1760,1198 @@ class AppLocalizationsEn extends AppLocalizations {
   String donationEventLine(String date, String venue) {
     return '$date · $venue';
   }
+
+  @override
+  String educationKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'video': 'Video',
+        'audio': 'Audio',
+        'images': 'Images',
+        'article': 'Article',
+        'document': 'Document',
+        'other': 'Lesson',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String educationLength(String kind, int count) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'article': '$count min read',
+        'images': '$count images',
+        'document': '$count pages',
+        'other': '$count min',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String educationMeta(String kind, String length) {
+    return '$kind · $length';
+  }
+
+  @override
+  String educationExamWhen(String day, String times, String place) {
+    return '$day · $times · $place';
+  }
+
+  @override
+  String get educationExamToday => 'Today';
+
+  @override
+  String educationExamInDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'In $count days',
+      one: 'Tomorrow',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String educationExamInWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'In $count weeks',
+      one: 'In 1 week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String educationMinutes(int hours, int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '${hours}h ${minutes}m',
+      zero: '${minutes}m',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String educationSubjectMeta(String category, int count) {
+    String _temp0 = intl.Intl.selectLogic(
+      category,
+      {
+        'core': 'Core',
+        'other': 'Elective',
+      },
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lessons',
+      one: '1 lesson',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String educationDoneOf(int done, int total) {
+    return '$done of $total done';
+  }
+
+  @override
+  String educationTermExam(int term) {
+    return 'Term $term exam';
+  }
+
+  @override
+  String get educationParentTitle => 'Whose progress do you want to see?';
+
+  @override
+  String get educationParentMessage =>
+      'Select a child to view their learning progress, usage and exam timetable.';
+
+  @override
+  String get educationParentMissingChild =>
+      'Don’t see your child? Contact the school office.';
+
+  @override
+  String get educationGradeSheetTitle => 'Grade & subjects';
+
+  @override
+  String educationGradeAutoNotice(String grade) {
+    return 'We picked $grade from your school profile and added the subjects you chose. You can look at another grade any time.';
+  }
+
+  @override
+  String educationGradeCustomNotice(String grade) {
+    return 'You’re choosing a different grade from your profile ($grade). Your progress is saved separately for each grade.';
+  }
+
+  @override
+  String educationSubjectsInGrade(String grade, String level) {
+    String _temp0 = intl.Intl.selectLogic(
+      level,
+      {
+        'sixth': 'Subjects in $grade (Sixth form)',
+        'other': 'Subjects in $grade',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get educationCoreMandatory => 'Core · mandatory';
+
+  @override
+  String educationYourSubjectsCount(int count) {
+    return 'Your subjects · $count';
+  }
+
+  @override
+  String get educationYourSubjectsSelected => 'Your subjects · selected by you';
+
+  @override
+  String get educationYourSubjectsSelectedMessage =>
+      'The subjects you selected when you first opened Education.';
+
+  @override
+  String get educationFilters => 'Filters';
+
+  @override
+  String get educationChooseTitle => 'Choose your subjects';
+
+  @override
+  String get educationChooseMessage =>
+      'Tell us which subjects you’re learning this year and we’ll show you the right lessons.';
+
+  @override
+  String get educationSelectSubjects => 'Select subjects';
+
+  @override
+  String educationTermNotStarted(int term) {
+    return 'Term $term hasn’t started yet';
+  }
+
+  @override
+  String educationTermNotStartedMessage(String date, int term) {
+    String _temp0 = intl.Intl.pluralLogic(
+      term,
+      locale: localeName,
+      other:
+          'Lessons open on $date. In the meantime you can revise Term 1 and Term 2.',
+      two: 'Lessons open on $date. In the meantime you can revise Term 1.',
+      one: 'Lessons open on $date.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String educationGoToTerm(int term) {
+    return 'Go to Term $term';
+  }
+
+  @override
+  String get educationLoadErrorTitle => 'Can’t load lessons';
+
+  @override
+  String get educationLoadErrorMessage =>
+      'Check your connection and try again. Lessons you opened before are still available offline.';
+
+  @override
+  String educationBackToGrade(String grade) {
+    return 'Back to $grade. Showing lessons from your profile.';
+  }
+
+  @override
+  String get educationUndo => 'Undo';
+
+  @override
+  String educationSubjectsUpdated(int count) {
+    return 'Subjects updated. Your lessons now match your $count subjects.';
+  }
+
+  @override
+  String educationContinueMeta(String subject, String kind, String length) {
+    return '$subject · $kind · $length';
+  }
+
+  @override
+  String educationSubjectCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count subjects',
+      one: '1 subject',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String educationSubjectCountPlain(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count subjects',
+      one: '1 subject',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get educationSharedWithMe => 'Shared with me';
+
+  @override
+  String educationSharedMeta(String subject, String kind, String name) {
+    return '$subject · $kind · Shared by $name';
+  }
+
+  @override
+  String get educationNoGrade => 'Not enrolled in a grade yet';
+
+  @override
+  String educationGradeDetail(String grade, String source) {
+    String _temp0 = intl.Intl.selectLogic(
+      source,
+      {
+        'profile': '$grade · from your profile',
+        'other': '$grade · your choice',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get educationSaveSubjectsError =>
+      'Couldn’t save subjects. Check your connection and try again.';
+
+  @override
+  String get educationRetry => 'Retry';
+
+  @override
+  String educationGradeFromProfile(String grade) {
+    return '$grade · from your profile';
+  }
+
+  @override
+  String get educationPickerTitle => 'Which subjects are you learning now?';
+
+  @override
+  String get educationPickerMessage =>
+      'Select your current subjects. You’ll see lessons for these only.';
+
+  @override
+  String get educationPickerRemoveWarning =>
+      'Removing a subject hides its lessons. Your progress is kept if you add it back.';
+
+  @override
+  String educationPickerChanges(String kind, String added, String removed) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'both':
+            'You added $added and removed $removed. $removed lessons will be hidden; your progress is kept.',
+        'added': 'You added $added.',
+        'other':
+            'You removed $removed. $removed lessons will be hidden; your progress is kept.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get educationSearchSubjects => 'Search subjects';
+
+  @override
+  String get educationClearSearch => 'Clear search';
+
+  @override
+  String get educationSubjectsHeading => 'Subjects';
+
+  @override
+  String educationSelectedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count selected',
+      zero: 'None selected',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String educationSelectedChanges(int count, int changes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      changes,
+      locale: localeName,
+      other: '$changes changes',
+      one: '1 change',
+    );
+    return '$count selected · $_temp0';
+  }
+
+  @override
+  String educationPickerFootnote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count subjects selected',
+      one: '1 subject selected',
+      zero: 'Select at least 1 subject',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String educationPickerChangesFootnote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes not saved',
+      one: '1 change not saved',
+      zero: 'No changes yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String educationCategory(String category) {
+    String _temp0 = intl.Intl.selectLogic(
+      category,
+      {
+        'core': 'Core subject',
+        'other': 'Elective',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get educationSavedTitle => 'You’re all set!';
+
+  @override
+  String educationSavedMessage(int count) {
+    return 'Your $count subjects are saved. You can now open their lessons.';
+  }
+
+  @override
+  String get educationGoToLessons => 'Go to my lessons';
+
+  @override
+  String get educationConfirmTitle => 'Confirm your subjects';
+
+  @override
+  String educationConfirmMessage(int count, String grade) {
+    return 'You’re learning these $count subjects in $grade.';
+  }
+
+  @override
+  String get educationConfirmNote =>
+      'You can change your subjects later from Education.';
+
+  @override
+  String get educationConfirm => 'Confirm subjects';
+
+  @override
+  String get educationSaving => 'Saving…';
+
+  @override
+  String get educationGoBack => 'Go back';
+
+  @override
+  String educationSubjectTab(String tab) {
+    String _temp0 = intl.Intl.selectLogic(
+      tab,
+      {
+        'about': 'About',
+        'exams': 'Exams',
+        'other': 'Lessons',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String educationSubjectHeaderMeta(
+    String teacher,
+    String grade,
+    String category,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(
+      category,
+      {
+        'core': 'Core',
+        'other': 'Elective',
+      },
+    );
+    return '$teacher · $grade · $_temp0';
+  }
+
+  @override
+  String educationLessonsCompleted(int done, int total) {
+    return '$done of $total lessons completed';
+  }
+
+  @override
+  String get educationAll => 'All';
+
+  @override
+  String educationKindPlural(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'video': 'Videos',
+        'audio': 'Audio',
+        'images': 'Images',
+        'article': 'Articles',
+        'document': 'Docs',
+        'other': 'Lessons',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String educationTermKindCount(int term, int count, String kind) {
+    return 'Term $term · $count $kind';
+  }
+
+  @override
+  String educationTermOpens(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lessons',
+      one: '1 lesson',
+    );
+    return '$_temp0 · opens $date';
+  }
+
+  @override
+  String educationTermLocked(int term, String date) {
+    return 'Term $term starts on $date. Lessons will unlock automatically.';
+  }
+
+  @override
+  String educationMinutesLeft(int count) {
+    return '$count min left';
+  }
+
+  @override
+  String educationCategoryTag(String category) {
+    String _temp0 = intl.Intl.selectLogic(
+      category,
+      {
+        'core': 'Core · mandatory',
+        'other': 'Elective',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String educationGradeRange(String first, String last) {
+    return '$first–$last';
+  }
+
+  @override
+  String get educationAboutSubject => 'About this subject';
+
+  @override
+  String get educationNoDescription =>
+      'The school hasn’t added a description yet.';
+
+  @override
+  String get educationNoExams => 'No exams scheduled yet.';
+
+  @override
+  String educationExamDateTime(String date, String time) {
+    return '$date · $time';
+  }
+
+  @override
+  String educationExamUnconfirmed(String date) {
+    return '$date · dates to be confirmed';
+  }
+
+  @override
+  String get educationSubjectMissing => 'Subject not found';
+
+  @override
+  String get educationSubjectMissingMessage =>
+      'It may have been removed from your grade.';
+
+  @override
+  String get educationNoLessonsTitle => 'No lessons yet';
+
+  @override
+  String educationNoLessonsMessage(String teacher, int term) {
+    return '$teacher hasn’t added Term $term lessons. We’ll notify you when they’re ready.';
+  }
+
+  @override
+  String get educationNotifyMe => 'Notify me';
+
+  @override
+  String get educationNotifyMeDone =>
+      'We’ll let you know when lessons are added.';
+
+  @override
+  String get educationReportMessage =>
+      'Tell us what’s wrong. The school reviews every report.';
+
+  @override
+  String educationReportReason(String reason) {
+    String _temp0 = intl.Intl.selectLogic(
+      reason,
+      {
+        'spam': 'Spam',
+        'offensive': 'Inappropriate or offensive',
+        'bullying': 'Bullying or harassment',
+        'playback': 'Video or audio won’t play',
+        'wrong': 'Wrong or outdated content',
+        'other': 'Something else',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get educationReportSend => 'Send report';
+
+  @override
+  String get educationReportProblem => 'Report a problem';
+
+  @override
+  String get educationReported => 'Thanks. The school will look into it.';
+
+  @override
+  String get educationShareTitle => 'Share with schoolmates';
+
+  @override
+  String get educationShareSearch => 'Search students at Jamaica College';
+
+  @override
+  String educationGradeClass(String grade, String className) {
+    return '$grade · $className';
+  }
+
+  @override
+  String get educationShareNote => 'Add a note (optional)';
+
+  @override
+  String educationShareButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Share with $count students',
+      one: 'Share with 1 student',
+      zero: 'Share',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String educationShared(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Shared with $count schoolmates.',
+      one: 'Shared with 1 schoolmate.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String educationSavedToggle(String saved) {
+    String _temp0 = intl.Intl.selectLogic(
+      saved,
+      {
+        'true': 'Saved for later.',
+        'other': 'Removed from saved.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String educationSaveForLater(String saved) {
+    String _temp0 = intl.Intl.selectLogic(
+      saved,
+      {
+        'true': 'Remove from saved',
+        'other': 'Save for later',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get educationMarkNotCompleted => 'Mark as not completed';
+
+  @override
+  String get educationYou => 'You';
+
+  @override
+  String get educationPosting => 'Posting…';
+
+  @override
+  String get educationMoreOptions => 'More options';
+
+  @override
+  String get educationAnsweredByTeacher => 'Answered by teacher';
+
+  @override
+  String get educationQuestion => 'Question';
+
+  @override
+  String get educationTeacher => 'Teacher';
+
+  @override
+  String get educationPostFailed => 'Couldn’t post. Check your connection.';
+
+  @override
+  String get educationLike => 'Like';
+
+  @override
+  String get educationReply => 'Reply';
+
+  @override
+  String educationAnswerCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count answers',
+      one: '1 answer',
+      zero: '0 answers',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String educationReplyCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count replies',
+      one: '1 reply',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get educationLessonMissing => 'Lesson not found';
+
+  @override
+  String educationContinuePart(int part, int total) {
+    return 'Continue · Part $part of $total';
+  }
+
+  @override
+  String educationPartCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count parts',
+      one: '1 part',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get educationCompleted => 'Completed';
+
+  @override
+  String educationLessonByline(String teacher, String date) {
+    return '$teacher · Updated $date';
+  }
+
+  @override
+  String educationPartsDone(int done, int total) {
+    return '$done of $total parts';
+  }
+
+  @override
+  String educationCompletedOn(String date) {
+    return 'Completed automatically · $date';
+  }
+
+  @override
+  String educationImagesViewed(int viewed, int total) {
+    return 'Images · $viewed of $total viewed';
+  }
+
+  @override
+  String get educationSaved => 'Saved';
+
+  @override
+  String get educationQuestionsTitle => 'Questions & comments';
+
+  @override
+  String educationSeeAllCount(int count) {
+    return 'See all $count';
+  }
+
+  @override
+  String get educationCommentsOff => 'Comments are turned off for this lesson.';
+
+  @override
+  String get educationAskHint => 'Ask a question or add a comment…';
+
+  @override
+  String get educationCantPlay => 'Can’t play this video';
+
+  @override
+  String get educationPlay => 'Play';
+
+  @override
+  String get educationPause => 'Pause';
+
+  @override
+  String educationSpeed(String speed) {
+    return '${speed}x';
+  }
+
+  @override
+  String get educationBack15 => 'Back 15 seconds';
+
+  @override
+  String get educationForward15 => 'Forward 15 seconds';
+
+  @override
+  String get educationPreviousPage => 'Previous page';
+
+  @override
+  String get educationNextPage => 'Next page';
+
+  @override
+  String educationPageOf(int page, int total) {
+    return 'Page $page of $total';
+  }
+
+  @override
+  String get educationResumeTitle => 'Pick up where you left off?';
+
+  @override
+  String educationStoppedAt(String at, String length) {
+    return 'You stopped at $at of $length';
+  }
+
+  @override
+  String educationResumeFrom(String at) {
+    return 'Resume from $at';
+  }
+
+  @override
+  String get educationStartOver => 'Start over';
+
+  @override
+  String educationPartCompleted(String kind, int done, int total) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'video': 'Video watched',
+        'audio': 'Audio listened to',
+        'images': 'Images viewed',
+        'article': 'Article read',
+        'other': 'Document read',
+      },
+    );
+    return 'Part completed. $_temp0 — $done of $total parts done.';
+  }
+
+  @override
+  String educationPartOf(int part, int total) {
+    return 'Part $part of $total';
+  }
+
+  @override
+  String educationByline(String teacher, String length) {
+    return '$teacher · $length';
+  }
+
+  @override
+  String educationReadPercent(String length, int percent) {
+    return '$length · $percent% read';
+  }
+
+  @override
+  String get educationOfflineNotice =>
+      'You’re offline. Parts you opened before are still available; new media needs a connection.';
+
+  @override
+  String educationAutoCompletes(String kind, int percent, int seen, int total) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'video': 'Auto-completes at 90% · $percent% watched',
+        'audio': 'Auto-completes at 90% · $percent% listened',
+        'images':
+            'Auto-completes after all $total images · $seen of $total viewed',
+        'other': 'Auto-completes on the last page · $seen of $total viewed',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get educationTranscript => 'Transcript';
+
+  @override
+  String educationContinueToPart(int part) {
+    return 'Continue to Part $part';
+  }
+
+  @override
+  String get educationUpNext => 'Up next';
+
+  @override
+  String educationPartMeta(int part, String meta) {
+    return 'Part $part · $meta';
+  }
+
+  @override
+  String get educationTextSize => 'Text size';
+
+  @override
+  String get educationKeyIdea => 'Key idea';
+
+  @override
+  String get educationStepByStep => 'Step by step';
+
+  @override
+  String educationStep(int number, String text) {
+    return '$number. $text';
+  }
+
+  @override
+  String get educationLessonCompletedTitle => 'Lesson completed';
+
+  @override
+  String get educationLessonCompleted => 'Lesson completed!';
+
+  @override
+  String educationLessonCompletedMessage(int count, String title) {
+    return 'You finished all $count parts of “$title”.';
+  }
+
+  @override
+  String educationOutOf(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String get educationPartsDoneLabel => 'Parts done';
+
+  @override
+  String educationMinutesShort(int count) {
+    return '$count min';
+  }
+
+  @override
+  String get educationTimeSpent => 'Time spent';
+
+  @override
+  String educationSubjectTerm(String subject, int term) {
+    return '$subject · Term $term';
+  }
+
+  @override
+  String educationTermProgress(int done, int total, int percent) {
+    return '$done of $total · $percent%';
+  }
+
+  @override
+  String educationNextLesson(String title) {
+    return 'Next: $title';
+  }
+
+  @override
+  String get educationShareLesson => 'Share this lesson';
+
+  @override
+  String get educationUndoCompletion => 'Undo completion';
+
+  @override
+  String get educationActiveDays => 'Active days';
+
+  @override
+  String educationAllCount(int count) {
+    return 'All ($count)';
+  }
+
+  @override
+  String get educationAskAsQuestion => 'Ask as a question';
+
+  @override
+  String get educationBlocked =>
+      'Your comment contains words that aren’t allowed. Edit it and try again.';
+
+  @override
+  String get educationChildNoSubjectsTitle => 'No subjects yet';
+
+  @override
+  String educationChildNoSubjects(String name) {
+    return '$name hasn’t chosen subjects yet. Progress shows here once they do.';
+  }
+
+  @override
+  String get educationClearAll => 'Clear all';
+
+  @override
+  String educationCommentFilter(String filter, int count) {
+    String _temp0 = intl.Intl.selectLogic(
+      filter,
+      {
+        'questions': 'Questions ($count)',
+        'answered': 'Answered ($count)',
+        'mine': 'Mine ($count)',
+        'other': 'All ($count)',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get educationCommentGone => 'Comment not found';
+
+  @override
+  String get educationCommentGoneMessage =>
+      'This comment may have been deleted.';
+
+  @override
+  String get educationCommentOptions => 'Comment options';
+
+  @override
+  String get educationCommentsEmptyTitle => 'No questions yet';
+
+  @override
+  String get educationCommentsEmptyMessage =>
+      'Be the first to ask or share a thought.';
+
+  @override
+  String get educationCommentsOffTitle => 'Comments are off';
+
+  @override
+  String get educationDeleteComment => 'Delete comment';
+
+  @override
+  String get educationDeleteCommentTitle => 'Delete this comment?';
+
+  @override
+  String get educationDeleteCommentMessage =>
+      'It will be removed for everyone. This can’t be undone.';
+
+  @override
+  String get educationKeepComment => 'Keep comment';
+
+  @override
+  String educationExamTimePlace(String time, String place) {
+    return '$time · $place';
+  }
+
+  @override
+  String get educationExamTimetable => 'Exam timetable';
+
+  @override
+  String get educationExamsTbc =>
+      'Some times are still to be confirmed by the school.';
+
+  @override
+  String get educationTimeTbc => 'Time to be confirmed';
+
+  @override
+  String get educationFilterSubject => 'Subject';
+
+  @override
+  String get educationFilterSubjectType => 'Subject type';
+
+  @override
+  String get educationFilterTerm => 'Term';
+
+  @override
+  String get educationFilterContentType => 'Content type';
+
+  @override
+  String get educationFilterStatus => 'Status';
+
+  @override
+  String educationFiltersApplied(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count filters applied',
+      one: '1 filter applied',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String educationKindCount(String kind, int count) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'video': 'Videos ($count)',
+        'audio': 'Audio ($count)',
+        'images': 'Images ($count)',
+        'article': 'Articles ($count)',
+        'document': 'Docs ($count)',
+        'other': 'Lessons ($count)',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String educationLastActive(String grade, String when) {
+    return '$grade · Active $when';
+  }
+
+  @override
+  String educationLessonStatus(String status) {
+    String _temp0 = intl.Intl.selectLogic(
+      status,
+      {
+        'notStarted': 'Not started',
+        'inProgress': 'In progress',
+        'completed': 'Completed',
+        'other': 'Any',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String educationLessonsOf(int done, int total) {
+    return '$done of $total lessons';
+  }
+
+  @override
+  String get educationNextExam => 'Next exam';
+
+  @override
+  String get educationNoExamsTitle => 'Nothing scheduled';
+
+  @override
+  String educationNoExamsMessage(int term) {
+    return 'No Term $term exams are scheduled yet.';
+  }
+
+  @override
+  String get educationNoResultsTitle => 'No lessons found';
+
+  @override
+  String educationNoResultsMessage(String query) {
+    return 'Nothing matches “$query”. Try another word or clear the filters.';
+  }
+
+  @override
+  String get educationOverallProgress => 'Overall progress';
+
+  @override
+  String get educationReadOnly =>
+      'You’re viewing your child’s progress. Only they can open lessons.';
+
+  @override
+  String get educationRecentSearches => 'Recent searches';
+
+  @override
+  String get educationRemoveSearch => 'Remove from recent searches';
+
+  @override
+  String get educationRepliesTitle => 'Replies';
+
+  @override
+  String get educationRepliesEmptyTitle => 'No replies yet';
+
+  @override
+  String get educationReplyHint => 'Write a reply…';
+
+  @override
+  String get educationReportComment => 'Report comment';
+
+  @override
+  String get educationReset => 'Reset';
+
+  @override
+  String educationSearchScope(String all) {
+    String _temp0 = intl.Intl.selectLogic(
+      all,
+      {
+        'true': 'Search my grade',
+        'other': 'Search all grades',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get educationSearchTitle => 'Search';
+
+  @override
+  String get educationSearchingAll => 'Searching all grades';
+
+  @override
+  String educationSearchingGrade(String grade) {
+    return 'Searching $grade subjects';
+  }
+
+  @override
+  String educationShowLessons(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Show $count lessons',
+      one: 'Show 1 lesson',
+      zero: 'No lessons',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get educationSubjectProgress => 'Subject progress';
+
+  @override
+  String educationSubjectType(String core) {
+    String _temp0 = intl.Intl.selectLogic(
+      core,
+      {
+        'true': 'Core',
+        'other': 'Elective',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get educationSuggestedSearches => 'Suggested';
+
+  @override
+  String get educationSwitch => 'Switch';
+
+  @override
+  String get educationSwitchChild => 'Switch child';
+
+  @override
+  String educationTermExams(int term) {
+    return 'Term $term exams';
+  }
+
+  @override
+  String get educationTimeThisWeek => 'Time this week';
+
+  @override
+  String educationVsLastWeek(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '${minutes}m vs last week',
+      zero: 'Same as last week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get educationLessonsDoneLabel => 'Lessons completed';
 }

@@ -25,4 +25,15 @@ abstract final class JcColors {
   static const error = Color(0xFFDC2626);
   static const subtleText = Color(0xFF656565);
   static const secondaryText = Color(0xFF464646);
+
+  // Soft tints behind icons, badges and tags (Education).
+  static const tintYellow = Color(0xFFFEFDE8);
+  static const tintGreen = Color(0xFFE9FFE4);
+  static const tintRed = Color(0xFFFEF2F2);
+  static const amber = Color(0xFFCA8A04);
+  static const amberText = Color(0xFF87540C);
+  static const amberDark = Color(0xFF432305);
+  static const greenBright = Color(0xFF00B500);
+  static const greenDark = Color(0xFF003303);
+  static const blueBorder = Color(0xFF9AD6FF);
 }
