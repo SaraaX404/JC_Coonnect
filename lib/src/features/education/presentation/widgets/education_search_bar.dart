@@ -36,11 +36,15 @@ class EducationSearchBar extends StatelessWidget {
                     const SizedBox(width: 12),
                     const Icon(Icons.search, size: 16, color: JcColors.muted),
                     const SizedBox(width: 8),
-                    Text(
-                      l10n.educationSearchHint,
-                      style: const TextStyle(
-                        fontSize: 14,
-                        color: JcColors.muted,
+                    Expanded(
+                      child: Text(
+                        l10n.educationSearchHint,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          color: JcColors.muted,
+                        ),
                       ),
                     ),
                   ],

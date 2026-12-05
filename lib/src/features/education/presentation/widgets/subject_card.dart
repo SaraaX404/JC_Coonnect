@@ -62,6 +62,7 @@ class SubjectCard extends StatelessWidget {
                 style: small,
               ),
               const Spacer(),
+              const SizedBox(height: 12),
               EducationProgressBar(progress),
               const SizedBox(height: 8),
               Row(

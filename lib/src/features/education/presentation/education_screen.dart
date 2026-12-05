@@ -265,18 +265,25 @@ class _EducationScreenState extends ConsumerState<EducationScreen> {
             onAction: _editSubjects,
           ),
           const SizedBox(height: 8),
-          GridView.count(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            crossAxisCount: 2,
-            mainAxisSpacing: 10,
-            crossAxisSpacing: 10,
-            childAspectRatio: .98,
-            children: [
-              for (final (i, s) in subjects.indexed)
-                _subjectCard(s, i, termLessons),
-            ],
-          ),
+          // Rows of two, as tall as their taller card, so long names and
+          // large text never overflow a fixed grid cell.
+          for (var i = 0; i < subjects.length; i += 2) ...[
+            if (i > 0) const SizedBox(height: 10),
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(child: _subjectCard(subjects[i], i, termLessons)),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: i + 1 < subjects.length
+                        ? _subjectCard(subjects[i + 1], i + 1, termLessons)
+                        : const SizedBox.shrink(),
+                  ),
+                ],
+              ),
+            ),
+          ],
           if (nextExam != null) ...[
             const SizedBox(height: 16),
             EducationSectionHeader(
