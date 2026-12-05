@@ -7,6 +7,7 @@ from apps.users.models import SchoolUser
 from apps.academics import services as academics
 from apps.academics.models import AcademicTrack, AcademicYear, Department, Grade, House, SchoolClass, Subject, YearStatus
 from apps.groups.models import Group, GroupKind
+from apps.members.models import StudentEnrollment, StudentProfile
 from apps.events.models import EventCategory, CategoryGroup
 from common.tenancy.context import tenant_context
 
@@ -25,6 +26,18 @@ with tenant_context(school):
         academics.set_current_year(year.pk, actor_id=actor_id)
         added.append("current year")
     current = AcademicYear.objects.get(status=YearStatus.CURRENT)
+    # Education shows terms with their dates ("Term 2 opens Jan 8"): add missing terms
+    # and fill only dates that are still empty.
+    if not current.terms.exists():
+        academics.update_academic_year(current, actor_id=actor_id, term_count=3)
+        added.append("terms")
+    start = current.start_date.year
+    dates = {1: (date(start, 9, 1), date(start, 12, 18)), 2: (date(start + 1, 1, 8), date(start + 1, 4, 2)),
+             3: (date(start + 1, 4, 22), date(start + 1, 7, 15))}
+    for term in current.terms.filter(start_date__isnull=True, term_number__in=dates):
+        term.start_date, term.end_date = dates[term.term_number]
+        term.save(update_fields=["start_date", "end_date", "updated_at"])
+        added.append(f"dates for {term.name}")
 
     levels = {7: "lower_school", 8: "lower_school", 9: "lower_school", 10: "upper_school",
               11: "upper_school", 12: "sixth_form", 13: "sixth_form"}
@@ -65,6 +78,42 @@ with tenant_context(school):
                        ("Information Technology", "IT"), ("Principles of Business", "POB"), ("Physical Education", "PE")]:
         if not Subject.objects.filter(name=name).exists():
             Subject.objects.create(name=name, code=code); added.append(f"subject {name}")
+
+    # Education: which grades offer each subject, core or elective, exam board. Only
+    # subjects with no grades yet get them (fills the new columns, never overwrites).
+    lower, upper, sixth = range(7, 12), range(10, 12), range(12, 14)
+    education = [
+        ("Mathematics", "MATH", "core", lower, "CXC CSEC",
+         "Mathematics builds number sense, algebra, geometry and statistics. Students work toward the CXC CSEC exam in Grade 11."),
+        ("English Language", "ENGL", "core", lower, "CXC CSEC",
+         "Reading, writing and speaking for every purpose, toward the CXC CSEC English A exam."),
+        ("Communication Studies", "COMM", "core", sixth, "CXC CAPE", "Language, communication and research skills for sixth form."),
+        ("Information Technology", "IT", "elective", upper, "CXC CSEC", "Problem solving, programming and productivity tools."),
+        ("Electronic Document Prep & Management", "EDPM", "elective", upper, "CXC CSEC", "Creating and managing documents in the modern office."),
+        ("Biology", "BIO", "elective", upper, "CXC CSEC", "Living things, from cells to ecosystems."),
+        ("Human & Social Biology", "HSB", "elective", upper, "CXC CSEC", "The human body, health and society."),
+        ("Chemistry", "CHEM", "elective", upper, "CXC CSEC", "Matter, reactions and the chemistry of everyday life."),
+        ("Physics", "PHYS", "elective", upper, "CXC CSEC", "Forces, energy, waves and electricity."),
+        ("History", "HIST", "elective", upper, "CXC CSEC", "Caribbean history and the forces that shaped it."),
+        ("Spanish", "SPAN", "elective", upper, "CXC CSEC", "Speaking, reading and writing Spanish."),
+        ("Principles of Business", "POB", "elective", upper, "CXC CSEC", "How businesses start, run and grow."),
+        ("Geography", "GEOG", "elective", range(7, 12), "CXC CSEC", "People, places and the environment."),
+        ("Physical Education", "PE", "elective", range(7, 10), "", "Fitness, games and healthy living."),
+    ]
+    for name, code, category, years, board, about in education:
+        subject = Subject.objects.filter(name=name).first()
+        if subject is None:
+            subject = Subject.objects.create(name=name, code=code); added.append(f"subject {name}")
+        if not subject.grades.exists():
+            academics.update_subject(subject, actor_id=actor_id, grades=[grades[n] for n in years],
+                                     category=category, exam_board=board, description=about)
+            added.append(f"grades for {name}")
+
+    # Students with no class this year join 10A, so Education has a grade to show.
+    ten_a = SchoolClass.objects.get(academic_year=current, name="10A")
+    for profile in StudentProfile.objects.exclude(enrollments__academic_year=current):
+        StudentEnrollment.objects.create(student=profile, academic_year=current, school_class=ten_a)
+        added.append(f"enrolment {profile.student_number}")
 
     for name, kind in [("Chess Club", GroupKind.CLUB), ("Debate Society", GroupKind.CLUB), ("Robotics Club", GroupKind.CLUB),
                        ("Drama Club", GroupKind.CLUB), ("Key Club", GroupKind.CLUB),
