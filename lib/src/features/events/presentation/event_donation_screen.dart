@@ -14,8 +14,8 @@ import 'package:jc_connect_app/src/features/events/data/events_repository.dart';
 import 'package:jc_connect_app/src/features/events/data/stripe_payments.dart';
 import 'package:jc_connect_app/src/features/events/presentation/event_format.dart';
 import 'package:jc_connect_app/src/features/events/presentation/widgets/avatar_stack.dart';
-import 'package:jc_connect_app/src/features/events/presentation/widgets/event_chip.dart';
-import 'package:jc_connect_app/src/features/events/presentation/widgets/event_state_message.dart';
+import 'package:jc_connect_app/src/core/widgets/jc_chip.dart';
+import 'package:jc_connect_app/src/core/widgets/jc_state_message.dart';
 import 'package:material_ui/material_ui.dart';
 
 enum _Step { form, processing, success, failed, confirming }
@@ -217,7 +217,7 @@ class _EventDonationScreenState extends ConsumerState<EventDonationScreen> {
     if (event == null) {
       body = _loadError == null
           ? const Center(child: CircularProgressIndicator())
-          : EventStateMessage(
+          : JcStateMessage(
               icon: Icons.wifi_off_rounded,
               title: l10n.systemServerErrorTitle,
               message: _loadError!.message(l10n),
@@ -290,12 +290,12 @@ class _EventDonationScreenState extends ConsumerState<EventDonationScreen> {
             runSpacing: 8,
             children: [
               for (final amount in EventDonationScreen.quickAmounts)
-                EventChip(
+                JcChip(
                   label: eventMoney(context, amount, currency, whole: true),
                   selected: _quick == amount,
                   onTap: () => setState(() => _quick = amount),
                 ),
-              EventChip(
+              JcChip(
                 label: l10n.donationCustom,
                 selected: _quick == null,
                 onTap: () => setState(() => _quick = null),

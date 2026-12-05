@@ -15,11 +15,11 @@ import 'package:jc_connect_app/src/features/events/domain/event_filters.dart';
 import 'package:jc_connect_app/src/features/events/presentation/event_format.dart';
 import 'package:jc_connect_app/src/features/events/presentation/rsvp_flow.dart';
 import 'package:jc_connect_app/src/features/events/presentation/widgets/event_calendar.dart';
-import 'package:jc_connect_app/src/features/events/presentation/widgets/event_chip.dart';
+import 'package:jc_connect_app/src/core/widgets/jc_chip.dart';
 import 'package:jc_connect_app/src/features/events/presentation/widgets/event_filter_sheet.dart';
 import 'package:jc_connect_app/src/features/events/presentation/widgets/event_list_card.dart';
 import 'package:jc_connect_app/src/features/events/presentation/widgets/event_skeleton.dart';
-import 'package:jc_connect_app/src/features/events/presentation/widgets/event_state_message.dart';
+import 'package:jc_connect_app/src/core/widgets/jc_state_message.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Figma "1 · Events": search, category chips, filter sheet, the list
@@ -268,14 +268,14 @@ class _EventsScreenState extends ConsumerState<EventsScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 scrollDirection: Axis.horizontal,
                 children: [
-                  EventChip(
+                  JcChip(
                     label: l10n.eventsAllCategories,
                     selected: _filters.groups.isEmpty,
                     onTap: () => _apply(_filters.copyWith(groups: const {})),
                   ),
                   for (final group in eventGroups) ...[
                     const SizedBox(width: 8),
-                    EventChip(
+                    JcChip(
                       label: l10n.eventsCategoryGroup(group.toJson()),
                       selected: _filters.groups.contains(group),
                       onTap: () => _apply(
@@ -366,7 +366,7 @@ class _EventsScreenState extends ConsumerState<EventsScreen> {
     if (_list.items.isEmpty) {
       return SingleChildScrollView(
         child: _filters.search.isNotEmpty
-            ? EventStateMessage(
+            ? JcStateMessage(
                 icon: Icons.chat_bubble_outline,
                 title: l10n.eventsEmptyTitle,
                 message: l10n.eventsNoResultsMessage(_filters.search),
@@ -375,7 +375,7 @@ class _EventsScreenState extends ConsumerState<EventsScreen> {
                 filledAction: false,
               )
             : _filters.active
-            ? EventStateMessage(
+            ? JcStateMessage(
                 icon: Icons.filter_alt_off_outlined,
                 title: l10n.eventsNoFilterMatchesTitle,
                 message: l10n.eventsNoFilterMatchesMessage,
@@ -383,7 +383,7 @@ class _EventsScreenState extends ConsumerState<EventsScreen> {
                 onAction: () => _apply(_filters.reset()),
                 filledAction: false,
               )
-            : EventStateMessage(
+            : JcStateMessage(
                 icon: Icons.event_outlined,
                 title: l10n.eventsNoUpcomingTitle,
                 message: l10n.eventsNoUpcomingMessage,
@@ -531,7 +531,7 @@ class _ErrorState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SingleChildScrollView(
-    child: EventStateMessage(
+    child: JcStateMessage(
       icon: Icons.wifi_off_rounded,
       title: context.l10n.eventsLoadErrorTitle,
       message: context.l10n.eventsLoadErrorMessage,

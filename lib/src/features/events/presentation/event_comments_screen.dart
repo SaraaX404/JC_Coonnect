@@ -11,10 +11,10 @@ import 'package:jc_connect_app/src/core/widgets/jc_scaffold.dart';
 import 'package:jc_connect_app/src/features/events/data/events_repository.dart';
 import 'package:jc_connect_app/src/features/events/presentation/comment_actions.dart';
 import 'package:jc_connect_app/src/features/events/presentation/event_format.dart';
-import 'package:jc_connect_app/src/features/events/presentation/widgets/comment_composer.dart';
+import 'package:jc_connect_app/src/core/widgets/jc_comment_composer.dart';
 import 'package:jc_connect_app/src/features/events/presentation/widgets/comment_tile.dart';
-import 'package:jc_connect_app/src/features/events/presentation/widgets/event_chip.dart';
-import 'package:jc_connect_app/src/features/events/presentation/widgets/event_state_message.dart';
+import 'package:jc_connect_app/src/core/widgets/jc_chip.dart';
+import 'package:jc_connect_app/src/core/widgets/jc_state_message.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Every comment of an event, newest first or "Top", with replies one level
@@ -172,7 +172,7 @@ class _EventCommentsScreenState extends ConsumerState<EventCommentsScreen> {
     final l10n = context.l10n;
     final Widget body;
     if (_list.error != null && _list.items.isEmpty) {
-      body = EventStateMessage(
+      body = JcStateMessage(
         icon: Icons.wifi_off_rounded,
         title: l10n.systemServerErrorTitle,
         message: _list.error!.message(l10n),
@@ -182,7 +182,7 @@ class _EventCommentsScreenState extends ConsumerState<EventCommentsScreen> {
     } else if (!_list.loaded) {
       body = const Center(child: CircularProgressIndicator());
     } else if (_list.items.isEmpty) {
-      body = EventStateMessage(
+      body = JcStateMessage(
         icon: Icons.chat_bubble_outline,
         title: l10n.eventCommentsEmptyTitle,
         message: l10n.eventCommentsEmptyMessage,
@@ -232,13 +232,13 @@ class _EventCommentsScreenState extends ConsumerState<EventCommentsScreen> {
             padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
             child: Row(
               children: [
-                EventChip(
+                JcChip(
                   label: l10n.eventCommentsNewest,
                   selected: !_top,
                   onTap: () => _sort(top: false),
                 ),
                 const SizedBox(width: 8),
-                EventChip(
+                JcChip(
                   label: l10n.eventCommentsTop,
                   selected: _top,
                   onTap: () => _sort(top: true),
@@ -253,7 +253,7 @@ class _EventCommentsScreenState extends ConsumerState<EventCommentsScreen> {
               color: Colors.white,
               border: Border(top: BorderSide(color: JcColors.border)),
             ),
-            child: CommentComposer(
+            child: JcCommentComposer(
               onSend: _post,
               sending: _sending,
               replyingTo: _replyTo == null

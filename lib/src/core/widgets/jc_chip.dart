@@ -2,8 +2,8 @@ import 'package:jc_connect_app/src/core/theme/jc_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A pill filter chip: blue with a check when [selected].
-class EventChip extends StatelessWidget {
-  const EventChip({
+class JcChip extends StatelessWidget {
+  const JcChip({
     super.key,
     required this.label,
     required this.selected,

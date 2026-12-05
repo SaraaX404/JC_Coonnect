@@ -5,8 +5,8 @@ import 'package:material_ui/material_ui.dart';
 /// a title, an optional message, a filled primary button and a plain
 /// secondary one. When [destructive], the secondary is the red action and
 /// the safe choice stays primary.
-class EventSheet extends StatelessWidget {
-  const EventSheet({
+class JcConfirmSheet extends StatelessWidget {
+  const JcConfirmSheet({
     super.key,
     required this.title,
     required this.primary,
@@ -24,7 +24,7 @@ class EventSheet extends StatelessWidget {
 
   /// True for the primary button, false for the secondary, null when
   /// dismissed.
-  static Future<bool?> show(BuildContext context, EventSheet sheet) =>
+  static Future<bool?> show(BuildContext context, JcConfirmSheet sheet) =>
       showModalBottomSheet<bool>(
         context: context,
         backgroundColor: Colors.white,

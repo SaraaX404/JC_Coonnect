@@ -7,7 +7,7 @@ import 'package:jc_connect_app/src/core/network/api.dart';
 import 'package:jc_connect_app/src/core/theme/jc_colors.dart';
 import 'package:jc_connect_app/src/features/events/data/events_repository.dart';
 import 'package:jc_connect_app/src/features/events/domain/event_filters.dart';
-import 'package:jc_connect_app/src/features/events/presentation/widgets/event_chip.dart';
+import 'package:jc_connect_app/src/core/widgets/jc_chip.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// "Events — filter sheet" (1.5). Pops the new [EventFilters] from "Show N
@@ -134,7 +134,7 @@ class _EventFilterSheetState extends ConsumerState<EventFilterSheet> {
                       runSpacing: 8,
                       children: [
                         for (final group in eventGroups)
-                          EventChip(
+                          JcChip(
                             label: l10n.eventsCategoryGroup(group.toJson()),
                             selected: filters.groups.contains(group),
                             onTap: () => _set(
@@ -157,12 +157,12 @@ class _EventFilterSheetState extends ConsumerState<EventFilterSheet> {
                           (EventDateChoice.thisWeek, l10n.eventsThisWeek),
                           (EventDateChoice.thisMonth, l10n.eventsDateThisMonth),
                         ])
-                          EventChip(
+                          JcChip(
                             label: label,
                             selected: filters.date == choice,
                             onTap: () => _set(filters.copyWith(date: choice)),
                           ),
-                        EventChip(
+                        JcChip(
                           label:
                               filters.date == EventDateChoice.custom &&
                                   custom != null

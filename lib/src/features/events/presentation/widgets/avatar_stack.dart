@@ -1,5 +1,5 @@
 import 'package:jc_connect_app/src/core/theme/jc_colors.dart';
-import 'package:jc_connect_app/src/features/events/presentation/widgets/person_avatar.dart';
+import 'package:jc_connect_app/src/core/widgets/jc_avatar.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A person in an avatar stack.
@@ -33,7 +33,7 @@ class AvatarStack extends StatelessWidget {
           for (final (i, person) in shown.indexed)
             Positioned(
               left: step * i,
-              child: PersonAvatar(
+              child: JcAvatar(
                 first: person.first,
                 last: person.last,
                 url: person.url,

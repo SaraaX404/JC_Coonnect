@@ -14,9 +14,9 @@ import 'package:jc_connect_app/src/features/events/data/events_repository.dart';
 import 'package:jc_connect_app/src/features/events/presentation/comment_actions.dart';
 import 'package:jc_connect_app/src/features/events/presentation/event_format.dart';
 import 'package:jc_connect_app/src/features/events/presentation/rsvp_flow.dart';
-import 'package:jc_connect_app/src/features/events/presentation/widgets/comment_composer.dart';
+import 'package:jc_connect_app/src/core/widgets/jc_comment_composer.dart';
 import 'package:jc_connect_app/src/features/events/presentation/widgets/comment_tile.dart';
-import 'package:jc_connect_app/src/features/events/presentation/widgets/event_state_message.dart';
+import 'package:jc_connect_app/src/core/widgets/jc_state_message.dart';
 import 'package:jc_connect_app/src/features/events/presentation/widgets/funding_card.dart';
 import 'package:jc_connect_app/src/features/events/presentation/widgets/reaction_bar.dart';
 import 'package:jc_connect_app/src/features/events/presentation/widgets/rsvp_card.dart';
@@ -188,12 +188,12 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen> {
     if (event == null && _error != null) {
       body = SingleChildScrollView(
         child: _error!.status == 404
-            ? EventStateMessage(
+            ? JcStateMessage(
                 icon: Icons.event_busy_outlined,
                 title: l10n.eventDetailNotAvailableTitle,
                 message: l10n.eventDetailNotAvailableMessage,
               )
-            : EventStateMessage(
+            : JcStateMessage(
                 icon: Icons.wifi_off_rounded,
                 title: l10n.systemServerErrorTitle,
                 message: _error!.message(l10n),
@@ -349,9 +349,10 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen> {
                 ],
               ),
               const SizedBox(height: 10),
-              if (!cancelled) CommentComposer(onSend: _post, sending: _sending),
+              if (!cancelled)
+                JcCommentComposer(onSend: _post, sending: _sending),
               if (_comments.isEmpty)
-                EventStateMessage(
+                JcStateMessage(
                   icon: Icons.chat_bubble_outline,
                   title: l10n.eventCommentsEmptyTitle,
                   message: l10n.eventCommentsEmptyMessage,

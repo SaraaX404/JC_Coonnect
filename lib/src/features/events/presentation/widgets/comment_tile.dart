@@ -2,7 +2,8 @@ import 'package:jc_api/jc_api.dart' as api;
 import 'package:jc_connect_app/l10n/l10n.dart';
 import 'package:jc_connect_app/src/core/theme/jc_colors.dart';
 import 'package:jc_connect_app/src/features/events/presentation/event_format.dart';
-import 'package:jc_connect_app/src/features/events/presentation/widgets/person_avatar.dart';
+import 'package:jc_connect_app/src/core/utils/time_ago.dart';
+import 'package:jc_connect_app/src/core/widgets/jc_avatar.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A comment (2.4): author, member-type badge, age, body, likes, Reply and,
@@ -34,7 +35,7 @@ class CommentTile extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          PersonAvatar(
+          JcAvatar(
             first: author.firstName,
             last: author.lastName,
             url: author.avatarUrl,

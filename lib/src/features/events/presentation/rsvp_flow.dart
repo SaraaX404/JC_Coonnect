@@ -5,7 +5,7 @@ import 'package:jc_connect_app/src/core/network/api.dart';
 import 'package:jc_connect_app/src/core/utils/show_toast.dart';
 import 'package:jc_connect_app/src/features/events/data/events_repository.dart';
 import 'package:jc_connect_app/src/features/events/presentation/event_format.dart';
-import 'package:jc_connect_app/src/features/events/presentation/widgets/event_sheet.dart';
+import 'package:jc_connect_app/src/core/widgets/jc_confirm_sheet.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Join (3.1–3.3, 3.6): asks first, then [optimistic] shows the user as
@@ -19,9 +19,9 @@ Future<api.EventDetail?> joinEvent(
   required VoidCallback rollback,
 }) async {
   final l10n = context.l10n;
-  final yes = await EventSheet.show(
+  final yes = await JcConfirmSheet.show(
     context,
-    EventSheet(
+    JcConfirmSheet(
       title: l10n.eventJoinConfirmTitle,
       primary: l10n.commonYes,
       secondary: l10n.commonNo,
@@ -37,9 +37,9 @@ Future<api.EventDetail?> joinEvent(
       return event;
     }
     showToast(context, l10n.eventJoinedToast);
-    final add = await EventSheet.show(
+    final add = await JcConfirmSheet.show(
       context,
-      EventSheet(
+      JcConfirmSheet(
         title: l10n.eventJoinedSheetTitle,
         message: l10n.eventJoinedSheetMessage(event.title),
         primary: l10n.eventJoinedSheetAdd,
@@ -75,9 +75,9 @@ Future<api.EventDetail?> leaveEvent(
   bool decline = false,
 }) async {
   final l10n = context.l10n;
-  final cancel = await EventSheet.show(
+  final cancel = await JcConfirmSheet.show(
     context,
-    EventSheet(
+    JcConfirmSheet(
       title: decline ? l10n.eventDeclineTitle : l10n.eventCancelRsvpTitle,
       message: decline ? l10n.eventDeclineMessage : l10n.eventCancelRsvpMessage,
       primary: l10n.eventKeepMySpot,
