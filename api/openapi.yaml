@@ -7092,6 +7092,167 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorEnvelope'
           description: ''
+  /api/v1/me/children:
+    get:
+      operationId: api_v1_me_children_retrieve
+      description: 'The calling guardian''s linked students with their current grade,
+        by first name. Empty for everyone else. Not paginated: a family is a handful
+        of rows.'
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      tags:
+      - education
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChildListEnvelope'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/me/education:
+    get:
+      operationId: api_v1_me_education_retrieve
+      description: 'A student''s Education data: grade (current enrolment), grades,
+        terms of the current year, every offered subject with its `grade_ids`, and
+        the subjects the student chose (`selected_subject_ids`, empty until they choose).
+        Students read their own; guardians pass `?student=` for a linked child. Anyone
+        else gets 404.'
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      - in: query
+        name: student
+        schema:
+          type: string
+          format: uuid
+        description: A guardian's child (user id). Students leave it out.
+      tags:
+      - education
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MyEducationEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/me/subjects:
+    put:
+      operationId: api_v1_me_subjects_update
+      description: Replaces the subjects the calling student is learning now (at least
+        one, each offered in their current grade) and returns their Education data.
+        Only students have this; others get 404.
+      parameters:
+      - in: header
+        name: X-Client
+        schema:
+          type: string
+          enum:
+          - mobile
+          - web
+        description: Calling client; must match the token audience.
+        required: true
+      tags:
+      - education
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MySubjectsInputRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/MySubjectsInputRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/MySubjectsInputRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MyEducationEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
   /api/v1/members:
     get:
       operationId: api_v1_members_list
@@ -11318,6 +11479,14 @@ components:
           type: string
       required:
       - reason
+    CategoryEnum:
+      enum:
+      - core
+      - elective
+      type: string
+      description: |-
+        * `core` - Core
+        * `elective` - Elective
     CategoryGroupEnum:
       enum:
       - sports
@@ -11354,6 +11523,36 @@ components:
           minLength: 1
       required:
       - challenge
+    Child:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: The child's user id.
+        name:
+          type: string
+        grade:
+          type: string
+          nullable: true
+          description: Current grade name.
+      required:
+      - grade
+      - id
+      - name
+    ChildListEnvelope:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Child'
+        error:
+          nullable: true
+        meta:
+          nullable: true
+      required:
+      - data
     ChildRequest:
       type: object
       properties:
@@ -12018,6 +12217,65 @@ components:
         * `completed` - Completed
         * `failed` - Failed
         * `refunded` - Refunded
+    EducationGrade:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          readOnly: true
+        code:
+          type: string
+          readOnly: true
+        level:
+          allOf:
+          - $ref: '#/components/schemas/LevelEnum'
+          readOnly: true
+      required:
+      - code
+      - id
+      - level
+      - name
+    EducationSubject:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          readOnly: true
+        code:
+          type: string
+          readOnly: true
+        category:
+          allOf:
+          - $ref: '#/components/schemas/CategoryEnum'
+          readOnly: true
+        description:
+          type: string
+          readOnly: true
+        exam_board:
+          type: string
+          readOnly: true
+        grade_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+          readOnly: true
+      required:
+      - category
+      - code
+      - description
+      - exam_board
+      - grade_ids
+      - id
+      - name
     EmailCodeRequestRequest:
       type: object
       properties:
@@ -13961,11 +14219,72 @@ components:
           minLength: 1
       required:
       - challenge
+    MyEducation:
+      type: object
+      properties:
+        student:
+          allOf:
+          - $ref: '#/components/schemas/Ref'
+          description: The student (`id` is their user id).
+        grade:
+          allOf:
+          - $ref: '#/components/schemas/EducationGrade'
+          nullable: true
+          description: From the student's current enrolment; null if not enrolled.
+        grades:
+          type: array
+          items:
+            $ref: '#/components/schemas/EducationGrade'
+          description: Active grades, in order.
+        terms:
+          type: array
+          items:
+            $ref: '#/components/schemas/Term'
+          description: Terms of the current academic year.
+        subjects:
+          type: array
+          items:
+            $ref: '#/components/schemas/EducationSubject'
+          description: Every subject offered in a grade, by name.
+        selected_subject_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+          description: What the student is learning now; empty until they choose.
+      required:
+      - grade
+      - grades
+      - selected_subject_ids
+      - student
+      - subjects
+      - terms
+    MyEducationEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/MyEducation'
+        error:
+          nullable: true
+        meta:
+          nullable: true
+      required:
+      - data
     MyRsvpEnum:
       enum:
       - going
       - waitlisted
       type: string
+    MySubjectsInputRequest:
+      type: object
+      properties:
+        subject_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+      required:
+      - subject_ids
     NullEnum:
       enum:
       - null
@@ -15429,6 +15748,19 @@ components:
         code:
           type: string
           maxLength: 15
+        category:
+          $ref: '#/components/schemas/CategoryEnum'
+        description:
+          type: string
+        exam_board:
+          type: string
+          maxLength: 40
+        grade_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+          description: The grades that offer it. On PATCH it replaces the whole set.
     PatchedTrackInputRequest:
       type: object
       properties:
@@ -16448,6 +16780,21 @@ components:
         code:
           type: string
           readOnly: true
+        category:
+          allOf:
+          - $ref: '#/components/schemas/CategoryEnum'
+          readOnly: true
+        description:
+          type: string
+          readOnly: true
+        exam_board:
+          type: string
+          readOnly: true
+        grades:
+          type: array
+          items:
+            $ref: '#/components/schemas/Ref'
+          description: Grades that offer the subject.
         archived_at:
           type: string
           format: date-time
@@ -16455,7 +16802,11 @@ components:
           nullable: true
       required:
       - archived_at
+      - category
       - code
+      - description
+      - exam_board
+      - grades
       - id
       - name
     SubjectEnvelope:
@@ -16479,6 +16830,19 @@ components:
         code:
           type: string
           maxLength: 15
+        category:
+          $ref: '#/components/schemas/CategoryEnum'
+        description:
+          type: string
+        exam_board:
+          type: string
+          maxLength: 40
+        grade_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+          description: The grades that offer it. On PATCH it replaces the whole set.
       required:
       - name
     Supporter:

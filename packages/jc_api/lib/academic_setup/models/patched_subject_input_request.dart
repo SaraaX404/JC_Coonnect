@@ -2,6 +2,8 @@
 
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../../education/models/category_enum.dart';
+
 part 'patched_subject_input_request.freezed.dart';
 part 'patched_subject_input_request.g.dart';
 
@@ -16,6 +18,26 @@ class const PatchedSubjectInputRequest({
 
   @JsonKey(disallowNullValue: true, includeIfNull: false) final String? code,
 
+  /// * `core` - Core
+  /// * `elective` - Elective
+  @JsonKey(
+    disallowNullValue: true,
+    includeIfNull: false,
+    fromJson: PatchedSubjectInputRequest._read_category,
+    toJson: PatchedSubjectInputRequest._write_category,
+  )
+  final CategoryEnum? category,
+
+  @JsonKey(disallowNullValue: true, includeIfNull: false)
+  final String? description,
+
+  @JsonKey(name: "exam_board", disallowNullValue: true, includeIfNull: false)
+  final String? examBoard,
+
+  /// The grades that offer it. On PATCH it replaces the whole set.
+  @JsonKey(name: "grade_ids", disallowNullValue: true, includeIfNull: false)
+  final List<String>? gradeIds,
+
   @JsonKey(
     readValue: PatchedSubjectInputRequest._extras,
     fromJson: PatchedSubjectInputRequest._readExtras,
@@ -23,11 +45,21 @@ class const PatchedSubjectInputRequest({
   )
   final Map<String, Object?> additionalProperties = const {},
 }) with _$PatchedSubjectInputRequest {
-  static const _knownKeys = <String>{"name", "code"};
+  static const _knownKeys = <String>{
+    "name",
+    "code",
+    "category",
+    "description",
+    "exam_board",
+    "grade_ids",
+  };
 
   factory PatchedSubjectInputRequest.fromJson(Map<String, Object?> json) =>
       _$PatchedSubjectInputRequestFromJson(json);
 
+  static CategoryEnum? _read_category(Object? value) =>
+      value == null ? null : CategoryEnum.fromJson(value);
+  static Object? _write_category(CategoryEnum? value) => value?.toJson();
   static Object? _extras(Map map, String _) => {
     for (final entry in map.entries)
       if (!_knownKeys.contains(entry.key)) entry.key as String: entry.value,

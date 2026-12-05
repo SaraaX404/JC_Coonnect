@@ -27,20 +27,20 @@ $PatchedSubjectInputRequestCopyWith<PatchedSubjectInputRequest> get copyWith => 
 @override
 bool operator ==(Object other) {
   final _this = this as PatchedSubjectInputRequest;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PatchedSubjectInputRequest&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.code, _this.code) || other.code == _this.code)&&const DeepCollectionEquality().equals(other.additionalProperties, _this.additionalProperties));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PatchedSubjectInputRequest&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.code, _this.code) || other.code == _this.code)&&(identical(other.category, _this.category) || other.category == _this.category)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.examBoard, _this.examBoard) || other.examBoard == _this.examBoard)&&const DeepCollectionEquality().equals(other.gradeIds, _this.gradeIds)&&const DeepCollectionEquality().equals(other.additionalProperties, _this.additionalProperties));
 }
 
 
 @override
 int get hashCode {
   final _this = this as PatchedSubjectInputRequest;
-  return Object.hash(runtimeType,_this.name,_this.code,const DeepCollectionEquality().hash(_this.additionalProperties));
+  return Object.hash(runtimeType,_this.name,_this.code,_this.category,_this.description,_this.examBoard,const DeepCollectionEquality().hash(_this.gradeIds),const DeepCollectionEquality().hash(_this.additionalProperties));
 }
 
 @override
 String toString() {
   final _this = this as PatchedSubjectInputRequest;
-  return 'PatchedSubjectInputRequest(name: ${_this.name}, code: ${_this.code}, additionalProperties: ${_this.additionalProperties})';
+  return 'PatchedSubjectInputRequest(name: ${_this.name}, code: ${_this.code}, category: ${_this.category}, description: ${_this.description}, examBoard: ${_this.examBoard}, gradeIds: ${_this.gradeIds}, additionalProperties: ${_this.additionalProperties})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $PatchedSubjectInputRequestCopyWith<$Res>  {
   factory $PatchedSubjectInputRequestCopyWith(PatchedSubjectInputRequest value, $Res Function(PatchedSubjectInputRequest) _then) = _$PatchedSubjectInputRequestCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(disallowNullValue: true, includeIfNull: false) String? name,@JsonKey(disallowNullValue: true, includeIfNull: false) String? code,@JsonKey(readValue: PatchedSubjectInputRequest._extras, fromJson: PatchedSubjectInputRequest._readExtras, includeToJson: false) Map<String, Object?> additionalProperties
+@JsonKey(disallowNullValue: true, includeIfNull: false) String? name,@JsonKey(disallowNullValue: true, includeIfNull: false) String? code,@JsonKey(disallowNullValue: true, includeIfNull: false, fromJson: PatchedSubjectInputRequest._read_category, toJson: PatchedSubjectInputRequest._write_category) CategoryEnum? category,@JsonKey(disallowNullValue: true, includeIfNull: false) String? description,@JsonKey(name: "exam_board", disallowNullValue: true, includeIfNull: false) String? examBoard,@JsonKey(name: "grade_ids", disallowNullValue: true, includeIfNull: false) List<String>? gradeIds,@JsonKey(readValue: PatchedSubjectInputRequest._extras, fromJson: PatchedSubjectInputRequest._readExtras, includeToJson: false) Map<String, Object?> additionalProperties
 });
 
 
@@ -68,11 +68,15 @@ class _$PatchedSubjectInputRequestCopyWithImpl<$Res>
 
 /// Create a copy of PatchedSubjectInputRequest
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? name = freezed,Object? code = freezed,Object? additionalProperties = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? name = freezed,Object? code = freezed,Object? category = freezed,Object? description = freezed,Object? examBoard = freezed,Object? gradeIds = freezed,Object? additionalProperties = null,}) {
   return _then(PatchedSubjectInputRequest(
 name: freezed == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String?,code: freezed == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
-as String?,additionalProperties: null == additionalProperties ? _self.additionalProperties : additionalProperties // ignore: cast_nullable_to_non_nullable
+as String?,category: freezed == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
+as CategoryEnum?,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String?,examBoard: freezed == examBoard ? _self.examBoard : examBoard // ignore: cast_nullable_to_non_nullable
+as String?,gradeIds: freezed == gradeIds ? _self.gradeIds : gradeIds // ignore: cast_nullable_to_non_nullable
+as List<String>?,additionalProperties: null == additionalProperties ? _self.additionalProperties : additionalProperties // ignore: cast_nullable_to_non_nullable
 as Map<String, Object?>,
   ));
 }

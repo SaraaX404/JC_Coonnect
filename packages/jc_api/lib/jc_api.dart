@@ -9,6 +9,7 @@ import 'exports.dart'
         AlumniClient,
         AuthClient,
         DonationsClient,
+        EducationClient,
         EventCategoriesClient,
         EventsClient,
         GroupsClient,
@@ -41,6 +42,9 @@ final class JcApi {
   late final clients.AlumniClient alumni = clients.AlumniClient(_client);
   late final clients.AuthClient auth = clients.AuthClient(_client);
   late final clients.DonationsClient donations = clients.DonationsClient(
+    _client,
+  );
+  late final clients.EducationClient education = clients.EducationClient(
     _client,
   );
   late final clients.EventCategoriesClient eventCategories =
